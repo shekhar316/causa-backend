@@ -1,0 +1,17 @@
+<div class="docs-shell{{noToc}}">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    {{sidebar}}
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="{{docsHome}}">Docs</a><span aria-hidden="true">/</span><span>{{groupLabel}}</span></nav>
+    <div class="prose">
+      <h1>{{docTitle}}</h1>
+      <div class="doc-meta">{{updated}}<span>Source: <code>{{srcPath}}</code></span><a href="{{editUrl}}" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      {{body}}
+    </div>
+    {{pager}}
+  </article>
+  {{toc}}
+</div>

@@ -1,0 +1,18 @@
+{
+  "name": "Causa",
+  "tagline": "AI root cause analysis for Java on Kubernetes",
+  "description": "Causa is an open-source AI agent that turns Prometheus alerts into evidence-backed root cause analysis for Java workloads on Kubernetes, with prioritized fixes in minutes.",
+  "repo": "https://github.com/causaai/causa",
+  "searchPages": [
+    { "title": "Home", "url": "index.html", "group": "Site", "text": "Causa AI root cause analysis for Java on Kubernetes. Alertmanager webhook, MCP servers, evidence-backed diagnosis, prioritized remediation." },
+    { "title": "How it works", "url": "index.html#how", "group": "Site", "text": "Alert received, filter and cooldown, collect context from MCP servers, reason with the LLM, validate evidence, deliver diagnosis." },
+    { "title": "Live RCA simulation", "url": "index.html#demo", "group": "Site", "text": "Simulated RCA flow. Heap OOMKilled, GC pause, healthy pod false alarm. Step through the pipeline." },
+    { "title": "Why Causa", "url": "index.html#why", "group": "Site", "text": "Why Causa. MTTR, consistent investigation, context-aware diagnostics, confidence scores." },
+    { "title": "Comparison: manual, Claude + MCP, Causa", "url": "index.html#compare", "group": "Site", "text": "Comparison of manual incident response, Claude with your own MCP servers and skills, and Causa. Trigger, evidence, verification, confidence, history, cost control." },
+    { "title": "What makes Causa different", "url": "index.html#usp", "group": "Site", "text": "Unique selling points. Alert-native, auditable evidence, honest confidence, JVM-deep, live config, provider-agnostic." },
+    { "title": "Integrations", "url": "index.html#integrations", "group": "Site", "text": "Kubernetes MCP, Kruize, Cryostat, Prometheus, Quarkus, Async Profiler, Instana, Jafra." },
+    { "title": "FAQ", "url": "index.html#faq", "group": "Site", "text": "Frequently asked questions. Data sent to LLM, supported providers, cost, cooldown, production readiness, license." },
+    { "title": "About Causa", "url": "about.html", "group": "Site", "text": "Mission, principles, technology and the team behind Causa." },
+    { "title": "Contact", "url": "contact.html", "group": "Site", "text": "Report a bug, request a feature, ask a question, report a security issue, contribute." }
+  ]
+}

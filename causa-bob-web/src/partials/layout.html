@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{description}}">
+<meta name="site-root" content="{{root}}">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{description}}">
+<meta name="twitter:card" content="summary">
+{{canonical}}
+<link rel="icon" type="image/svg+xml" href="{{root}}assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="{{root}}assets/css/site.css">
+{{extraHead}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+{{banner}}
+{{> header}}
+<main id="main">
+{{content}}
+</main>
+{{> footer}}
+<script defer src="{{root}}assets/js/main.js"></script>
+{{scripts}}
+</body>
+</html>

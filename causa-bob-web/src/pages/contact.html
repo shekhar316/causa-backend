@@ -1,0 +1,90 @@
+<!--meta:{"title":"Contact","description":"Report a bug, request a feature, ask a question, report a security issue or contribute to Causa.","nav":"contact"}-->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Contact</span>
+    <h1>Talk to the Causa team</h1>
+    <p>Causa is an open-source project, so the fastest route to an answer is GitHub. Pick the channel that fits and we will take it from there.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="contact-grid">
+      <div class="card contact-card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg></div>
+        <h3>Report a bug</h3><p>Something misdiagnosed, crashed or behaved differently from the docs? Open an issue with the diagnostic id and logs.</p>
+        <a class="btn btn-secondary" href="{{repo}}/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Open a bug report</a>
+      </div>
+      <div class="card contact-card reveal">
+        <div class="card-icon teal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .8-4.4 4.2 1.1 6L12 16.8 6.7 19.6l1.1-6L3.4 9.4l6-.8z"/></svg></div>
+        <h3>Request a feature</h3><p>Need another MCP server, an anomaly type or an LLM provider? Tell us the problem you are trying to solve.</p>
+        <a class="btn btn-secondary" href="{{repo}}/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a>
+      </div>
+      <div class="card contact-card reveal">
+        <div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H8l-5 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3>Ask a question</h3><p>Not sure how to configure something? Check the docs first, then ask in the repository.</p>
+        <a class="btn btn-secondary" href="{{root}}docs/index.html">Browse the docs</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="message">
+  <div class="container form-grid">
+    <div class="reveal">
+      <span class="eyebrow">Send a message</span>
+      <h2>Prefer to write it down?</h2>
+      <p class="muted">This site is static, so there is no server to receive a form. The button below opens a pre-filled GitHub issue, which keeps the conversation public and searchable.</p>
+      <ul class="list-plain" style="margin-top:22px">
+        <li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Include the Causa version and LLM provider.</span></li>
+        <li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Paste the <code>diagnostic id</code> for RCA questions.</span></li>
+        <li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg><span>Remove secrets and customer data from logs.</span></li>
+      </ul>
+    </div>
+    <form class="card reveal" id="issue-form" action="{{repo}}/issues/new" method="get" target="_blank" rel="noopener noreferrer">
+      <div class="field"><label for="f-type">Topic</label>
+        <select id="f-type" name="labels"><option value="question">Question</option><option value="bug">Bug report</option><option value="enhancement">Feature request</option><option value="documentation">Documentation</option></select></div>
+      <div class="field"><label for="f-title">Title</label><input id="f-title" name="title" required maxlength="120" placeholder="A short summary"></div>
+      <div class="field"><label for="f-body">Details</label><textarea id="f-body" name="body" required placeholder="What happened, what you expected, and how to reproduce it."></textarea></div>
+      <button class="btn btn-primary" type="submit">Continue on GitHub</button>
+      <p class="form-hint">You will review the issue on GitHub before it is created. Nothing is sent from this page.</p>
+    </form>
+  </div>
+</section>
+
+<section class="section" id="contribute">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Contribute</span>
+      <h2>Send a pull request</h2>
+      <p>Contributions of code, docs, rulesets and MCP integrations are welcome.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="card reveal"><h3>The workflow</h3>
+        <ol style="color:var(--muted);padding-left:20px;margin:0">
+          <li>Fork the repository and create a feature branch.</li>
+          <li>Build and test with <code>./mvnw clean package</code>.</li>
+          <li>Open a pull request against <code>main</code> with a description and, ideally, a test image.</li>
+        </ol>
+      </div>
+      <div class="card reveal"><h3>Useful starting points</h3>
+        <ul style="color:var(--muted);padding-left:20px;margin:0">
+          <li><a href="{{root}}docs/development/getting-started.html">Development guide</a></li>
+          <li><a href="{{root}}docs/architecture/rca-generation-flow.html">RCA generation flow</a></li>
+          <li><a href="{{root}}docs/tunables/mcp.html">Adding an MCP server</a></li>
+          <li><a href="{{repo}}/issues" target="_blank" rel="noopener noreferrer">Open issues</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="security">
+  <div class="container">
+    <div class="grid grid-2" style="align-items:center">
+      <div class="reveal"><span class="eyebrow">Security</span><h2>Found a vulnerability?</h2>
+        <p class="muted">Please do not open a public issue for security problems. Use GitHub’s private vulnerability reporting on the repository’s Security tab so we can fix it before it is disclosed.</p></div>
+      <div class="reveal"><a class="btn btn-secondary" href="{{repo}}/security/advisories/new" target="_blank" rel="noopener noreferrer">Report privately on GitHub</a></div>
+    </div>
+  </div>
+</section>

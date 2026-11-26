@@ -1,0 +1,86 @@
+<!--meta:{"title":"About","description":"Why Causa exists, the principles behind it, the technology it is built on and the team building it.","nav":"about"}-->
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">About Causa</span>
+    <h1>Make the first hour of an incident boring.</h1>
+    <p>Production incidents burn time on collecting and correlating evidence. Causa does that part automatically, so engineers start with a diagnosis and spend their effort on the fix.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="gap:48px;align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">Mission</span>
+        <h2>Shorter incidents, calmer on-call</h2>
+        <p>When a Java service on Kubernetes runs out of memory or stalls in garbage collection, the answer is usually already in the cluster: in pod events, logs, JVM metrics and JFR recordings. It is spread over five tools and needs an expert to read it.</p>
+        <p>Causa reads those sources through MCP servers the moment an alert fires, asks an LLM to reason over the evidence, and checks the answer before presenting it. The result is a root cause, the evidence behind it, a confidence score and a ranked plan.</p>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">The problem we focus on</span>
+        <h2>Java on Kubernetes, done deeply</h2>
+        <p>Rather than be a general chatbot for infrastructure, Causa concentrates on JVM workloads: OOM kills, heap growth, GC pauses, promotion pressure and container sizing. Depth is what makes the diagnosis trustworthy.</p>
+        <p>VM support, more anomaly classes and bring-your-own MCP servers are on the roadmap. See the <a href="{{root}}index.html#roadmap">roadmap</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Principles</span>
+      <h2>How we build</h2>
+    </div>
+    <div class="values">
+      <div class="card reveal"><h3>Evidence over eloquence</h3><p>A fluent explanation is not a correct one. Every finding should point to a snippet someone can verify.</p></div>
+      <div class="card reveal"><h3>Say what you could not see</h3><p>If logs are gone or JFR is empty, confidence goes down and the summary says why. We would rather under-claim.</p></div>
+      <div class="card reveal"><h3>Read-only by default</h3><p>Causa investigates and advises. It does not change your cluster. Humans decide and apply.</p></div>
+      <div class="card reveal"><h3>Open and portable</h3><p>Apache 2.0, standard protocols (Alertmanager, MCP, OpenAPI) and a choice of LLM providers. No lock-in to a model or a vendor console.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Technology</span>
+      <h2>What Causa is built with</h2>
+      <p>Hexagonal architecture: the core domain depends on ports, and adapters connect it to webhooks, MCP servers and LLMs.</p>
+    </div>
+    <div class="stack reveal">
+      <div><strong>Quarkus 3.36</strong><span>Java 21 backend</span></div>
+      <div><strong>LangChain4j 1.15</strong><span>LLM orchestration and skills</span></div>
+      <div><strong>PostgreSQL + pgvector</strong><span>Alerts, diagnostics, config</span></div>
+      <div><strong>MCP</strong><span>JSON-RPC 2.0 tool servers</span></div>
+      <div><strong>Prometheus Alertmanager</strong><span>Webhook trigger</span></div>
+      <div><strong>React + Carbon</strong><span>Operations UI</span></div>
+      <div><strong>Kubernetes / OpenShift</strong><span>Kustomize overlays</span></div>
+      <div><strong>OpenAPI</strong><span>Spec and Postman collection</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="team">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Team</span>
+      <h2>Built in the open</h2>
+      <p>Causa is developed by a team of contributors on GitHub. See everyone who has worked on it, and join them.</p>
+      <p style="margin-top:22px"><a class="btn btn-secondary" href="{{repo}}/graphs/contributors" target="_blank" rel="noopener noreferrer">View contributors on GitHub ↗</a> <a class="btn btn-ghost" href="{{root}}contact.html#contribute">Contribute</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px">
+  <div class="container">
+    <div class="cta reveal">
+      <h2>Help us make incidents shorter</h2>
+      <p>Try Causa, report what is missing, or send a pull request.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="{{root}}docs/getting-started.html">Get started</a>
+        <a class="btn btn-secondary" href="{{root}}contact.html">Contact the team</a>
+      </div>
+    </div>
+  </div>
+</section>

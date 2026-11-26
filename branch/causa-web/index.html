@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI root cause analysis for Java on Kubernetes · Causa</title>
+<meta name="description" content="Causa is an open-source AI agent that turns Prometheus alerts into evidence-backed root cause analysis for Java workloads on Kubernetes, with prioritized fixes in minutes.">
+<meta name="site-root" content="./">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="AI root cause analysis for Java on Kubernetes · Causa">
+<meta property="og:description" content="Causa is an open-source AI agent that turns Prometheus alerts into evidence-backed root cause analysis for Java workloads on Kubernetes, with prioritized fixes in minutes.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/">
+<link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="./assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="./index.html#how" aria-current="page">Product</a>
+      <a href="./index.html#demo">Simulator</a>
+      <a href="./index.html#compare">Compare</a>
+      <a href="./docs/getting-started.html">Getting started</a>
+      <a href="./docs/index.html">Docs</a>
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="./docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="container hero-inner">
+    <div>
+      <a class="pill" href="./docs/getting-started.html"><span class="dot" aria-hidden="true"></span>Open source · Apache 2.0 · Quarkus + MCP</a>
+      <h1>From alert to <em>root cause</em> before you open a dashboard.</h1>
+      <p class="lead">Causa is an AI agent that picks up Prometheus alerts, gathers logs, events, JVM and JFR data from your cluster through MCP servers, and returns an evidence-backed diagnosis with prioritized fixes.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./docs/getting-started.html">Get started
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="btn btn-secondary" href="#demo">Watch a simulated RCA</a>
+      </div>
+      <ul class="hero-meta">
+        <li>Kubernetes &amp; OpenShift</li>
+        <li>Bring your own LLM</li>
+        <li>Every claim cites its evidence</li>
+      </ul>
+    </div>
+
+    <div class="window rca-mock" role="img" aria-label="Example Causa diagnosis for a heap OutOfMemory incident">
+      <div class="window-bar"><i></i><i></i><i></i><span>diagnosis · orders-api · illustrative example</span></div>
+      <div class="window-body">
+        <div class="row"><span class="t-dim">alert</span><span>CausaAppOOMKilled <span class="badge crit">critical</span></span></div>
+        <div class="row"><span class="t-dim">workload</span><span>orders-api · shop-prod</span></div>
+        <div class="row"><span class="t-dim">anomaly_type</span><span class="t-warn">OOM_KILLED</span></div>
+        <div class="row" style="display:block">
+          <span class="t-dim">root_cause</span><br>
+          <span>Unbounded in-memory session cache grows until the 512&nbsp;MiB container limit is hit; kernel kills the JVM (exit&nbsp;137).</span>
+        </div>
+        <div class="row" style="display:block">
+          <div style="display:flex;justify-content:space-between"><span class="t-dim">confidence</span><span class="t-teal">91%</span></div>
+          <div class="meter"><b style="width:91%"></b></div>
+        </div>
+        <div class="row" style="display:block">
+          <span class="t-dim">recommendations</span><br>
+          <span class="t-ok">1</span> Immediate: raise limit to 768&nbsp;MiB<br>
+          <span class="t-ok">2</span> Root cause: bound the cache (TTL + max size)<br>
+          <span class="t-ok">3</span> Validate: watch heap &lt; 80% for 30&nbsp;min
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Integrations -->
+<section class="section" id="integrations" style="padding-bottom:40px">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Integrations</span>
+      <h2>Connects to the tools your cluster already runs</h2>
+      <p>Causa talks to MCP servers over JSON-RPC, so context collection is pluggable and read-only by design. Bring your own LLM, and use Causa from the assistant you already work in.</p>
+    </div>
+    <div class="chip-groups reveal">
+      <div class="chip-group">
+        <h3>Context sources <small>via MCP</small></h3>
+        <div class="chips">
+          <span class="chip">Kubernetes MCP <small>pods · logs · events</small></span>
+          <span class="chip">Kruize <small>right-sizing</small></span>
+          <span class="chip">Cryostat <small>JFR analysis</small></span>
+          <span class="chip">Prometheus <small>PromQL trends</small></span>
+          <span class="chip">Quarkus <small>JVM metrics</small></span>
+          <span class="chip">Async Profiler</span>
+          <span class="chip">Instana</span>
+          <span class="chip">Jafra <span class="tag">experimental</span></span>
+        </div>
+      </div>
+      <div class="chip-group">
+        <h3>LLM providers <small>choose one, switch any time</small></h3>
+        <div class="chips">
+          <span class="chip">Claude on Vertex AI <small>vertex-ai-anthropic</small></span>
+          <span class="chip">Claude <small>Anthropic API</small></span>
+          <span class="chip">IBM Bob <small>bob</small></span>
+        </div>
+      </div>
+      <div class="chip-group">
+        <h3>Triggers and clients</h3>
+        <div class="chips">
+          <span class="chip">Alertmanager <small>webhook</small></span>
+          <span class="chip">Claude Code <small>via causa-mcp</small></span>
+          <span class="chip">Cursor <small>via causa-mcp</small></span>
+          <span class="chip">Bob <small>via causa-mcp</small></span>
+          <span class="chip">PostgreSQL + pgvector <small>storage</small></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- How it works -->
+<section class="section" id="how" style="padding-top:56px">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">How it works</span>
+      <h2>One alert in, one diagnosis out</h2>
+      <p>The same five steps run for every incident, so every investigation is consistent and repeatable.</p>
+    </div>
+    <ol class="steps reveal" style="list-style:none;padding:0;margin:0">
+      <li class="step"><h3>Receive the alert</h3><p>Alertmanager posts to <code>/api/v1/webhooks/alerts</code>. You can also create a synthetic alert through the API.</p></li>
+      <li class="step"><h3>Filter and de-duplicate</h3><p>Severity filter, ignored namespaces and a 15-minute per-pod cooldown stop alert storms from becoming LLM spam.</p></li>
+      <li class="step"><h3>Collect context</h3><p>Pod status, events, logs, JVM metrics, JFR analysis and sizing data are pulled in parallel from your MCP servers.</p></li>
+      <li class="step"><h3>Reason with an LLM</h3><p>A provider-specific prompt template is rendered with the evidence. Temperature is 0.1 for stable answers.</p></li>
+      <li class="step"><h3>Validate and deliver</h3><p>Claims are checked against rules, stored with raw snippets, and returned with confidence and ranked fixes.</p></li>
+    </ol>
+
+    <div class="arch reveal">
+      <svg viewBox="0 0 900 340" role="img" aria-labelledby="arch-t arch-d">
+        <title id="arch-t">Causa architecture</title>
+        <desc id="arch-d">Alertmanager sends alerts to the Causa backend. Causa collects context from MCP servers, asks an LLM provider, validates the result, stores it in PostgreSQL and serves it to developers.</desc>
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
+        <rect class="node" x="10" y="120" width="150" height="60" rx="10"/>
+        <text class="title" x="85" y="146" text-anchor="middle">Alertmanager</text><text class="sub" x="85" y="164" text-anchor="middle">Prometheus alert</text>
+
+        <rect class="node hl" x="210" y="20" width="380" height="300" rx="14" style="fill-opacity:.35"/>
+        <text class="title" x="230" y="44">Causa backend · Quarkus</text>
+        <rect class="node" x="235" y="62" width="330" height="46" rx="9"/><text class="title" x="250" y="82">Webhook + filter</text><text class="sub" x="250" y="98">severity · namespaces · cooldown</text>
+        <rect class="node" x="235" y="122" width="330" height="46" rx="9"/><text class="title" x="250" y="142">Context collector</text><text class="sub" x="250" y="158">platform-aware, tool-bound, read-only</text>
+        <rect class="node" x="235" y="182" width="330" height="46" rx="9"/><text class="title" x="250" y="202">RCA engine</text><text class="sub" x="250" y="218">YAML prompt templates · skills</text>
+        <rect class="node" x="235" y="242" width="330" height="46" rx="9"/><text class="title" x="250" y="262">Validator + store</text><text class="sub" x="250" y="278">rules · evidence items · confidence</text>
+        <path class="edge" d="M400 108v14M400 168v14M400 228v14" marker-end="url(#ah)"/>
+
+        <rect class="node mcp" x="650" y="30" width="240" height="44" rx="9"/><text class="title" x="666" y="50">Kubernetes MCP</text><text class="sub" x="666" y="65">pods · logs · events</text>
+        <rect class="node mcp" x="650" y="84" width="240" height="44" rx="9"/><text class="title" x="666" y="104">Kruize · Prometheus</text><text class="sub" x="666" y="119">sizing · memory trends</text>
+        <rect class="node mcp" x="650" y="138" width="240" height="44" rx="9"/><text class="title" x="666" y="158">Cryostat · Quarkus · Instana</text><text class="sub" x="666" y="173">JFR · JVM metrics · APM</text>
+        <rect class="node" x="650" y="204" width="240" height="44" rx="9"/><text class="title" x="666" y="224">LLM provider</text><text class="sub" x="666" y="239">Vertex AI · Anthropic · IBM Bob</text>
+        <rect class="node" x="650" y="262" width="240" height="44" rx="9"/><text class="title" x="666" y="282">PostgreSQL + pgvector</text><text class="sub" x="666" y="297">alerts · diagnostics · config</text>
+
+        <rect class="node" x="10" y="238" width="150" height="60" rx="10"/>
+        <text class="title" x="85" y="264" text-anchor="middle">Developer</text><text class="sub" x="85" y="282" text-anchor="middle">UI · API · Bob · Claude</text>
+
+        <path class="edge" d="M160 150H190V85H235" marker-end="url(#ah)"/>
+        <path class="edge" d="M565 145H620V52H650M620 106H650M620 160H650" marker-end="url(#ah)"/>
+        <path class="edge" d="M565 205H620V226H650" marker-end="url(#ah)"/>
+        <path class="edge" d="M565 265H620V284H650" marker-end="url(#ah)"/>
+        <path class="edge" d="M235 265H190V268H160" marker-end="url(#ah)"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- Simulator -->
+<section class="section alt" id="demo">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Simulated RCA flow</span>
+      <h2>Watch Causa work an incident</h2>
+      <p>Pick a scenario and step through the pipeline. The data here is illustrative; the stages, outputs and fields mirror what the backend produces.</p>
+    </div>
+
+    <div class="sim reveal" id="sim" aria-label="RCA simulator">
+      <div class="sim-top">
+        <div class="scenarios" role="group" aria-label="Scenario">
+          <button class="scenario" type="button" data-scn="oom" aria-pressed="true">Heap OOMKilled</button>
+          <button class="scenario" type="button" data-scn="gc" aria-pressed="false">GC pressure</button>
+          <button class="scenario" type="button" data-scn="healthy" aria-pressed="false">False alarm</button>
+        </div>
+        <div class="sim-controls">
+          <button class="btn btn-ghost btn-sm" type="button" id="sim-reset">Reset</button>
+          <button class="btn btn-secondary btn-sm" type="button" id="sim-step">Step</button>
+          <button class="btn btn-primary btn-sm" type="button" id="sim-play">Run simulation</button>
+        </div>
+      </div>
+      <div class="sim-body">
+        <ol class="sim-steps" id="sim-steps" aria-label="Pipeline stages">
+          <li data-s="0"><span>Alert received<small>Alertmanager webhook</small></span></li>
+          <li data-s="1"><span>Filter &amp; cooldown<small>severity · namespace · pod</small></span></li>
+          <li data-s="2"><span>Collect context<small>MCP servers</small></span></li>
+          <li data-s="3"><span>Reason<small>prompt + LLM</small></span></li>
+          <li data-s="4"><span>Validate &amp; deliver<small>evidence + confidence</small></span></li>
+        </ol>
+        <section class="sim-pane" aria-label="Pipeline log">
+          <div class="pane-title">Pipeline log</div>
+          <div class="log" id="sim-log" role="log" aria-live="polite"><span class="t-dim">Press “Run simulation” or “Step” to begin.</span></div>
+        </section>
+        <section class="sim-pane" aria-label="Diagnosis">
+          <div class="pane-title">Diagnosis</div>
+          <div class="result" id="sim-result"><div class="placeholder">The diagnosis appears here when the pipeline finishes.</div></div>
+        </section>
+      </div>
+      <div class="sim-foot"><span id="sim-status">Idle</span><span>Simulation · illustrative data, no cluster involved</span></div>
+    </div>
+    <p class="sim-note">Want the real thing? <a href="./docs/getting-started.html">Install Causa on Kind in one command</a> and trigger a chaos workload.</p>
+  </div>
+</section>
+
+<!-- Real output -->
+<section class="section" id="real">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Real output</span>
+      <h2>A real diagnosis, including what Causa could not see</h2>
+      <p>This excerpt comes from the project’s API reference. Logs and JFR were unavailable, and Causa says so: confidence is 0.42, not an inflated number.</p>
+    </div>
+    <div class="real">
+      <div class="window reveal" role="region" aria-label="Diagnostics API response excerpt">
+        <div class="window-bar"><i></i><i></i><i></i><span>GET /api/v1/diagnostics/diag_iYRpHr6rt8kkXgBu · excerpt</span></div>
+        <pre class="window-body json"><code><span class="t-dim">{</span>
+  <span class="t-acc">"status"</span>: <span class="t-ok">"COMPLETED"</span>,
+  <span class="t-acc">"alert_name"</span>: <span class="t-ok">"chaos-lab-high-memory"</span>,
+  <span class="t-acc">"workload_info"</span>: <span class="t-dim">{</span>
+    <span class="t-acc">"workload_name"</span>: <span class="t-ok">"auth-cache-1"</span>,
+    <span class="t-acc">"namespace"</span>: <span class="t-ok">"openshift-tuning"</span>
+  <span class="t-dim">}</span>,
+  <span class="t-acc">"diagnosis"</span>: <span class="t-dim">{</span>
+    <span class="t-acc">"anomaly_type"</span>: <span class="t-warn">"POSSIBLE_GC_PAUSE"</span>,
+    <span class="t-acc">"issue_title"</span>: <span class="t-ok">"auth-cache pod in Unknown state with no resource limits and repeated short-lived container cycles"</span>,
+    <span class="t-acc">"evidences"</span>: <span class="t-dim">[</span>
+      <span class="t-ok">"Image tag &#39;promotion-pressure-nd&#39; signals a GC promotion pressure workload"</span>,
+      <span class="t-ok">"No CPU or memory requests/limits set on the container"</span>,
+      <span class="t-ok">"Kruize: memory max ~736 MiB, recommended limit ~883 MiB"</span>,
+      <span class="t-ok">"JFR analysis: &#39;No Data Available&#39; for GC, memory, threads"</span>
+    <span class="t-dim">]</span>,
+    <span class="t-acc">"rca_confidence_score"</span>: <span class="t-teal">0.42</span>,
+    <span class="t-acc">"recommendations"</span>: <span class="t-dim">[</span>
+      <span class="t-dim">{</span>
+        <span class="t-acc">"solution_type"</span>: <span class="t-ok">"Immediate Mitigation"</span>,
+        <span class="t-acc">"solution_confidence_score"</span>: <span class="t-teal">0.62</span>
+      <span class="t-dim">},</span>
+      <span class="t-dim">{</span>
+        <span class="t-acc">"solution_type"</span>: <span class="t-ok">"Validate &amp; Monitor"</span>,
+        <span class="t-acc">"solution_confidence_score"</span>: <span class="t-teal">0.58</span>
+      <span class="t-dim">},</span>
+      <span class="t-dim">{</span>
+        <span class="t-acc">"solution_type"</span>: <span class="t-ok">"Root Cause Fix"</span>,
+        <span class="t-acc">"solution_confidence_score"</span>: <span class="t-teal">0.38</span>
+      <span class="t-dim">}</span>
+    <span class="t-dim">]</span>
+  <span class="t-dim">}</span>
+<span class="t-dim">}</span></code></pre>
+      </div>
+      <div class="reveal">
+        <h3 style="margin-bottom:6px">Every finding is auditable</h3>
+        <p class="muted" style="margin-bottom:18px">Validation harvests structured evidence items. Each one keeps the verbatim snippet it came from, so a reviewer can check the claim in seconds.</p>
+        <div class="ev">
+          <div class="ev-item">
+            <div class="meta"><span>CONTAINER_STATUS</span><span class="strength">DEFINITIVE</span></div>
+            <p>Container auth-cache terminated with exit code 137.</p>
+            <code>lastState.terminated.exitCode: 137, reason: OOMKilled</code>
+          </div>
+          <div class="ev-item">
+            <div class="meta"><span>LOG_ENTRY</span><span class="strength">STRONG</span></div>
+            <p>Heap grew to 102016 KB with a leak cache of 1594 entries.</p>
+            <code>[CHAOS] Memory leak: cached 1 object(s) (64 KB). Leak cache size: 1594 entries. Approx heap allocated: 102016 KB.</code>
+          </div>
+        </div>
+        <p class="small muted" style="margin-top:14px">Evidence items shown are the documented example format. Strengths range from <code>DEFINITIVE</code> to <code>CIRCUMSTANTIAL</code>.</p>
+        <a class="btn btn-secondary btn-sm" style="margin-top:6px" href="./docs/api/diagnostics-api.html">Read the Diagnostics API</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Comparison -->
+<section class="section alt" id="compare">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Comparison</span>
+      <h2>Manual, Claude + MCP, or Causa</h2>
+      <p>The same incident handled three ways: by hand, by an engineer driving an AI assistant with their own MCP servers and skills, and by Causa.</p>
+    </div>
+    <div class="table-wrap cmp reveal">
+      <table>
+        <thead><tr><th scope="col">Capability</th><th scope="col">Manual</th><th scope="col">Claude + MCP setup</th><th scope="col" class="causa">Causa</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Trigger</th><td class="manual"><span class="no">✕</span>An engineer is paged, then starts investigating.</td><td class="claude"><span class="part">~</span>An engineer notices, opens the assistant and writes a prompt.</td><td class="causa"><span class="yes">✓</span>Starts from the Alertmanager webhook. No human in the loop.</td></tr>
+          <tr><th scope="row">Data gathering</th><td class="manual"><span class="no">✕</span>Jumps between Grafana, <code>kubectl</code>, logs, JFR and dashboards.</td><td class="claude"><span class="part">~</span>Whatever the model decides to call in that session. Varies run to run.</td><td class="causa"><span class="yes">✓</span>Logs, events, JVM metrics, JFR analysis and sizing from a fixed, platform-aware plan.</td></tr>
+          <tr><th scope="row">Reasoning</th><td class="manual"><span class="no">✕</span>Correlation done by hand across tools.</td><td class="claude"><span class="part">~</span>The model correlates, driven by an ad hoc prompt written mid-incident.</td><td class="causa"><span class="yes">✓</span>AI correlates all signals using versioned YAML prompt templates, low temperature.</td></tr>
+          <tr><th scope="row">Expertise needed</th><td class="manual"><span class="no">✕</span>Deep JVM and Kubernetes knowledge.</td><td class="claude"><span class="part">~</span>Still needed to steer the session and judge the answer.</td><td class="causa"><span class="yes">✓</span>Names the most likely cause with supporting evidence.</td></tr>
+          <tr><th scope="row">Output</th><td class="manual"><span class="no">✕</span>Notes and chat messages.</td><td class="claude"><span class="part">~</span>Free-form text. Format depends on the question.</td><td class="causa"><span class="yes">✓</span>Structured: anomaly type, root cause, evidence, ranked fixes, confidence.</td></tr>
+          <tr><th scope="row">Verification</th><td class="manual"><span class="part">~</span>The engineer checks as they go.</td><td class="claude"><span class="no">✕</span>You must re-check the model’s claims yourself.</td><td class="causa"><span class="yes">✓</span>Rule checks plus evidence items with raw snippets and strength.</td></tr>
+          <tr><th scope="row">Uncertainty</th><td class="manual"><span class="part">~</span>Implicit in the engineer’s judgement.</td><td class="claude"><span class="part">~</span>Prose hedging, if any.</td><td class="causa"><span class="yes">✓</span>Numeric confidence and an explanation of missing data.</td></tr>
+          <tr><th scope="row">Next step</th><td class="manual"><span class="no">✕</span>The team decides under pressure.</td><td class="claude"><span class="part">~</span>Suggestions, not consistently ranked.</td><td class="causa"><span class="yes">✓</span>Immediate mitigation, permanent fix and validation steps, ranked.</td></tr>
+          <tr><th scope="row">Knowledge and history</th><td class="manual"><span class="no">✕</span>Lives in individual engineers’ heads.</td><td class="claude"><span class="no">✕</span>Lives in one person’s chat.</td><td class="causa"><span class="yes">✓</span>Stored diagnostics, queryable by API and UI. Every incident follows the same workflow.</td></tr>
+          <tr><th scope="row">Noise and cost</th><td class="manual"><span class="no">✕</span>Alert storms page people repeatedly.</td><td class="claude"><span class="no">✕</span>Every engineer can start an expensive session.</td><td class="causa"><span class="yes">✓</span>Cooldown, severity filter and token cap. One RCA per pod per window.</td></tr>
+          <tr><th scope="row">Access model</th><td class="manual"><span class="part">~</span>Cluster access on each engineer’s laptop.</td><td class="claude"><span class="part">~</span>Cluster credentials and API keys on each laptop.</td><td class="causa"><span class="yes">✓</span>One service account and one set of LLM credentials, server-side.</td></tr>
+          <tr><th scope="row">Time to answer</th><td class="manual"><span class="no">✕</span>Hours for leaks, OOMKills and GC issues.</td><td class="claude"><span class="part">~</span>Faster, but only once someone is engaged and prompting.</td><td class="causa"><span class="yes">✓</span>Minutes, started automatically.</td></tr>
+          <tr><th scope="row">Open-ended follow-ups</th><td class="manual"><span class="yes">✓</span>Anything, given time.</td><td class="claude"><span class="yes">✓</span>Excellent. Ask anything, any stack.</td><td class="causa"><span class="part">~</span>Focused on Java alerts. Use an assistant for follow-ups.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="legend reveal"><span><span class="yes">✓</span> Strong</span><span><span class="part">~</span> Partial</span><span><span class="no">✕</span> Weak</span></p>
+    <div class="grid grid-2" style="margin-top:8px">
+      <div class="card reveal"><h3>Reach for an assistant when…</h3><p>You are exploring a new problem, working outside Java and Kubernetes, or asking open-ended questions during a post-mortem.</p></div>
+      <div class="card reveal"><h3>Reach for Causa when…</h3><p>An alert should produce a trustworthy first answer before a human is involved, and you want the result stored, comparable and auditable.</p></div>
+    </div>
+    <div class="callout reveal">
+      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16h.01"/></svg>
+      <p><strong>Better together.</strong> Connect Causa to Claude Code, Cursor or Bob through the Causa MCP server and install the <code>causa-rca</code> skill. Ask “why is my app crashing?” and the assistant reuses an existing Causa diagnosis or starts a new one, then explains it in your editor. <a href="./docs/skills/causa-mcp-skill.html">Read the skill guide</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Why Causa -->
+<section class="section" id="why">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Why Causa</span>
+      <h2>Faster, more consistent incident diagnosis</h2>
+      <p>Most of the time in an incident goes to collecting and correlating evidence. Causa automates that step so engineers start from a diagnosis, in the tool they already use.</p>
+    </div>
+    <div class="grid grid-3">
+      <div class="card reveal"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></div><h3>Lower MTTR</h3><p>Engineers start from a diagnosis with ranked actions instead of an empty terminal.</p></div>
+      <div class="card reveal"><div class="card-icon teal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M11 8v3l2 2"/></svg></div><h3>Context-aware</h3><p>Pulls pod state, events, logs, JFR and Kruize recommendations for exactly the pod that alerted.</p></div>
+      <div class="card reveal"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></div><h3>Consistent</h3><p>The same collectors, prompts and output schema for every incident and every engineer.</p></div>
+      <div class="card reveal"><div class="card-icon teal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/></svg></div><h3>Safe by default</h3><p>MCP access is read-only and runs under your cluster RBAC. LLM keys live on the server, not on laptops.</p></div>
+      <div class="card reveal"><div class="card-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div><h3>Noise-controlled</h3><p>Severity filtering, ignored namespaces and per-pod cooldown keep cost and chatter in check.</p></div>
+      <div class="card reveal"><div class="card-icon teal"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div><h3>Works where you work</h3><p>Connect Causa to Claude Code, Cursor or Bob through the Causa MCP server, or call the OpenAPI and Postman-documented REST API.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- USP -->
+<section class="section alt" id="usp">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">What makes Causa different</span>
+      <h2>Six things you will not get from a generic AI assistant</h2>
+    </div>
+    <div class="usp">
+      <div class="card reveal"><span class="num">01</span><h3>Alert-native</h3><p>Starts from Prometheus Alertmanager and your PrometheusRules. The first diagnosis exists before anyone opens a terminal.</p></div>
+      <div class="card reveal"><span class="num">02</span><h3>Evidence you can audit</h3><p>Findings carry a source, a verbatim snippet and a strength rating, from <code>DEFINITIVE</code> to <code>CIRCUMSTANTIAL</code>.</p></div>
+      <div class="card reveal"><span class="num">03</span><h3>Honest confidence</h3><p>Missing logs or JFR lower the score and are named in the summary. Causa tells you what it could not see.</p></div>
+      <div class="card reveal"><span class="num">04</span><h3>JVM-deep</h3><p>Understands OOM kills, GC pauses and promotion pressure using JFR via Cryostat, Async Profiler, Quarkus metrics and Kruize sizing.</p></div>
+      <div class="card reveal"><span class="num">05</span><h3>Provider-agnostic</h3><p>Run on Claude through Vertex AI (<code>vertex-ai-anthropic</code>), Claude through the Anthropic API, or IBM Bob. Switch providers without changing how you operate Causa.</p></div>
+      <div class="card reveal"><span class="num">06</span><h3>Live-tunable and extensible</h3><p>Change filters, cooldown and LLM settings through the Config API with no restart. Add context sources as MCP servers, and connect Causa to Claude Code or Cursor.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Roadmap -->
+<section class="section" id="roadmap">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Roadmap</span>
+      <h2>Where Causa is, and where it is going</h2>
+      <p>Straight from the project docs. Planned items are plans, not promises.</p>
+    </div>
+    <div class="timeline">
+      <div class="tl-col reveal"><h3><span class="badge ok">Available</span></h3>
+        <ul>
+          <li>Alert-driven RCA for OOM kills and GC pauses</li>
+          <li>Kubernetes, Kruize, Cryostat, Prometheus, Quarkus, Async Profiler and Instana context</li>
+          <li>Evidence items and rule-based validation</li>
+          <li>Config API, UI, OpenAPI and the causa-rca skill</li>
+        </ul></div>
+      <div class="tl-col reveal"><h3><span class="badge info">In design</span></h3>
+        <ul>
+          <li>Bring Your Own MCP: register servers at runtime from the UI</li>
+          <li>Stored MCP tool-call audit trail per diagnosis</li>
+          <li>Automated RCA quality and MCP-failure test suite</li>
+        </ul></div>
+      <div class="tl-col reveal"><h3><span class="badge warn">Planned</span></h3>
+        <ul>
+          <li>Virtual machine support alongside Kubernetes</li>
+          <li>Ollama for local models</li>
+          <li>Multi-model comparison of RCAs</li>
+        </ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section alt" id="faq">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">FAQ</span>
+      <h2>Questions teams ask first</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary>What data is sent to the LLM?</summary><div class="ans"><p>The prompt contains the alert and the diagnostic context Causa collected: pod status, events, logs, JVM and JFR summaries and sizing recommendations. You choose the provider, including Vertex AI inside your own GCP project. Review your provider’s data terms before enabling production alerts.</p></div></details>
+      <details><summary>Does Causa change anything in my cluster?</summary><div class="ans"><p>No. MCP tools are used to read state. Recommendations are advice for an engineer to apply. Nothing is patched automatically.</p></div></details>
+      <details><summary>Which LLM providers are supported?</summary><div class="ans"><p>Claude on Vertex AI (<code>vertex-ai-anthropic</code>), the Anthropic API (<code>anthropic</code>) and IBM Bob (<code>bob</code>, IBM internal). Ollama is planned. See the <a href="./docs/llm/llm-config-options.html">LLM configuration guide</a>.</p></div></details>
+      <details><summary>How do I stop it analysing the same pod repeatedly?</summary><div class="ans"><p>A 15-minute per-pod cooldown is on by default. Change it, the minimum severity and the ignored namespaces through the <a href="./docs/tunables/alerts.html">alert tunables</a>, live, with no restart.</p></div></details>
+      <details><summary>Is it only for memory problems?</summary><div class="ans"><p>The shipped alert rules cover high memory, OOMKilled, CrashLoopBackOff, CPU throttling and frequent restarts. Anomaly classification today focuses on OOM and GC behaviour. More rulesets are added over time.</p></div></details>
+      <details><summary>What do I need to run it?</summary><div class="ans"><p>A Kubernetes or OpenShift cluster, PostgreSQL with pgvector, the MCP servers you want and one LLM credential. The installer provisions a local Kind cluster with everything in one command. See <a href="./docs/getting-started.html">Getting started</a>.</p></div></details>
+      <details><summary>Is it production ready?</summary><div class="ans"><p>Causa is under active development. The project is open about gaps: for example, its own validation strategy documents confidence-score and MCP-failure testing work in progress. Evaluate it on non-critical workloads first.</p></div></details>
+      <details><summary>What is the license?</summary><div class="ans"><p>Apache License 2.0. Contributions are welcome through GitHub pull requests.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section">
+  <div class="container">
+    <div class="cta reveal">
+      <h2>Run your first RCA in about ten minutes</h2>
+      <p>Install on a local Kind cluster, label a Java workload, and let a chaos workload trigger a real diagnosis.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./docs/getting-started.html">Read the getting started guide</a>
+        <a class="btn btn-secondary" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
+      </div>
+      <div class="install">
+        <div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code>git clone https://github.com/causaai/installer.git
+cd installer
+./install.sh --dry-run   # validate prerequisites
+./install.sh             # Kind cluster + full Causa stack</code></pre></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="./index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="./index.html#how">How it works</a></li>
+        <li><a href="./index.html#demo">RCA simulator</a></li>
+        <li><a href="./index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="./index.html#integrations">Integrations</a></li>
+        <li><a href="./index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="./docs/getting-started.html">Getting started</a></li>
+        <li><a href="./docs/index.html">All documentation</a></li>
+        <li><a href="./docs/api/index.html">API reference</a></li>
+        <li><a href="./docs/tunables/index.html">Configuration</a></li>
+        <li><a href="./docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="./assets/js/main.js"></script>
+<script defer src="./assets/js/home.js"></script>
+</body>
+</html>

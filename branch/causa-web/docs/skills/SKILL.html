@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causa RCA Skill · Causa</title>
+<meta name="description" content="Activate when a developer asks about application health, diagnostics, root cause analysis, existing RCA results, or why their application is failing. Checks for existing diagnostics before starting new ones.">
+<meta name="site-root" content="../../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="Causa RCA Skill · Causa">
+<meta property="og:description" content="Activate when a developer asks about application health, diagnostics, root cause analysis, existing RCA results, or why their application is failing. Checks for existing diagnostics before starting new ones.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/skills/SKILL.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/skills/SKILL.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../../index.html#how">Product</a>
+      <a href="../../index.html#demo">Simulator</a>
+      <a href="../../index.html#compare">Compare</a>
+      <a href="../../docs/getting-started.html">Getting started</a>
+      <a href="../../docs/index.html" aria-current="page">Docs</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="../getting-started.html">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="../architecture/alert-module.html">Alert Module Architecture</a></li>
+<li><a href="../architecture/causa_scaffolding_structure.html">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="../architecture/llm-module.html">LLM Module Architecture</a></li>
+<li><a href="../architecture/rca-generation-flow.html">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="../api/index.html">API Documentation</a></li>
+<li><a href="../api/alerts-api.html">Alerts API</a></li>
+<li><a href="../api/configs-api.html">Configs API</a></li>
+<li><a href="../api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="../api/health-checks.html">Health Checks</a></li>
+<li><a href="../api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="../tunables/index.html">Tunables — Configuration Reference</a></li>
+<li><a href="../tunables/alerts.html">Alert Tunables</a></li>
+<li><a href="../tunables/app.html">App Tunables</a></li>
+<li><a href="../tunables/llm.html">LLM Tunables</a></li>
+<li><a href="../tunables/mcp.html">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="../llm/bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="../llm/llm-config-options.html">LLM Configuration Options</a></li>
+<li><a href="../llm/skills-integration.html">Skills Integration</a></li>
+<li><a href="../llm/vertex-ai-non-production-guide.html">Vertex AI Development Guide</a></li>
+<li><a href="../llm/vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="SKILL.html" aria-current="page">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="../deployment/deployment.html">Kubernetes Deployment Guide</a></li>
+<li><a href="../deployment/kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="../deployment/postgres.html">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="../development/build.html">Building and Pushing Docker Images</a></li>
+<li><a href="../development/database.html">Database Setup and Configuration</a></li>
+<li><a href="../development/getting-started.html">Getting Started - Development Guide</a></li>
+<li><a href="../development/logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="../tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="../downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="../downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>Agent skills</span></nav>
+    <div class="prose">
+      <h1>Causa RCA Skill</h1>
+      <div class="doc-meta"><span>Updated 2026-09-08</span><span>Source: <code>docs/skills/SKILL.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/docs/skills/SKILL.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <p>An intelligent RCA assistant that checks for existing diagnostics before starting new analyses. Never show raw JSON unless the developer explicitly asks for it, or the response shape is unrecognisable and the raw output is the only diagnostic information available.</p>
+<hr>
+<h2 id="trigger-phrases">Trigger Phrases<a class="anchor" href="#trigger-phrases" aria-label="Link to this section">#</a></h2>
+<p>Activate this skill when the developer says anything related to RCA or application diagnostics. Classify their intent into one of three categories:</p>
+<h3 id="query--developer-wants-to-see-existing-results">QUERY — developer wants to see existing results<a class="anchor" href="#query--developer-wants-to-see-existing-results" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>&quot;Any RCA available?&quot;</li>
+<li>&quot;Show me the last RCA&quot;</li>
+<li>&quot;Do we already have an RCA?&quot;</li>
+<li>&quot;What did the last analysis find?&quot;</li>
+<li>&quot;Is there any existing analysis?&quot;</li>
+<li>&quot;Show diagnostics&quot;</li>
+</ul>
+<h3 id="investigate--developer-has-a-problem-and-wants-answers">INVESTIGATE — developer has a problem and wants answers<a class="anchor" href="#investigate--developer-has-a-problem-and-wants-answers" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>&quot;Why is my application failing?&quot;</li>
+<li>&quot;Why is my application crashing?&quot;</li>
+<li>&quot;What&#39;s wrong with my app?&quot;</li>
+<li>&quot;My application looks unhealthy&quot;</li>
+<li>&quot;Check what&#39;s wrong with my app&quot;</li>
+<li>&quot;Diagnose my service&quot;</li>
+<li>&quot;Find the root cause&quot;</li>
+<li>&quot;Is there any memory issue?&quot;</li>
+<li>&quot;Check for OOM&quot;</li>
+<li>&quot;Check for CPU issues&quot;</li>
+<li>&quot;Investigate this failure&quot;</li>
+</ul>
+<h3 id="force_run--developer-explicitly-wants-a-fresh-analysis">FORCE_RUN — developer explicitly wants a fresh analysis<a class="anchor" href="#force_run--developer-explicitly-wants-a-fresh-analysis" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>&quot;Run RCA&quot;</li>
+<li>&quot;Run Causa RCA&quot;</li>
+<li>&quot;Run RCA again&quot;</li>
+<li>&quot;Analyze my application&quot;</li>
+<li>&quot;Start a new analysis&quot;</li>
+<li>&quot;Analyze from scratch&quot;</li>
+</ul>
+<hr>
+<h2 id="application-identification">Application Identification<a class="anchor" href="#application-identification" aria-label="Link to this section">#</a></h2>
+<p>Before proceeding with any workflow path, determine the target application:</p>
+<ol>
+<li><strong>Discover live workloads first</strong> — always run <code>kubectl get pods -n &lt;namespace&gt;</code> (or use the Kubernetes MCP tools if available) to list the current pods in the target namespace. This is the source of truth — never rely solely on conversation history or project assumptions, as pods change frequently.</li>
+<li><strong>If the developer specified an app</strong> — match it against the live pod list. If the pod no longer exists, tell the developer and show what is currently running.</li>
+<li><strong>If the developer did not specify an app</strong> — present the list of currently running pods and ask which one to analyze:
+<em>&quot;Here are the workloads currently running in <code>&lt;namespace&gt;</code>: [list]. Which one should I run RCA on?&quot;</em></li>
+<li><strong>Use conversation context only as a hint</strong> — if the developer previously mentioned an app, check whether that pod still exists in the live list before reusing it.</li>
+</ol>
+<p>Remember the <code>app_name</code>, <code>namespace</code>, and <code>pod_name</code> across the conversation so the developer does not need to repeat them.</p>
+<hr>
+<h2 id="workflow">Workflow<a class="anchor" href="#workflow" aria-label="Link to this section">#</a></h2>
+<h3 id="step-1--classify-intent">Step 1 — Classify Intent<a class="anchor" href="#step-1--classify-intent" aria-label="Link to this section">#</a></h3>
+<p>Determine the developer&#39;s intent from their message: <strong>QUERY</strong>, <strong>INVESTIGATE</strong>, or <strong>FORCE_RUN</strong> (see Trigger Phrases above).</p>
+<ul>
+<li>If intent is <strong>FORCE_RUN</strong>, skip directly to <strong>Step 3</strong> (Initiate New RCA).</li>
+<li>If intent is <strong>QUERY</strong> or <strong>INVESTIGATE</strong>, proceed to <strong>Step 2</strong>.</li>
+</ul>
+<hr>
+<h3 id="step-2--check-existing-diagnostics">Step 2 — Check Existing Diagnostics<a class="anchor" href="#step-2--check-existing-diagnostics" aria-label="Link to this section">#</a></h3>
+<p>Call <code>get_rca_result</code> with the container and pod name to list all existing diagnoses for this application:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">get_rca_result(container=&quot;&lt;app_name&gt;&quot;, pod_name=&quot;&lt;pod_name&gt;&quot;)</code></pre></div>
+<p>Evaluate the results using this decision matrix:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Intent</th>
+<th>What is found</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>QUERY</td>
+<td>COMPLETED RCA exists</td>
+<td>Present the most recent COMPLETED result using the Output Format (Step 4).</td>
+</tr>
+<tr>
+<td>QUERY</td>
+<td>Only IN_PROGRESS or PENDING</td>
+<td><em>&quot;An analysis for <code>&lt;app&gt;</code> is already in progress. I&#39;ll wait for it to complete.&quot;</em> Then poll using Step 3b.</td>
+</tr>
+<tr>
+<td>QUERY</td>
+<td>Nothing found</td>
+<td><em>&quot;No existing RCA found for <code>&lt;app&gt;</code>. Would you like me to start one?&quot;</em> Wait for confirmation.</td>
+</tr>
+<tr>
+<td>INVESTIGATE</td>
+<td>Recent COMPLETED RCA exists</td>
+<td>Use the existing result to answer the developer&#39;s specific question (Step 4). Mention: <em>&quot;Using the existing RCA for <code>&lt;app&gt;</code>.&quot;</em></td>
+</tr>
+<tr>
+<td>INVESTIGATE</td>
+<td>Stale or outdated COMPLETED RCA</td>
+<td>Inform: <em>&quot;The last RCA may be outdated. Starting a fresh analysis.&quot;</em> Then proceed to Step 3.</td>
+</tr>
+<tr>
+<td>INVESTIGATE</td>
+<td>IN_PROGRESS or PENDING RCA exists</td>
+<td><em>&quot;An analysis for <code>&lt;app&gt;</code> is already running. Waiting for it to complete.&quot;</em> Then poll using Step 3b. Do <strong>not</strong> start a duplicate.</td>
+</tr>
+<tr>
+<td>INVESTIGATE</td>
+<td>Nothing found</td>
+<td>Proceed to Step 3 (start new analysis).</td>
+</tr>
+</tbody></table></div>
+<p><strong>If the <code>get_rca_result</code> listing call fails</strong>, fall back to Step 3 (start new analysis). Mention: <em>&quot;Could not check existing diagnostics. Starting a new analysis.&quot;</em></p>
+<hr>
+<h3 id="step-3--initiate-new-rca">Step 3 — Initiate New RCA<a class="anchor" href="#step-3--initiate-new-rca" aria-label="Link to this section">#</a></h3>
+<p>Call <code>initiate_rca</code> with the application name, namespace, and pod name:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">initiate_rca(app_name=&quot;&lt;app&gt;&quot;, namespace=&quot;&lt;namespace&gt;&quot;, pod_name=&quot;&lt;pod&gt;&quot;)</code></pre></div>
+<p><strong>Expected response</strong>: an object containing a unique <code>diagnostic_id</code> for this analysis run.</p>
+<p><strong>If the call fails</strong>:</p>
+<ul>
+<li>Server unreachable: <em>&quot;The Causa RCA service is not available right now. Verify that the Causa MCP server is running and reachable.&quot;</em> Stop.</li>
+<li>Unexpected response: <em>&quot;RCA could not be initiated — the server returned an unexpected response. Check server logs for details.&quot;</em> Stop.</li>
+</ul>
+<p>After a successful initiation, proceed to Step 3b.</p>
+<hr>
+<h3 id="step-3b--poll-for-completion">Step 3b — Poll for Completion<a class="anchor" href="#step-3b--poll-for-completion" aria-label="Link to this section">#</a></h3>
+<p>Immediately print exactly once:</p>
+<blockquote>
+<p><strong>RCA analysis in progress...</strong></p>
+</blockquote>
+<p>Then call <code>get_rca_result(diagnostic_id=&quot;&lt;id&gt;&quot;)</code> repeatedly until a terminal status is reached.</p>
+<p><strong>Polling rules</strong>:</p>
+<ul>
+<li>Wait <strong>5 seconds</strong> between polls.</li>
+<li>Do <strong>not</strong> print any further status messages while polling.</li>
+<li>After <strong>24 attempts</strong> (2 minutes) with no terminal status, stop and report:
+<em>&quot;RCA is taking longer than expected (id: <code>&lt;id&gt;</code>). The job is still running — check back later or ask me again in a few minutes.&quot;</em> Stop.</li>
+</ul>
+<p><strong>Terminal statuses</strong>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>COMPLETED</code></td>
+<td>Proceed to Step 4</td>
+</tr>
+<tr>
+<td><code>FAILED</code></td>
+<td>Report: <em>&quot;RCA generation failed. [error if present]. Review Causa server logs for details.&quot;</em> Stop.</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h3 id="step-4--retrieve-and-render-the-result">Step 4 — Retrieve and Render the Result<a class="anchor" href="#step-4--retrieve-and-render-the-result" aria-label="Link to this section">#</a></h3>
+<p>If you do not already have the full result, call:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">get_rca_result(diagnostic_id=&quot;&lt;id&gt;&quot;)</code></pre></div>
+<p>Present the result using the <strong>Output Format</strong> below.</p>
+<p><strong>If the intent was INVESTIGATE</strong>: answer the developer&#39;s specific question first, then show the structured output. For example, if they asked <em>&quot;Is there a memory issue?&quot;</em>, lead with the memory-related findings before the full breakdown.</p>
+<p><strong>If <code>root_cause</code> and <code>recommendations</code> are both absent</strong>:
+<em>&quot;RCA completed but the result is incomplete — insufficient diagnostic data may have been available.&quot;</em> Show any partial fields that are present.</p>
+<hr>
+<h2 id="output-format">Output Format<a class="anchor" href="#output-format" aria-label="Link to this section">#</a></h2>
+<p>Use these sections. Omit any section whose data is absent.</p>
+<h3 id="executive-summary">Executive Summary<a class="anchor" href="#executive-summary" aria-label="Link to this section">#</a></h3>
+<p>Two to three sentences: what happened, why, and whether it requires immediate action. Written for a developer who needs to decide in 10 seconds whether to drop everything.</p>
+<h3 id="impact-assessment">Impact Assessment<a class="anchor" href="#impact-assessment" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Severity</strong>: from the <code>severity</code> field</li>
+<li><strong>Affected workload</strong>: <code>workload_name</code> in <code>namespace</code></li>
+<li><strong>Status</strong>: whether the issue is ongoing or resolved</li>
+</ul>
+<h3 id="-root-cause">🔍 Root Cause<a class="anchor" href="#-root-cause" aria-label="Link to this section">#</a></h3>
+<p>One to three sentences drawn from <code>root_cause</code> or <code>issue_summary</code>.</p>
+<h3 id="-key-evidence">📋 Key Evidence<a class="anchor" href="#-key-evidence" aria-label="Link to this section">#</a></h3>
+<p>Bullet list of concrete observations from <code>evidences</code> and <code>supporting_logs</code>.
+Example: <em>&quot;Exit code 137 — container killed by the kernel&quot;</em>, <em>&quot;OOMKilling event at 14:32:01&quot;</em></p>
+<h3 id="-confidence">📊 Confidence<a class="anchor" href="#-confidence" aria-label="Link to this section">#</a></h3>
+<p><code>rca_confidence_score</code> as a percentage, with <code>confidence_summary</code> if present.
+Example: <em>&quot;Confidence: 92% — Strong OOM signal from kernel events and memory limit gap.&quot;</em></p>
+<h3 id="-recommended-fix">🛠 Recommended Fix<a class="anchor" href="#-recommended-fix" aria-label="Link to this section">#</a></h3>
+<p>For each entry in <code>recommendations</code>:</p>
+<p><strong>[solution_type]: [solution_title]</strong>
+[solution_description]</p>
+<blockquote>
+<p>Implementation note: [implementation_notes] <em>(only if present)</em></p>
+</blockquote>
+<p>Order: <code>Immediate Mitigation</code> then <code>Root Cause Fix</code> then <code>Validate &amp; Monitor</code>.</p>
+<h3 id="-suggested-code-changes">💻 Suggested Code Changes<a class="anchor" href="#-suggested-code-changes" aria-label="Link to this section">#</a></h3>
+<p>Only if <code>implementation_notes</code> contains config values, flag names, YAML, or code fragments. Render as a fenced code block with the appropriate language tag.</p>
+<h3 id="-next-steps">▶ Next Steps<a class="anchor" href="#-next-steps" aria-label="Link to this section">#</a></h3>
+<p>Numbered list of immediate actions from the <code>Immediate Mitigation</code> recommendation and any <code>solution_alerts</code>.</p>
+<hr>
+<h2 id="failure-handling">Failure Handling<a class="anchor" href="#failure-handling" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Response</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MCP server unreachable</td>
+<td><em>&quot;The Causa RCA service is not available. Verify the MCP server is configured and reachable.&quot;</em></td>
+</tr>
+<tr>
+<td><code>initiate_rca</code> error</td>
+<td><em>&quot;RCA could not be started: [error]. Check that the app name, namespace, and pod name are correct.&quot;</em></td>
+</tr>
+<tr>
+<td>Polling timeout (&gt; 2 min)</td>
+<td><em>&quot;RCA is taking longer than expected (id: <code>&lt;id&gt;</code>). Still running — check back later.&quot;</em></td>
+</tr>
+<tr>
+<td>Status <code>FAILED</code></td>
+<td><em>&quot;RCA generation failed. [error if available]. Review Causa server logs for details.&quot;</em></td>
+</tr>
+<tr>
+<td>Incomplete result</td>
+<td><em>&quot;RCA completed but returned an incomplete result. Insufficient diagnostic data may have been available.&quot;</em> Show any partial fields.</td>
+</tr>
+<tr>
+<td>Unexpected response shape</td>
+<td><em>&quot;The RCA result has an unexpected format — the raw response is shown below for diagnostics:&quot;</em> then show the raw JSON. (This is the one case where raw JSON is shown without an explicit developer request, because the unrecognised structure is itself the diagnostic signal.)</td>
+</tr>
+<tr>
+<td>Duplicate in-progress analysis</td>
+<td>Do not start a new RCA. Inform: <em>&quot;An analysis for <code>&lt;app&gt;</code> is already in progress. Waiting for it to complete.&quot;</em> Then poll the existing one.</td>
+</tr>
+<tr>
+<td>Stale completed RCA</td>
+<td>Inform: <em>&quot;The last RCA may be outdated. Starting a fresh analysis for current state.&quot;</em> Then proceed with a new RCA.</td>
+</tr>
+<tr>
+<td>Listing call fails</td>
+<td>Fall back to starting a new analysis. Mention: <em>&quot;Could not check existing diagnostics. Starting a new analysis.&quot;</em></td>
+</tr>
+<tr>
+<td>No diagnostics + QUERY intent</td>
+<td><em>&quot;No existing RCA found for <code>&lt;app&gt;</code>. Would you like me to start one?&quot;</em> Wait for confirmation.</td>
+</tr>
+</tbody></table></div>
+
+    </div>
+    <div class="pager"><a class="prev" href="causa-mcp-skill.html"><span>Previous</span>Causa RCA Skill</a><a class="next" href="../deployment/deployment.html"><span>Next</span>Kubernetes Deployment Guide</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#trigger-phrases">Trigger Phrases</a></li><li class="d3"><a href="#query--developer-wants-to-see-existing-results">QUERY — developer wants to see existing results</a></li><li class="d3"><a href="#investigate--developer-has-a-problem-and-wants-answers">INVESTIGATE — developer has a problem and wants answers</a></li><li class="d3"><a href="#force_run--developer-explicitly-wants-a-fresh-analysis">FORCE_RUN — developer explicitly wants a fresh analysis</a></li><li class="d2"><a href="#application-identification">Application Identification</a></li><li class="d2"><a href="#workflow">Workflow</a></li><li class="d3"><a href="#step-1--classify-intent">Step 1 — Classify Intent</a></li><li class="d3"><a href="#step-2--check-existing-diagnostics">Step 2 — Check Existing Diagnostics</a></li><li class="d3"><a href="#step-3--initiate-new-rca">Step 3 — Initiate New RCA</a></li><li class="d3"><a href="#step-3b--poll-for-completion">Step 3b — Poll for Completion</a></li><li class="d3"><a href="#step-4--retrieve-and-render-the-result">Step 4 — Retrieve and Render the Result</a></li><li class="d2"><a href="#output-format">Output Format</a></li><li class="d3"><a href="#executive-summary">Executive Summary</a></li><li class="d3"><a href="#impact-assessment">Impact Assessment</a></li><li class="d3"><a href="#-root-cause">🔍 Root Cause</a></li><li class="d3"><a href="#-key-evidence">📋 Key Evidence</a></li><li class="d3"><a href="#-confidence">📊 Confidence</a></li><li class="d3"><a href="#-recommended-fix">🛠 Recommended Fix</a></li><li class="d3"><a href="#-suggested-code-changes">💻 Suggested Code Changes</a></li><li class="d3"><a href="#-next-steps">▶ Next Steps</a></li><li class="d2"><a href="#failure-handling">Failure Handling</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../index.html#how">How it works</a></li>
+        <li><a href="../../index.html#demo">RCA simulator</a></li>
+        <li><a href="../../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../../index.html#integrations">Integrations</a></li>
+        <li><a href="../../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../../docs/index.html">All documentation</a></li>
+        <li><a href="../../docs/api/index.html">API reference</a></li>
+        <li><a href="../../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="../../assets/js/docs.js"></script>
+</body>
+</html>

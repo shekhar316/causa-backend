@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PostgreSQL with pgvector Deployment · Causa</title>
+<meta name="description" content="This guide covers deploying PostgreSQL 17 with pgvector extension using CloudNativePG operator for both Kind and OpenShift clusters.">
+<meta name="site-root" content="../../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="PostgreSQL with pgvector Deployment · Causa">
+<meta property="og:description" content="This guide covers deploying PostgreSQL 17 with pgvector extension using CloudNativePG operator for both Kind and OpenShift clusters.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/deployment/postgres.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/deployment/postgres.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../../index.html#how">Product</a>
+      <a href="../../index.html#demo">Simulator</a>
+      <a href="../../index.html#compare">Compare</a>
+      <a href="../../docs/getting-started.html">Getting started</a>
+      <a href="../../docs/index.html" aria-current="page">Docs</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="../getting-started.html">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="../architecture/alert-module.html">Alert Module Architecture</a></li>
+<li><a href="../architecture/causa_scaffolding_structure.html">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="../architecture/llm-module.html">LLM Module Architecture</a></li>
+<li><a href="../architecture/rca-generation-flow.html">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="../api/index.html">API Documentation</a></li>
+<li><a href="../api/alerts-api.html">Alerts API</a></li>
+<li><a href="../api/configs-api.html">Configs API</a></li>
+<li><a href="../api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="../api/health-checks.html">Health Checks</a></li>
+<li><a href="../api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="../tunables/index.html">Tunables — Configuration Reference</a></li>
+<li><a href="../tunables/alerts.html">Alert Tunables</a></li>
+<li><a href="../tunables/app.html">App Tunables</a></li>
+<li><a href="../tunables/llm.html">LLM Tunables</a></li>
+<li><a href="../tunables/mcp.html">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="../llm/bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="../llm/llm-config-options.html">LLM Configuration Options</a></li>
+<li><a href="../llm/skills-integration.html">Skills Integration</a></li>
+<li><a href="../llm/vertex-ai-non-production-guide.html">Vertex AI Development Guide</a></li>
+<li><a href="../llm/vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="../skills/causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="../skills/SKILL.html">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="deployment.html">Kubernetes Deployment Guide</a></li>
+<li><a href="kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="postgres.html" aria-current="page">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="../development/build.html">Building and Pushing Docker Images</a></li>
+<li><a href="../development/database.html">Database Setup and Configuration</a></li>
+<li><a href="../development/getting-started.html">Getting Started - Development Guide</a></li>
+<li><a href="../development/logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="../tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="../downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="../downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>Deployment</span></nav>
+    <div class="prose">
+      <h1>PostgreSQL with pgvector Deployment</h1>
+      <div class="doc-meta"><span>Updated 2026-06-09</span><span>Source: <code>docs/deployment/postgres.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/docs/deployment/postgres.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <p>This guide covers deploying PostgreSQL 17 with pgvector extension using CloudNativePG operator for both Kind and OpenShift clusters.</p>
+<h2 id="table-of-contents">Table of Contents<a class="anchor" href="#table-of-contents" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#architecture">Architecture</a></li>
+<li><a href="#quick-start">Quick Start</a></li>
+<li><a href="#platform-specific-details">Platform-Specific Details</a></li>
+<li><a href="#connection-information">Connection Information</a></li>
+</ul>
+<h2 id="overview">Overview<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<h3 id="components">Components<a class="anchor" href="#components" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Operator</strong>: CloudNativePG v1.29.1 (Cloud Native PostgreSQL)</li>
+<li><strong>PostgreSQL Version</strong>: 17</li>
+<li><strong>Extension</strong>: pgvector (for vector similarity search)</li>
+<li><strong>Database</strong>: diagnostics-tool-db</li>
+<li><strong>User</strong>: causa_backend (auto-generated password)</li>
+<li><strong>Storage</strong>: 10Gi (uses cluster default storage class)</li>
+<li><strong>Namespace</strong>: diagnostics-tool</li>
+</ul>
+<h3 id="key-features">Key Features<a class="anchor" href="#key-features" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>✅ Multi-platform support (Kind and OpenShift)</li>
+<li>✅ Automated operator installation (OLM for OpenShift, direct manifest for Kind)</li>
+<li>✅ OpenShift Security Context Constraints (SCC) compliant</li>
+<li>✅ pgvector extension pre-installed</li>
+<li>✅ Automatic credential management via Kubernetes secrets</li>
+</ul>
+<h2 id="architecture">Architecture<a class="anchor" href="#architecture" aria-label="Link to this section">#</a></h2>
+<h3 id="deployment-flow">Deployment Flow<a class="anchor" href="#deployment-flow" aria-label="Link to this section">#</a></h3>
+<figure class="diagram"><div class="mermaid" data-source="flowchart TD
+    A[Cluster Type Detection]
+
+    A --&gt; B[Kind]
+    A --&gt; C[OpenShift]
+
+    B --&gt; D[Direct Manifest Installation]
+    C --&gt; E[&quot;OLM Subscription (certified)&quot;]
+
+    D --&gt; F[cnpg-system namespace]
+    E --&gt; G[openshift-operators namespace]
+
+    F --&gt; H[CloudNativePG Operator]
+    G --&gt; H
+
+    H --&gt; I[&quot;PostgreSQL Cluster (diagnostics-tool-db)&quot;]">flowchart TD
+    A[Cluster Type Detection]
+
+    A --&gt; B[Kind]
+    A --&gt; C[OpenShift]
+
+    B --&gt; D[Direct Manifest Installation]
+    C --&gt; E[&quot;OLM Subscription (certified)&quot;]
+
+    D --&gt; F[cnpg-system namespace]
+    E --&gt; G[openshift-operators namespace]
+
+    F --&gt; H[CloudNativePG Operator]
+    G --&gt; H
+
+    H --&gt; I[&quot;PostgreSQL Cluster (diagnostics-tool-db)&quot;]</div></figure>
+<h2 id="quick-start">Quick Start<a class="anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<h3 id="1-build-custom-postgresql-image">1. Build Custom PostgreSQL Image<a class="anchor" href="#1-build-custom-postgresql-image" aria-label="Link to this section">#</a></h3>
+<p>The custom image includes PostgreSQL 17 with pgvector extension and OpenShift SCC compliance.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Build and push the image with pgvector</span>
+<span class="hljs-built_in">cd</span> scripts/postgres
+./build-postgres-image.sh -p
+
+<span class="hljs-comment"># Or with custom tag</span>
+./build-postgres-image.sh -t 17.1 -p</code></pre></div>
+<p><strong>Image Features:</strong></p>
+<ul>
+<li>Based on <code>postgres:17</code> official image</li>
+<li>Includes <code>postgresql-17-pgvector</code> package</li>
+<li>OpenShift SCC compliant (group 0 permissions)</li>
+<li>Multi-platform support (amd64/arm64)</li>
+</ul>
+<h3 id="2-deploy-postgresql">2. Deploy PostgreSQL<a class="anchor" href="#2-deploy-postgresql" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Deploy on Kind cluster</span>
+./scripts/postgres/deploy-postgres.sh -c kind
+
+<span class="hljs-comment"># Deploy on OpenShift cluster</span>
+./scripts/postgres/deploy-postgres.sh -c openshift
+
+<span class="hljs-comment"># Deploy with custom image</span>
+./scripts/postgres/deploy-postgres.sh -c kind -i quay.io/myorg/postgres-pgvector:17</code></pre></div>
+<h3 id="3-terminatecleanup">3. Terminate/Cleanup<a class="anchor" href="#3-terminatecleanup" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Remove PostgreSQL cluster and operator</span>
+./scripts/postgres/deploy-postgres.sh -c kind -t
+
+<span class="hljs-comment"># For OpenShift</span>
+./scripts/postgres/deploy-postgres.sh -c openshift -t</code></pre></div>
+<h2 id="platform-specific-details">Platform-Specific Details<a class="anchor" href="#platform-specific-details" aria-label="Link to this section">#</a></h2>
+<h3 id="kind-kubernetes-in-docker">Kind (Kubernetes in Docker)<a class="anchor" href="#kind-kubernetes-in-docker" aria-label="Link to this section">#</a></h3>
+<h4 id="installation-method-direct-manifest">Installation Method: Direct Manifest<a class="anchor" href="#installation-method-direct-manifest" aria-label="Link to this section">#</a></h4>
+<p>The operator is installed directly from the official CloudNativePG GitHub releases:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Operator URL</span>
+https://raw.githubusercontent.com/cloudnative-pg/cloudnative-pg/release-1.29/releases/cnpg-1.29.1.yaml</code></pre></div>
+<p><strong>Namespace:</strong> <code>cnpg-system</code></p>
+<p><strong>Components Created:</strong></p>
+<ul>
+<li>Namespace: <code>cnpg-system</code></li>
+<li>Deployment: <code>cnpg-controller-manager</code></li>
+<li>ServiceAccount, RBAC, CRDs</li>
+<li>Webhook configurations</li>
+</ul>
+<p><strong>Advantages:</strong></p>
+<ul>
+<li>✅ Simple and fast installation</li>
+<li>✅ No additional dependencies</li>
+<li>✅ Direct version control</li>
+<li>✅ Easy to upgrade/downgrade</li>
+</ul>
+<h3 id="openshift">OpenShift<a class="anchor" href="#openshift" aria-label="Link to this section">#</a></h3>
+<h4 id="installation-method-olm-operator-lifecycle-manager">Installation Method: OLM (Operator Lifecycle Manager)<a class="anchor" href="#installation-method-olm-operator-lifecycle-manager" aria-label="Link to this section">#</a></h4>
+<p>OpenShift uses OLM for operator management, which provides:</p>
+<ul>
+<li>Automated dependency resolution</li>
+<li>Upgrade management</li>
+<li>Operator health monitoring</li>
+<li>Certified operator catalog</li>
+</ul>
+<p><strong>OLM Subscription:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">operators.coreos.com/v1alpha1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Subscription</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">cloudnative-pg</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">openshift-operators</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">channel:</span> <span class="hljs-string">stable-v1</span>              <span class="hljs-comment"># Operator channel</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">cloudnative-pg</span>
+  <span class="hljs-attr">source:</span> <span class="hljs-string">certified-operators</span>     <span class="hljs-comment"># Red Hat certified catalog</span>
+  <span class="hljs-attr">sourceNamespace:</span> <span class="hljs-string">openshift-marketplace</span></code></pre></div>
+<p><strong>Namespace:</strong> <code>openshift-operators</code> (cluster-wide)</p>
+<p><strong>Installation Flow:</strong></p>
+<ol>
+<li><strong>Subscription Created</strong> → OLM detects the subscription</li>
+<li><strong>CSV (ClusterServiceVersion) Created</strong> → Operator metadata and requirements</li>
+<li><strong>Operator Deployed</strong> → Controller manager pods started</li>
+<li><strong>InstallPlan Executed</strong> → CRDs and RBAC created</li>
+</ol>
+<p><strong>Why OLM for OpenShift?</strong></p>
+<ol>
+<li><p><strong>Security Context Constraints (SCC) Compliance</strong></p>
+<ul>
+<li>OLM-installed operators automatically get proper SCC permissions</li>
+<li>Handles UID/GID restrictions correctly</li>
+<li>Manages security policies</li>
+</ul>
+</li>
+<li><p><strong>Certified Operators</strong></p>
+<ul>
+<li>Red Hat certified and tested</li>
+<li>Enterprise support available</li>
+<li>Regular security updates</li>
+</ul>
+</li>
+<li><p><strong>Automated Management</strong></p>
+<ul>
+<li>Automatic updates within channel</li>
+<li>Dependency resolution</li>
+<li>Health monitoring</li>
+</ul>
+</li>
+<li><p><strong>Multi-tenancy Support</strong></p>
+<ul>
+<li>Proper namespace isolation</li>
+<li>RBAC integration</li>
+<li>Audit logging</li>
+</ul>
+</li>
+</ol>
+<h4 id="security-context-constraints-scc">Security Context Constraints (SCC)<a class="anchor" href="#security-context-constraints-scc" aria-label="Link to this section">#</a></h4>
+<p>OpenShift enforces strict security policies through SCCs. Our PostgreSQL deployment is SCC-compliant:</p>
+<p><strong>Key SCC Requirements:</strong></p>
+<ol>
+<li><p><strong>No Fixed UID</strong></p>
+<ul>
+<li>OpenShift assigns random UIDs from namespace range</li>
+<li>Our Dockerfile removes <code>USER 26</code> directive</li>
+<li>Allows OpenShift to inject UID dynamically</li>
+</ul>
+</li>
+<li><p><strong>Group 0 Permissions</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">dockerfile</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-dockerfile"><span class="hljs-comment"># In Dockerfile</span>
+<span class="hljs-keyword">RUN</span><span class="language-bash"> <span class="hljs-built_in">chgrp</span> -R 0 /var/lib/postgresql /var/run/postgresql &amp;&amp; \
+    <span class="hljs-built_in">chmod</span> -R g=u /var/lib/postgresql /var/run/postgresql</span></code></pre></div>
+<ul>
+<li>Files owned by group 0 (root group)</li>
+<li>Group has same permissions as user</li>
+<li>Allows any UID in group 0 to access files</li>
+</ul>
+</li>
+<li><p><strong>No Privileged Operations</strong></p>
+<ul>
+<li>No root access required</li>
+<li>No host path mounts</li>
+<li>No privileged ports</li>
+</ul>
+</li>
+</ol>
+<p><strong>Why This Matters:</strong></p>
+<ul>
+<li>❌ <strong>Without SCC compliance</strong>: Pods fail to start with permission errors</li>
+<li>✅ <strong>With SCC compliance</strong>: Pods start successfully with any assigned UID</li>
+<li>🔒 <strong>Security</strong>: Prevents privilege escalation and container breakout</li>
+</ul>
+<h2 id="connection-information">Connection Information<a class="anchor" href="#connection-information" aria-label="Link to this section">#</a></h2>
+<h3 id="from-within-kubernetesopenshift">From within Kubernetes/OpenShift<a class="anchor" href="#from-within-kubernetesopenshift" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">Host:</span> <span class="hljs-string">diagnostics-tool-db-rw.diagnostics-tool.svc.cluster.local</span>
+<span class="hljs-attr">Port:</span> <span class="hljs-number">5432</span>
+<span class="hljs-attr">Database:</span> <span class="hljs-string">diagnostics-tool-db</span>
+<span class="hljs-attr">User:</span> <span class="hljs-string">causa_backend</span>
+<span class="hljs-attr">Password:</span> <span class="hljs-string">(stored</span> <span class="hljs-string">in</span> <span class="hljs-string">secret)</span></code></pre></div>
+<h3 id="service-endpoints">Service Endpoints<a class="anchor" href="#service-endpoints" aria-label="Link to this section">#</a></h3>
+<p>CloudNativePG creates multiple service endpoints:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Read-Write service (primary)</span>
+diagnostics-tool-db-rw.diagnostics-tool.svc.cluster.local:5432
+
+<span class="hljs-comment"># Read-Only service (replicas, if configured)</span>
+diagnostics-tool-db-ro.diagnostics-tool.svc.cluster.local:5432
+
+<span class="hljs-comment"># Any instance (for admin tasks)</span>
+diagnostics-tool-db.diagnostics-tool.svc.cluster.local:5432</code></pre></div>
+<h3 id="get-credentials">Get Credentials<a class="anchor" href="#get-credentials" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Get password</span>
+kubectl get secret diagnostics-tool-db-app -n diagnostics-tool \
+  -o jsonpath=<span class="hljs-string">&#x27;{.data.password}&#x27;</span> | <span class="hljs-built_in">base64</span> -d
+
+<span class="hljs-comment"># Get username</span>
+kubectl get secret diagnostics-tool-db-app -n diagnostics-tool \
+  -o jsonpath=<span class="hljs-string">&#x27;{.data.username}&#x27;</span> | <span class="hljs-built_in">base64</span> -d
+
+<span class="hljs-comment"># Get full connection URI</span>
+kubectl get secret diagnostics-tool-db-app -n diagnostics-tool \
+  -o jsonpath=<span class="hljs-string">&#x27;{.data.uri}&#x27;</span> | <span class="hljs-built_in">base64</span> -d</code></pre></div>
+<h3 id="connection-string">Connection String<a class="anchor" href="#connection-string" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Standard format</span>
+postgresql://causa_backend:PASSWORD@diagnostics-tool-db-rw.diagnostics-tool.svc.cluster.local:5432/diagnostics-tool-db
+
+<span class="hljs-comment"># JDBC format</span>
+jdbc:postgresql://diagnostics-tool-db-rw.diagnostics-tool.svc.cluster.local:5432/diagnostics-tool-db</code></pre></div>
+<h2 id="directory-structure">Directory Structure<a class="anchor" href="#directory-structure" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">deployment/
+└── postgres/
+    ├── Dockerfile                    # Custom PostgreSQL image with pgvector
+    └── postgres-cluster.yaml         # CloudNativePG cluster manifest
+
+
+scripts/
+└── postgres/
+    ├── build-postgres-image.sh       # Multi-platform image build script
+    └── deploy-postgres.sh            # Deployment script with OLM support
+
+docs/
+└── deployment/
+    └── postgres.md                   # This documentation</code></pre></div>
+<h2 id="resources">Resources<a class="anchor" href="#resources" aria-label="Link to this section">#</a></h2>
+<h3 id="official-documentation">Official Documentation<a class="anchor" href="#official-documentation" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><a href="https://cloudnative-pg.io/" class="ext" target="_blank" rel="noopener noreferrer">CloudNativePG Documentation</a></li>
+<li><a href="https://github.com/cloudnative-pg/cloudnative-pg" class="ext" target="_blank" rel="noopener noreferrer">CloudNativePG GitHub</a></li>
+<li><a href="https://github.com/pgvector/pgvector" class="ext" target="_blank" rel="noopener noreferrer">pgvector Documentation</a></li>
+</ul>
+<h3 id="openshift-specific">OpenShift Specific<a class="anchor" href="#openshift-specific" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><a href="https://docs.openshift.com/container-platform/latest/operators/understanding/olm/olm-understanding-olm.html" class="ext" target="_blank" rel="noopener noreferrer">OpenShift OLM Documentation</a></li>
+<li><a href="https://docs.openshift.com/container-platform/latest/authentication/managing-security-context-constraints.html" class="ext" target="_blank" rel="noopener noreferrer">OpenShift SCC Documentation</a></li>
+<li><a href="https://catalog.redhat.com/software/operators/search" class="ext" target="_blank" rel="noopener noreferrer">Certified Operators Catalog</a></li>
+</ul>
+
+    </div>
+    <div class="pager"><a class="prev" href="kubernetes-secrets.html"><span>Previous</span>Kubernetes Secrets</a><a class="next" href="../development/build.html"><span>Next</span>Building and Pushing Docker Images</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#table-of-contents">Table of Contents</a></li><li class="d2"><a href="#overview">Overview</a></li><li class="d3"><a href="#components">Components</a></li><li class="d3"><a href="#key-features">Key Features</a></li><li class="d2"><a href="#architecture">Architecture</a></li><li class="d3"><a href="#deployment-flow">Deployment Flow</a></li><li class="d2"><a href="#quick-start">Quick Start</a></li><li class="d3"><a href="#1-build-custom-postgresql-image">1. Build Custom PostgreSQL Image</a></li><li class="d3"><a href="#2-deploy-postgresql">2. Deploy PostgreSQL</a></li><li class="d3"><a href="#3-terminatecleanup">3. Terminate/Cleanup</a></li><li class="d2"><a href="#platform-specific-details">Platform-Specific Details</a></li><li class="d3"><a href="#kind-kubernetes-in-docker">Kind (Kubernetes in Docker)</a></li><li class="d3"><a href="#openshift">OpenShift</a></li><li class="d2"><a href="#connection-information">Connection Information</a></li><li class="d3"><a href="#from-within-kubernetesopenshift">From within Kubernetes/OpenShift</a></li><li class="d3"><a href="#service-endpoints">Service Endpoints</a></li><li class="d3"><a href="#get-credentials">Get Credentials</a></li><li class="d3"><a href="#connection-string">Connection String</a></li><li class="d2"><a href="#directory-structure">Directory Structure</a></li><li class="d2"><a href="#resources">Resources</a></li><li class="d3"><a href="#official-documentation">Official Documentation</a></li><li class="d3"><a href="#openshift-specific">OpenShift Specific</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../index.html#how">How it works</a></li>
+        <li><a href="../../index.html#demo">RCA simulator</a></li>
+        <li><a href="../../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../../index.html#integrations">Integrations</a></li>
+        <li><a href="../../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../../docs/index.html">All documentation</a></li>
+        <li><a href="../../docs/api/index.html">API reference</a></li>
+        <li><a href="../../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="../../assets/js/vendor/mermaid.min.js"></script>
+<script defer src="../../assets/js/docs.js"></script>
+</body>
+</html>

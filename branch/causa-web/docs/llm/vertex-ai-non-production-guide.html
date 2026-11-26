@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vertex AI Development Guide · Causa</title>
+<meta name="description" content="Application Default Credentials (ADC) Setup for Local, KIND, and OpenShift Development">
+<meta name="site-root" content="../../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="Vertex AI Development Guide · Causa">
+<meta property="og:description" content="Application Default Credentials (ADC) Setup for Local, KIND, and OpenShift Development">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/llm/vertex-ai-non-production-guide.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/llm/vertex-ai-non-production-guide.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../../index.html#how">Product</a>
+      <a href="../../index.html#demo">Simulator</a>
+      <a href="../../index.html#compare">Compare</a>
+      <a href="../../docs/getting-started.html">Getting started</a>
+      <a href="../../docs/index.html" aria-current="page">Docs</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="../getting-started.html">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="../architecture/alert-module.html">Alert Module Architecture</a></li>
+<li><a href="../architecture/causa_scaffolding_structure.html">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="../architecture/llm-module.html">LLM Module Architecture</a></li>
+<li><a href="../architecture/rca-generation-flow.html">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="../api/index.html">API Documentation</a></li>
+<li><a href="../api/alerts-api.html">Alerts API</a></li>
+<li><a href="../api/configs-api.html">Configs API</a></li>
+<li><a href="../api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="../api/health-checks.html">Health Checks</a></li>
+<li><a href="../api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="../tunables/index.html">Tunables — Configuration Reference</a></li>
+<li><a href="../tunables/alerts.html">Alert Tunables</a></li>
+<li><a href="../tunables/app.html">App Tunables</a></li>
+<li><a href="../tunables/llm.html">LLM Tunables</a></li>
+<li><a href="../tunables/mcp.html">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="llm-config-options.html">LLM Configuration Options</a></li>
+<li><a href="skills-integration.html">Skills Integration</a></li>
+<li><a href="vertex-ai-non-production-guide.html" aria-current="page">Vertex AI Development Guide</a></li>
+<li><a href="vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="../skills/causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="../skills/SKILL.html">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="../deployment/deployment.html">Kubernetes Deployment Guide</a></li>
+<li><a href="../deployment/kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="../deployment/postgres.html">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="../development/build.html">Building and Pushing Docker Images</a></li>
+<li><a href="../development/database.html">Database Setup and Configuration</a></li>
+<li><a href="../development/getting-started.html">Getting Started - Development Guide</a></li>
+<li><a href="../development/logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="../tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="../downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="../downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>LLM providers</span></nav>
+    <div class="prose">
+      <h1>Vertex AI Development Guide</h1>
+      <div class="doc-meta"><span>Updated 2026-06-10</span><span>Source: <code>docs/llm/vertex-ai-non-production-guide.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/docs/llm/vertex-ai-non-production-guide.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <p><strong>Application Default Credentials (ADC) Setup for Local, KIND, and OpenShift Development</strong></p>
+<p>⚠️ <strong>FOR DEVELOPMENT AND POC ONLY - DO NOT USE IN PRODUCTION</strong></p>
+<hr>
+<h2 id="overview">Overview<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<p>This guide covers setting up Claude via Google Vertex AI for <strong>development environments</strong> using Application Default Credentials (ADC).</p>
+<h3 id="why-adc-for-development">Why ADC for Development?<a class="anchor" href="#why-adc-for-development" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>✅ <strong>Quick setup</strong> - No service account creation needed</li>
+<li>✅ <strong>Zero configuration</strong> - Uses your personal Google Cloud credentials  </li>
+<li>✅ <strong>No key management</strong> - No JSON keys to download or secure</li>
+<li>✅ <strong>Works everywhere</strong> - Local machine, KIND, OpenShift development</li>
+</ul>
+<h3 id="authentication-flow">Authentication Flow<a class="anchor" href="#authentication-flow" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">Developer's Laptop
+  ↓
+gcloud auth application-default login
+  ↓
+ADC credentials stored in ~/.config/gcloud/
+  ↓
+[Local] → App reads ADC directly
+[KIND/OpenShift] → ADC exported to K8s Secret → Mounted in Pod
+  ↓
+Vertex AI API</code></pre></div>
+<h3 id="when-not-to-use-adc">When NOT to Use ADC<a class="anchor" href="#when-not-to-use-adc" aria-label="Link to this section">#</a></h3>
+<p>❌ <strong>Production deployments</strong> - Use service accounts instead<br>❌ <strong>Automated CI/CD</strong> - Use service accounts with Workload Identity<br>❌ <strong>Shared environments</strong> - Use dedicated service accounts<br>❌ <strong>Long-running services</strong> - ADC tokens expire (use service accounts)</p>
+<p><strong>For production</strong>, see: <a href="vertex-ai-production-guide.html">Vertex AI Production Guide</a></p>
+<hr>
+<h2 id="prerequisites">Prerequisites<a class="anchor" href="#prerequisites" aria-label="Link to this section">#</a></h2>
+<p>Before starting, ensure you have:</p>
+<ul>
+<li>✅ Google Cloud project with Vertex AI API enabled</li>
+<li>✅ Claude model access granted to your project</li>
+<li>✅ Billing enabled on the GCP project</li>
+<li>✅ `gcloud` CLI installed (<a href="https://cloud.google.com/sdk/docs/install" class="ext" target="_blank" rel="noopener noreferrer">Installation Guide</a>)</li>
+<li>✅ For KIND: `kubectl` installed and KIND cluster running</li>
+<li>✅ For OpenShift: `oc` CLI installed and logged into cluster</li>
+</ul>
+<hr>
+<h2 id="quick-start-automated-script">Quick Start (Automated Script)<a class="anchor" href="#quick-start-automated-script" aria-label="Link to this section">#</a></h2>
+<h3 id="step-1-authenticate-with-google-cloud">Step 1: Authenticate with Google Cloud<a class="anchor" href="#step-1-authenticate-with-google-cloud" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Authenticate and create ADC</span>
+gcloud auth application-default login
+
+<span class="hljs-comment"># Set quota project</span>
+<span class="hljs-built_in">export</span> GCP_PROJECT_ID=<span class="hljs-string">&quot;your-gcp-project-id&quot;</span>
+gcloud auth application-default set-quota-project <span class="hljs-variable">$GCP_PROJECT_ID</span></code></pre></div>
+<h3 id="step-2-run-setup-script">Step 2: Run Setup Script<a class="anchor" href="#step-2-run-setup-script" aria-label="Link to this section">#</a></h3>
+<p><strong>For Local Development:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">./scripts/llm/setup-vertex-ai.sh --<span class="hljs-built_in">env</span> <span class="hljs-built_in">local</span> --project <span class="hljs-variable">$GCP_PROJECT_ID</span></code></pre></div>
+<p><strong>For KIND Cluster:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">./scripts/llm/setup-vertex-ai.sh --<span class="hljs-built_in">env</span> kind --project <span class="hljs-variable">$GCP_PROJECT_ID</span></code></pre></div>
+<p><strong>For OpenShift:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">./scripts/llm/setup-vertex-ai.sh --<span class="hljs-built_in">env</span> openshift --project <span class="hljs-variable">$GCP_PROJECT_ID</span></code></pre></div>
+<p>The script will:</p>
+<ol>
+<li>✅ Detect and validate your ADC credentials</li>
+<li>✅ Enable Vertex AI API (if needed)</li>
+<li>✅ Grant you `aiplatform.user` role</li>
+<li>✅ Update ConfigMap with Vertex AI settings</li>
+<li>✅ [KIND/OpenShift] Export ADC to Kubernetes secret</li>
+<li>✅ [KIND/OpenShift] Patch deployment to mount credentials</li>
+<li>✅ [KIND/OpenShift] Restart and validate deployment</li>
+</ol>
+<hr>
+<h2 id="manual-setup">Manual Setup<a class="anchor" href="#manual-setup" aria-label="Link to this section">#</a></h2>
+<p>If you prefer to set up manually or need to troubleshoot:</p>
+<h3 id="local-development-no-kubernetes">Local Development (No Kubernetes)<a class="anchor" href="#local-development-no-kubernetes" aria-label="Link to this section">#</a></h3>
+<h4 id="1-set-up-adc">1. Set Up ADC<a class="anchor" href="#1-set-up-adc" aria-label="Link to this section">#</a></h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Authenticate</span>
+gcloud auth application-default login
+
+<span class="hljs-comment"># Set quota project</span>
+<span class="hljs-built_in">export</span> GCP_PROJECT_ID=<span class="hljs-string">&quot;your-gcp-project-id&quot;</span>
+gcloud auth application-default set-quota-project <span class="hljs-variable">$GCP_PROJECT_ID</span>
+
+<span class="hljs-comment"># Grant yourself permissions</span>
+<span class="hljs-built_in">export</span> USER_EMAIL=$(gcloud config get-value account)
+gcloud projects add-iam-policy-binding <span class="hljs-variable">$GCP_PROJECT_ID</span> \
+  --member=<span class="hljs-string">&quot;user:<span class="hljs-variable">$USER_EMAIL</span>&quot;</span> \
+  --role=<span class="hljs-string">&quot;roles/aiplatform.user&quot;</span></code></pre></div>
+<h4 id="2-configure-environment">2. Configure Environment<a class="anchor" href="#2-configure-environment" aria-label="Link to this section">#</a></h4>
+<p>Create `.env` file in project root:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">LLM_PROVIDER=vertex-ai-anthropic
+LLM_MODEL_NAME=claude-sonnet-4-6
+VERTEX_PROJECT_ID=your-gcp-project-id
+VERTEX_LOCATION=us-east5
+LLM_TEMPERATURE=0.1
+LLM_MAX_TOKENS=8192</code></pre></div>
+<h4 id="3-run-locally">3. Run Locally<a class="anchor" href="#3-run-locally" aria-label="Link to this section">#</a></h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Load environment variables</span>
+<span class="hljs-built_in">export</span> $(<span class="hljs-built_in">cat</span> .<span class="hljs-built_in">env</span> | xargs)
+
+<span class="hljs-comment"># Run Quarkus dev mode</span>
+./mvnw quarkus:dev</code></pre></div>
+<p><strong>Expected logs:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">INFO  Initializing LLM chat model factory | provider=&quot;vertex-ai-anthropic&quot;
+INFO  LLM provider detected | provider=&quot;vertex-ai-anthropic&quot;, authType=&quot;ADC&quot;
+INFO  Verifying LLM connectivity
+INFO  LLM connectivity verified | latencyMs=1234
+INFO  LLM ready | provider=&quot;vertex-ai-anthropic&quot;, model=&quot;claude-sonnet-4-6&quot;</code></pre></div>
+<hr>
+<h3 id="kind-cluster-setup">KIND Cluster Setup<a class="anchor" href="#kind-cluster-setup" aria-label="Link to this section">#</a></h3>
+<h4 id="1-set-up-adc-if-not-already-done">1. Set Up ADC (if not already done)<a class="anchor" href="#1-set-up-adc-if-not-already-done" aria-label="Link to this section">#</a></h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">gcloud auth application-default login
+<span class="hljs-built_in">export</span> GCP_PROJECT_ID=<span class="hljs-string">&quot;your-gcp-project-id&quot;</span>
+gcloud auth application-default set-quota-project <span class="hljs-variable">$GCP_PROJECT_ID</span></code></pre></div>
+<h4 id="2-create-secrets">2. Create Secrets<a class="anchor" href="#2-create-secrets" aria-label="Link to this section">#</a></h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Project ID secret</span>
+kubectl create secret generic causa-llm-secrets \
+  --from-literal=VERTEX_PROJECT_ID=<span class="hljs-variable">$GCP_PROJECT_ID</span> \
+  -n diagnostics-tool
+
+<span class="hljs-comment"># ADC credentials secret</span>
+kubectl create secret generic gcp-adc-credentials \
+  --from-file=application_default_credentials.json=<span class="hljs-variable">$HOME</span>/.config/gcloud/application_default_credentials.json \
+  -n diagnostics-tool
+
+<span class="hljs-comment"># Add labels</span>
+kubectl label secret gcp-adc-credentials \
+  app.kubernetes.io/name=causa-backend \
+  causa.dev/auth-type=adc \
+  causa.dev/purpose=development \
+  -n diagnostics-tool</code></pre></div>
+<h4 id="3-patch-deployment">3. Patch Deployment<a class="anchor" href="#3-patch-deployment" aria-label="Link to this section">#</a></h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Apply the ADC patch</span>
+kubectl patch deployment causa-backend -n diagnostics-tool \
+  --patch-file deployment/kubernetes/vertex-ai/deployment-adc-patch.yaml
+
+<span class="hljs-comment"># Restart deployment</span>
+kubectl rollout restart deployment/causa-backend -n diagnostics-tool
+kubectl rollout status deployment/causa-backend -n diagnostics-tool</code></pre></div>
+<h4 id="4-verify">4. Verify<a class="anchor" href="#4-verify" aria-label="Link to this section">#</a></h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Check pod logs</span>
+kubectl logs -f deployment/causa-backend -n diagnostics-tool | grep LLM
+
+<span class="hljs-comment"># Verify secret mounted</span>
+kubectl <span class="hljs-built_in">exec</span> -n diagnostics-tool deployment/causa-backend -- \
+  <span class="hljs-built_in">ls</span> -la /var/secrets/google/
+
+<span class="hljs-comment"># Check environment variable</span>
+kubectl <span class="hljs-built_in">exec</span> -n diagnostics-tool deployment/causa-backend -- \
+  <span class="hljs-built_in">env</span> | grep GOOGLE_APPLICATION_CREDENTIALS
+
+<span class="hljs-comment"># Check health endpoint</span>
+kubectl <span class="hljs-built_in">exec</span> -n diagnostics-tool deployment/causa-backend -- \
+  curl -s http://localhost:8080/q/health/ready | jq <span class="hljs-string">&#x27;.checks[] | select(.name==&quot;llm&quot;)&#x27;</span></code></pre></div>
+<hr>
+<h3 id="openshift-setup">OpenShift Setup<a class="anchor" href="#openshift-setup" aria-label="Link to this section">#</a></h3>
+<p>Same as KIND but using `oc` commands instead of `kubectl`:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Create secrets</span>
+oc create secret generic causa-llm-secrets \
+  --from-literal=VERTEX_PROJECT_ID=<span class="hljs-variable">$GCP_PROJECT_ID</span> \
+  -n diagnostics-tool
+
+oc create secret generic gcp-adc-credentials \
+  --from-file=application_default_credentials.json=<span class="hljs-variable">$HOME</span>/.config/gcloud/application_default_credentials.json \
+  -n diagnostics-tool
+
+<span class="hljs-comment"># Patch deployment</span>
+oc patch deployment ocp-causa-backend -n diagnostics-tool \
+  --patch-file deployment/kubernetes/vertex-ai/deployment-adc-patch.yaml
+
+<span class="hljs-comment"># Restart</span>
+oc rollout restart deployment/ocp-causa-backend -n diagnostics-tool
+oc rollout status deployment/ocp-causa-backend -n diagnostics-tool
+
+<span class="hljs-comment"># Verify</span>
+oc logs -f deployment/ocp-causa-backend -n diagnostics-tool | grep LLM</code></pre></div>
+<hr>
+<h2 id="refreshing-expired-credentials">Refreshing Expired Credentials<a class="anchor" href="#refreshing-expired-credentials" aria-label="Link to this section">#</a></h2>
+<p>ADC tokens expire periodically (typically after 1 hour). When they expire:</p>
+<h3 id="symptoms">Symptoms:<a class="anchor" href="#symptoms" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>`401 Unauthorized` errors in logs</li>
+<li>Health check fails with authentication error</li>
+<li>Pod logs show: `Invalid Credentials`</li>
+</ul>
+<h3 id="solution">Solution:<a class="anchor" href="#solution" aria-label="Link to this section">#</a></h3>
+<p><strong>For Local:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Re-authenticate</span>
+gcloud auth application-default login
+gcloud auth application-default set-quota-project <span class="hljs-variable">$GCP_PROJECT_ID</span>
+
+<span class="hljs-comment"># Restart app</span>
+./mvnw quarkus:dev</code></pre></div>
+<p><strong>For KIND/OpenShift:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Re-run setup script to refresh credentials</span>
+./scripts/llm/setup-vertex-ai.sh --<span class="hljs-built_in">env</span> [kind|openshift] --project <span class="hljs-variable">$GCP_PROJECT_ID</span>
+
+<span class="hljs-comment"># Then apply the refreshed configuration</span>
+<span class="hljs-built_in">cd</span> deployment/kubernetes/vertex-ai/generated
+./apply.sh</code></pre></div>
+<p>Or manually:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Delete old secret</span>
+kubectl delete secret gcp-adc-credentials -n diagnostics-tool
+
+<span class="hljs-comment"># Create new secret with fresh ADC</span>
+kubectl create secret generic gcp-adc-credentials \
+  --from-file=application_default_credentials.json=<span class="hljs-variable">$HOME</span>/.config/gcloud/application_default_credentials.json \
+  -n diagnostics-tool
+
+<span class="hljs-comment"># Restart deployment</span>
+kubectl rollout restart deployment/causa-backend -n diagnostics-tool</code></pre></div>
+<hr>
+<h2 id="limitations">Limitations<a class="anchor" href="#limitations" aria-label="Link to this section">#</a></h2>
+<h3 id="development-use-only">Development Use Only<a class="anchor" href="#development-use-only" aria-label="Link to this section">#</a></h3>
+<p>⚠️ <strong>This approach is NOT suitable for production because:</strong></p>
+<ol>
+<li><strong>Personal Identity</strong> - Workload runs under your Google account</li>
+<li><strong>Token Expiration</strong> - ADC tokens expire frequently (1 hour)</li>
+<li><strong>Not Scalable</strong> - Tied to a single developer&#39;s credentials</li>
+<li><strong>Audit Issues</strong> - Usage attributed to individual, not service</li>
+<li><strong>No Automation</strong> - Requires interactive login (not CI/CD friendly)</li>
+<li><strong>Security Risk</strong> - Developer credentials may have broader permissions</li>
+</ol>
+<h3 id="when-to-switch-to-service-accounts">When to Switch to Service Accounts<a class="anchor" href="#when-to-switch-to-service-accounts" aria-label="Link to this section">#</a></h3>
+<p>Switch to service account-based authentication when:</p>
+<ul>
+<li>✅ Deploying to production</li>
+<li>✅ Setting up CI/CD pipelines</li>
+<li>✅ Running long-lived services</li>
+<li>✅ Sharing environments across teams</li>
+<li>✅ Need audit trails per service</li>
+<li>✅ Implementing least-privilege security</li>
+</ul>
+<p><strong>See:</strong> <a href="vertex-ai-production-guide.html">Vertex AI Production Guide</a></p>
+<hr>
+<h2 id="cleanup">Cleanup<a class="anchor" href="#cleanup" aria-label="Link to this section">#</a></h2>
+<h3 id="remove-adc-setup-from-kindopenshift">Remove ADC Setup from KIND/OpenShift<a class="anchor" href="#remove-adc-setup-from-kindopenshift" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Delete secrets</span>
+kubectl delete secret gcp-adc-credentials -n diagnostics-tool
+kubectl delete secret causa-llm-secrets -n diagnostics-tool
+
+<span class="hljs-comment"># Rollback deployment (removes ADC patch)</span>
+kubectl rollout undo deployment/causa-backend -n diagnostics-tool</code></pre></div>
+<h3 id="revoke-local-adc">Revoke Local ADC<a class="anchor" href="#revoke-local-adc" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Revoke ADC credentials</span>
+gcloud auth application-default revoke
+
+<span class="hljs-comment"># Delete local ADC file</span>
+<span class="hljs-built_in">rm</span> ~/.config/gcloud/application_default_credentials.json
+
+<span class="hljs-comment"># Delete .env file</span>
+<span class="hljs-built_in">rm</span> .<span class="hljs-built_in">env</span></code></pre></div>
+
+    </div>
+    <div class="pager"><a class="prev" href="skills-integration.html"><span>Previous</span>Skills Integration</a><a class="next" href="vertex-ai-production-guide.html"><span>Next</span>Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#overview">Overview</a></li><li class="d3"><a href="#why-adc-for-development">Why ADC for Development?</a></li><li class="d3"><a href="#authentication-flow">Authentication Flow</a></li><li class="d3"><a href="#when-not-to-use-adc">When NOT to Use ADC</a></li><li class="d2"><a href="#prerequisites">Prerequisites</a></li><li class="d2"><a href="#quick-start-automated-script">Quick Start (Automated Script)</a></li><li class="d3"><a href="#step-1-authenticate-with-google-cloud">Step 1: Authenticate with Google Cloud</a></li><li class="d3"><a href="#step-2-run-setup-script">Step 2: Run Setup Script</a></li><li class="d2"><a href="#manual-setup">Manual Setup</a></li><li class="d3"><a href="#local-development-no-kubernetes">Local Development (No Kubernetes)</a></li><li class="d3"><a href="#kind-cluster-setup">KIND Cluster Setup</a></li><li class="d3"><a href="#openshift-setup">OpenShift Setup</a></li><li class="d2"><a href="#refreshing-expired-credentials">Refreshing Expired Credentials</a></li><li class="d3"><a href="#symptoms">Symptoms:</a></li><li class="d3"><a href="#solution">Solution:</a></li><li class="d2"><a href="#limitations">Limitations</a></li><li class="d3"><a href="#development-use-only">Development Use Only</a></li><li class="d3"><a href="#when-to-switch-to-service-accounts">When to Switch to Service Accounts</a></li><li class="d2"><a href="#cleanup">Cleanup</a></li><li class="d3"><a href="#remove-adc-setup-from-kindopenshift">Remove ADC Setup from KIND/OpenShift</a></li><li class="d3"><a href="#revoke-local-adc">Revoke Local ADC</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../index.html#how">How it works</a></li>
+        <li><a href="../../index.html#demo">RCA simulator</a></li>
+        <li><a href="../../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../../index.html#integrations">Integrations</a></li>
+        <li><a href="../../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../../docs/index.html">All documentation</a></li>
+        <li><a href="../../docs/api/index.html">API reference</a></li>
+        <li><a href="../../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="../../assets/js/docs.js"></script>
+</body>
+</html>

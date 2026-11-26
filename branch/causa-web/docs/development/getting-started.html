@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started - Development Guide · Causa</title>
+<meta name="description" content="This guide will help you set up your development environment, build, compile, and run the Causa application.">
+<meta name="site-root" content="../../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="Getting Started - Development Guide · Causa">
+<meta property="og:description" content="This guide will help you set up your development environment, build, compile, and run the Causa application.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/development/getting-started.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/development/getting-started.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../../index.html#how">Product</a>
+      <a href="../../index.html#demo">Simulator</a>
+      <a href="../../index.html#compare">Compare</a>
+      <a href="../../docs/getting-started.html">Getting started</a>
+      <a href="../../docs/index.html" aria-current="page">Docs</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="../getting-started.html">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="../architecture/alert-module.html">Alert Module Architecture</a></li>
+<li><a href="../architecture/causa_scaffolding_structure.html">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="../architecture/llm-module.html">LLM Module Architecture</a></li>
+<li><a href="../architecture/rca-generation-flow.html">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="../api/index.html">API Documentation</a></li>
+<li><a href="../api/alerts-api.html">Alerts API</a></li>
+<li><a href="../api/configs-api.html">Configs API</a></li>
+<li><a href="../api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="../api/health-checks.html">Health Checks</a></li>
+<li><a href="../api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="../tunables/index.html">Tunables — Configuration Reference</a></li>
+<li><a href="../tunables/alerts.html">Alert Tunables</a></li>
+<li><a href="../tunables/app.html">App Tunables</a></li>
+<li><a href="../tunables/llm.html">LLM Tunables</a></li>
+<li><a href="../tunables/mcp.html">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="../llm/bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="../llm/llm-config-options.html">LLM Configuration Options</a></li>
+<li><a href="../llm/skills-integration.html">Skills Integration</a></li>
+<li><a href="../llm/vertex-ai-non-production-guide.html">Vertex AI Development Guide</a></li>
+<li><a href="../llm/vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="../skills/causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="../skills/SKILL.html">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="../deployment/deployment.html">Kubernetes Deployment Guide</a></li>
+<li><a href="../deployment/kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="../deployment/postgres.html">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="build.html">Building and Pushing Docker Images</a></li>
+<li><a href="database.html">Database Setup and Configuration</a></li>
+<li><a href="getting-started.html" aria-current="page">Getting Started - Development Guide</a></li>
+<li><a href="logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="../tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="../downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="../downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>Development</span></nav>
+    <div class="prose">
+      <h1>Getting Started - Development Guide</h1>
+      <div class="doc-meta"><span>Updated 2026-09-30</span><span>Source: <code>docs/development/getting-started.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/docs/development/getting-started.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <p>This guide will help you set up your development environment, build, compile, and run the Causa application.</p>
+<h2 id="table-of-contents">Table of Contents<a class="anchor" href="#table-of-contents" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="#prerequisites">Prerequisites</a></li>
+<li><a href="#initial-setup">Initial Setup</a></li>
+<li><a href="#building-the-application">Building the Application</a></li>
+<li><a href="#running-the-application">Running the Application</a></li>
+<li><a href="#development-workflow">Development Workflow</a></li>
+<li><a href="#testing">Testing</a></li>
+<li><a href="#troubleshooting">Troubleshooting</a></li>
+</ul>
+<h2 id="prerequisites">Prerequisites<a class="anchor" href="#prerequisites" aria-label="Link to this section">#</a></h2>
+<h3 id="required-software">Required Software<a class="anchor" href="#required-software" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Software</th>
+<th>Minimum Version</th>
+<th>Recommended Version</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Java JDK</strong></td>
+<td>25</td>
+<td>25</td>
+<td>Runtime and compilation</td>
+</tr>
+<tr>
+<td><strong>Maven</strong></td>
+<td>3.9.x</td>
+<td>3.9.x</td>
+<td>Build tool (wrapper included)</td>
+</tr>
+<tr>
+<td><strong>Docker</strong> or <strong>Podman</strong></td>
+<td>20.10</td>
+<td>Latest</td>
+<td>Container builds</td>
+</tr>
+<tr>
+<td><strong>Git</strong></td>
+<td>2.30</td>
+<td>Latest</td>
+<td>Version control</td>
+</tr>
+</tbody></table></div>
+<h3 id="optional-tools">Optional Tools<a class="anchor" href="#optional-tools" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>IDE</strong>: IntelliJ IDEA, Eclipse, or VS Code with Java extensions</li>
+<li><strong>curl</strong> or <strong>httpie</strong>: For testing API endpoints</li>
+<li><strong>jq</strong>: For JSON formatting</li>
+<li><strong>kubectl</strong>: For Kubernetes deployments</li>
+</ul>
+<h2 id="initial-setup">Initial Setup<a class="anchor" href="#initial-setup" aria-label="Link to this section">#</a></h2>
+<h3 id="1-fork-the-repository">1. Fork the Repository<a class="anchor" href="#1-fork-the-repository" aria-label="Link to this section">#</a></h3>
+<p>Fork the repository to your personal GitHub account.</p>
+<h3 id="2-clone-the-forked-repository">2. Clone the Forked Repository<a class="anchor" href="#2-clone-the-forked-repository" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Clone the repository</span>
+git <span class="hljs-built_in">clone</span> https://github.com/your-org/causa-backend.git
+<span class="hljs-built_in">cd</span> causa-backend
+
+<span class="hljs-comment"># Verify you&#x27;re in the correct directory</span>
+<span class="hljs-built_in">ls</span> -la
+<span class="hljs-comment"># Should see: pom.xml, mvnw, src/, docs/, etc.</span></code></pre></div>
+<h3 id="3-configure-environment-variables-optional---easy-development">3. Configure Environment Variables (Optional - EASY Development)<a class="anchor" href="#3-configure-environment-variables-optional---easy-development" aria-label="Link to this section">#</a></h3>
+<p>Create a <code>.env</code> file in the project root for local configuration:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># .env (example)</span>
+QUARKUS_HTTP_PORT=8080
+QUARKUS_LOG_LEVEL=DEBUG
+
+<span class="hljs-comment"># LLM Configuration (if using external providers)</span>
+LANGCHAIN4J_OPENAI_API_KEY=your-api-key-here
+LANGCHAIN4J_ANTHROPIC_API_KEY=your-api-key-here</code></pre></div>
+<p><strong>Note:</strong> Never commit <code>.env</code> files with sensitive data to version control.</p>
+<h2 id="building-the-application">Building the Application<a class="anchor" href="#building-the-application" aria-label="Link to this section">#</a></h2>
+<h3 id="quick-build">Quick Build<a class="anchor" href="#quick-build" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Clean and build (skips tests)</span>
+./mvnw clean package -DskipTests
+
+<span class="hljs-comment"># Build output location:</span>
+<span class="hljs-comment"># target/causa-backend-0.0.1-SNAPSHOT-runner.jar</span></code></pre></div>
+<h3 id="full-build-with-tests">Full Build with Tests<a class="anchor" href="#full-build-with-tests" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Clean, compile, test, and package</span>
+./mvnw clean package
+
+<span class="hljs-comment"># This will:</span>
+<span class="hljs-comment"># 1. Clean previous builds</span>
+<span class="hljs-comment"># 2. Compile source code</span>
+<span class="hljs-comment"># 3. Run unit tests</span>
+<span class="hljs-comment"># 4. Run integration tests</span>
+<span class="hljs-comment"># 5. Package the application</span></code></pre></div>
+<h3 id="build-options">Build Options<a class="anchor" href="#build-options" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Fast build (no clean, skip tests)</span>
+./mvnw package -DskipTests
+
+<span class="hljs-comment"># Build with specific profile</span>
+./mvnw clean package -Pnative
+
+<span class="hljs-comment"># Build with verbose output</span>
+./mvnw clean package -X
+
+<span class="hljs-comment"># Build offline (use cached dependencies)</span>
+./mvnw clean package -o
+
+<span class="hljs-comment"># Update dependencies</span>
+./mvnw clean package -U</code></pre></div>
+<h3 id="build-artifacts">Build Artifacts<a class="anchor" href="#build-artifacts" aria-label="Link to this section">#</a></h3>
+<p>After a successful build, you&#39;ll find:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">target/
+├── causa-backend-0.0.1-SNAPSHOT.jar          # Thin JAR (requires dependencies)
+├── causa-backend-0.0.1-SNAPSHOT-runner.jar   # Runnable JAR (Quarkus fast-jar)
+├── quarkus-app/                               # Quarkus application directory
+│   ├── app/                                   # Application classes
+│   ├── lib/                                   # Dependencies
+│   └── quarkus-run.jar                        # Main JAR
+├── classes/                                   # Compiled classes
+└── test-classes/                              # Compiled test classes</code></pre></div>
+<h2 id="running-the-application">Running the Application<a class="anchor" href="#running-the-application" aria-label="Link to this section">#</a></h2>
+<h3 id="development-mode-recommended-for-development">Development Mode (Recommended for Development)<a class="anchor" href="#development-mode-recommended-for-development" aria-label="Link to this section">#</a></h3>
+<p>Quarkus Dev Mode provides hot reload, continuous testing, and Dev UI.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Start in development mode</span>
+./mvnw quarkus:dev
+
+<span class="hljs-comment"># Application will start on http://localhost:8080</span>
+<span class="hljs-comment"># Dev UI available at http://localhost:8080/q/dev</span></code></pre></div>
+<p><strong>Dev Services (zero config database):</strong> Running <code>./mvnw quarkus:dev</code> automatically starts a PostgreSQL 17 container with pgvector via Quarkus Dev Services — no local database setup needed. See <a href="database.html">Database Setup Guide</a> for details.</p>
+<p><strong>MCP Configuration:</strong> MCP servers are configured via a JSON file. The path is set by the
+<code>causa.mcp.config-file</code> property (env var <code>MCP_CONFIG_FILE</code>). Three default profiles are
+provided in <code>deployment/kubernetes/base/mcp-config/</code>:</p>
+<ul>
+<li><code>mcp-cluster-default.json</code> — Kubernetes, Kruize, Cryostat</li>
+<li><code>mcp-developer-default.json</code> — Kubernetes, Kruize, Quarkus, Async Profiler</li>
+<li><code>mcp-vm-default.json</code> — JMX, Filesystem</li>
+</ul>
+<p>For local dev, the MCP servers may not be available — startup is non-fatal and health checks
+will report <code>DOWN</code> for unreachable servers. See <a href="../tunables/mcp.html">MCP Tunables</a> for details.</p>
+<p><strong>Dev Mode Features:</strong></p>
+<ul>
+<li>🔥 <strong>Hot Reload</strong>: Code changes are automatically detected and reloaded</li>
+<li>🧪 <strong>Continuous Testing</strong>: Tests run automatically on code changes</li>
+<li>🎨 <strong>Dev UI</strong>: Web interface for configuration, health checks, and more</li>
+<li>📊 <strong>Live Metrics</strong>: Real-time application metrics</li>
+</ul>
+<p><strong>Dev Mode Shortcuts:</strong></p>
+<ul>
+<li>Press <code>r</code> - Re-run all tests</li>
+<li>Press <code>f</code> - Re-run failed tests</li>
+<li>Press <code>b</code> - Toggle &#39;broken only&#39; mode</li>
+<li>Press <code>v</code> - Print failures from last test run</li>
+<li>Press <code>p</code> - Pause tests</li>
+<li>Press <code>o</code> - Toggle test output</li>
+<li>Press <code>l</code> - Toggle live reload</li>
+<li>Press <code>s</code> - Force restart</li>
+<li>Press <code>h</code> - Display help</li>
+<li>Press <code>q</code> - Quit</li>
+</ul>
+<h3 id="running-with-docker">Running with Docker<a class="anchor" href="#running-with-docker" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Build Docker image</span>
+./mvnw clean package -Dquarkus.container-image.build=<span class="hljs-literal">true</span>
+
+<span class="hljs-comment"># Run container</span>
+docker run -i --<span class="hljs-built_in">rm</span> -p 8080:8080 \
+  quay.io/rh-ee-shesaxen/causa-backend:0.0.1-SNAPSHOT
+
+<span class="hljs-comment"># Run with environment variables</span>
+docker run -i --<span class="hljs-built_in">rm</span> -p 8080:8080 \
+  -e QUARKUS_LOG_LEVEL=DEBUG \
+  quay.io/rh-ee-shesaxen/causa-backend:0.0.1-SNAPSHOT</code></pre></div>
+<p>For detailed Docker build instructions, see <a href="build.html">Build Guide</a>.</p>
+<h3 id="verifying-the-application">Verifying the Application<a class="anchor" href="#verifying-the-application" aria-label="Link to this section">#</a></h3>
+<p>Once the application is running, verify it&#39;s working:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Check health endpoint</span>
+curl http://localhost:8080/q/health
+
+<span class="hljs-comment"># Expected output:</span>
+<span class="hljs-comment"># {</span>
+<span class="hljs-comment">#   &quot;status&quot;: &quot;UP&quot;,</span>
+<span class="hljs-comment">#   &quot;checks&quot;: [...]</span>
+<span class="hljs-comment"># }</span>
+
+<span class="hljs-comment"># Check liveness</span>
+curl http://localhost:8080/q/health/live
+
+<span class="hljs-comment"># Check readiness</span>
+curl http://localhost:8080/q/health/ready
+
+<span class="hljs-comment"># View OpenAPI/Swagger UI</span>
+<span class="hljs-comment"># Open in browser: http://localhost:8080/q/swagger-ui</span></code></pre></div>
+<h2 id="development-workflow">Development Workflow<a class="anchor" href="#development-workflow" aria-label="Link to this section">#</a></h2>
+<h3 id="typical-development-cycle">Typical Development Cycle<a class="anchor" href="#typical-development-cycle" aria-label="Link to this section">#</a></h3>
+<ol>
+<li><p><strong>Start Dev Mode</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">./mvnw quarkus:dev</code></pre></div>
+</li>
+<li><p><strong>Make Code Changes</strong></p>
+<ul>
+<li>Edit Java files in <code>src/main/java/</code></li>
+<li>Changes are automatically detected and reloaded</li>
+</ul>
+</li>
+<li><p><strong>Test Changes</strong></p>
+<ul>
+<li>Access endpoints via browser or curl</li>
+<li>Check Dev UI at <a href="http://localhost:8080/q/dev" class="ext" target="_blank" rel="noopener noreferrer">http://localhost:8080/q/dev</a></li>
+<li>Run tests with <code>./mvnw test</code></li>
+</ul>
+</li>
+<li><p><strong>Commit Changes</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">git add .
+git commit -m <span class="hljs-string">&quot;Description of changes&quot;</span>
+git push</code></pre></div>
+</li>
+</ol>
+<h3 id="project-structure">Project Structure<a class="anchor" href="#project-structure" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">causa-backend/
+├── src/
+│   ├── main/
+│   │   ├── java/com/causa/
+│   │   │   ├── api/              # REST API controllers
+│   │   │   ├── common/           # Common utilities, constants
+│   │   │   ├── config/           # Configuration classes
+│   │   │   ├── core/             # Core business logic
+│   │   │   ├── infrastructure/   # Infrastructure adapters
+│   │   │   ├── llm/              # LLM integration
+│   │   │   ├── mcp/              # MCP integration
+│   │   │   ├── notification/     # Notification services
+│   │   │   ├── rag/              # RAG implementation
+│   │   │   ├── security/         # Security components
+│   │   │   └── validation/       # Validation logic
+│   │   └── resources/
+│   │       ├── application.yml   # Application configuration
+│   │       └── db/migration/     # Database migrations
+│   └── test/
+│       └── java/com/causa/       # Test classes
+├── docs/                         # Documentation
+├── scripts/                      # Build and deployment scripts
+├── deployment/                   # Kubernetes manifests
+├── pom.xml                       # Maven configuration
+└── mvnw                          # Maven wrapper</code></pre></div>
+<h3 id="adding-new-features">Adding New Features<a class="anchor" href="#adding-new-features" aria-label="Link to this section">#</a></h3>
+<ol>
+<li><p><strong>Create Feature Branch</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">git checkout -b feature/my-new-feature</code></pre></div>
+</li>
+<li><p><strong>Implement Feature</strong></p>
+<ul>
+<li>Add classes in appropriate packages</li>
+<li>Follow existing code structure and patterns</li>
+<li>Add tests for new functionality</li>
+</ul>
+</li>
+<li><p><strong>Test Locally</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">./mvnw clean <span class="hljs-built_in">test</span>
+./mvnw quarkus:dev</code></pre></div>
+</li>
+<li><p><strong>Build and Verify</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">./mvnw clean package</code></pre></div>
+</li>
+<li><p><strong>Build Custom Image with Your Feature</strong></p>
+<ul>
+<li>Build image in your quay repository. </li>
+<li>Test the changes in kubernetes environments</li>
+</ul>
+</li>
+<li><p><strong>Submit Pull Request</strong></p>
+<ul>
+<li>Push branch to remote</li>
+<li>Create PR with description against main</li>
+<li>Add your custom quay image for faster testing and reviews</li>
+<li>Wait for code review</li>
+</ul>
+</li>
+</ol>
+<h2 id="testing">Testing<a class="anchor" href="#testing" aria-label="Link to this section">#</a></h2>
+<h3 id="running-tests">Running Tests<a class="anchor" href="#running-tests" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Run all tests</span>
+./mvnw <span class="hljs-built_in">test</span>
+
+<span class="hljs-comment"># Run specific test class</span>
+./mvnw <span class="hljs-built_in">test</span> -Dtest=HealthControllerIT
+
+<span class="hljs-comment"># Run tests with coverage</span>
+./mvnw clean <span class="hljs-built_in">test</span> jacoco:report
+
+<span class="hljs-comment"># Run tests in continuous mode (dev mode)</span>
+./mvnw quarkus:dev
+<span class="hljs-comment"># Then press &#x27;r&#x27; to run tests</span></code></pre></div>
+<h3 id="writing-tests">Writing Tests<a class="anchor" href="#writing-tests" aria-label="Link to this section">#</a></h3>
+<p><strong>Example Unit Test:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">java</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-java"><span class="hljs-keyword">package</span> com.causa.core.services;
+
+<span class="hljs-keyword">import</span> io.quarkus.test.junit.QuarkusTest;
+<span class="hljs-keyword">import</span> org.junit.jupiter.api.Test;
+<span class="hljs-keyword">import</span> <span class="hljs-keyword">static</span> org.junit.jupiter.api.Assertions.*;
+
+<span class="hljs-meta">@QuarkusTest</span>
+<span class="hljs-keyword">class</span> <span class="hljs-title class_">MyServiceTest</span> {
+    
+    <span class="hljs-meta">@Test</span>
+    <span class="hljs-type">void</span> <span class="hljs-title function_">testMyMethod</span><span class="hljs-params">()</span> {
+        <span class="hljs-comment">// Arrange</span>
+        <span class="hljs-type">MyService</span> <span class="hljs-variable">service</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">MyService</span>();
+        
+        <span class="hljs-comment">// Act</span>
+        <span class="hljs-type">String</span> <span class="hljs-variable">result</span> <span class="hljs-operator">=</span> service.myMethod();
+        
+        <span class="hljs-comment">// Assert</span>
+        assertEquals(<span class="hljs-string">&quot;expected&quot;</span>, result);
+    }
+}</code></pre></div>
+<h2 id="quick-reference">Quick Reference<a class="anchor" href="#quick-reference" aria-label="Link to this section">#</a></h2>
+<h3 id="essential-commands">Essential Commands<a class="anchor" href="#essential-commands" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Development</span>
+./mvnw quarkus:dev                    <span class="hljs-comment"># Start dev mode</span>
+./mvnw clean package                  <span class="hljs-comment"># Build with tests</span>
+./mvnw clean package -DskipTests      <span class="hljs-comment"># Build without tests</span>
+
+<span class="hljs-comment"># Testing</span>
+./mvnw <span class="hljs-built_in">test</span>                           <span class="hljs-comment"># Run tests</span>
+./mvnw verify                         <span class="hljs-comment"># Run integration tests</span>
+
+<span class="hljs-comment"># Running</span>
+java -jar target/quarkus-app/quarkus-run.jar
+
+<span class="hljs-comment"># Docker</span>
+./mvnw clean package -Dquarkus.container-image.build=<span class="hljs-literal">true</span>
+docker run -i --<span class="hljs-built_in">rm</span> -p 8080:8080 quay.io/rh-ee-shesaxen/causa-backend:latest
+
+<span class="hljs-comment"># Health Checks</span>
+curl http://localhost:8080/q/health
+curl http://localhost:8080/q/health/live
+curl http://localhost:8080/q/health/ready</code></pre></div>
+<h3 id="useful-urls-when-running">Useful URLs (when running)<a class="anchor" href="#useful-urls-when-running" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Application: <a href="http://localhost:8080" class="ext" target="_blank" rel="noopener noreferrer">http://localhost:8080</a></li>
+<li>Dev UI: <a href="http://localhost:8080/q/dev" class="ext" target="_blank" rel="noopener noreferrer">http://localhost:8080/q/dev</a></li>
+<li>Health: <a href="http://localhost:8080/q/health" class="ext" target="_blank" rel="noopener noreferrer">http://localhost:8080/q/health</a></li>
+<li>Swagger UI: <a href="http://localhost:8080/q/swagger-ui" class="ext" target="_blank" rel="noopener noreferrer">http://localhost:8080/q/swagger-ui</a></li>
+<li>OpenAPI: <a href="http://localhost:8080/q/openapi" class="ext" target="_blank" rel="noopener noreferrer">http://localhost:8080/q/openapi</a></li>
+</ul>
+<hr>
+<p><strong>Happy Coding! 🚀</strong></p>
+
+    </div>
+    <div class="pager"><a class="prev" href="database.html"><span>Previous</span>Database Setup and Configuration</a><a class="next" href="logging-guide.html"><span>Next</span>Logging Guide</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#table-of-contents">Table of Contents</a></li><li class="d2"><a href="#prerequisites">Prerequisites</a></li><li class="d3"><a href="#required-software">Required Software</a></li><li class="d3"><a href="#optional-tools">Optional Tools</a></li><li class="d2"><a href="#initial-setup">Initial Setup</a></li><li class="d3"><a href="#1-fork-the-repository">1. Fork the Repository</a></li><li class="d3"><a href="#2-clone-the-forked-repository">2. Clone the Forked Repository</a></li><li class="d3"><a href="#3-configure-environment-variables-optional---easy-development">3. Configure Environment Variables (Optional - EASY Development)</a></li><li class="d2"><a href="#building-the-application">Building the Application</a></li><li class="d3"><a href="#quick-build">Quick Build</a></li><li class="d3"><a href="#full-build-with-tests">Full Build with Tests</a></li><li class="d3"><a href="#build-options">Build Options</a></li><li class="d3"><a href="#build-artifacts">Build Artifacts</a></li><li class="d2"><a href="#running-the-application">Running the Application</a></li><li class="d3"><a href="#development-mode-recommended-for-development">Development Mode (Recommended for Development)</a></li><li class="d3"><a href="#running-with-docker">Running with Docker</a></li><li class="d3"><a href="#verifying-the-application">Verifying the Application</a></li><li class="d2"><a href="#development-workflow">Development Workflow</a></li><li class="d3"><a href="#typical-development-cycle">Typical Development Cycle</a></li><li class="d3"><a href="#project-structure">Project Structure</a></li><li class="d3"><a href="#adding-new-features">Adding New Features</a></li><li class="d2"><a href="#testing">Testing</a></li><li class="d3"><a href="#running-tests">Running Tests</a></li><li class="d3"><a href="#writing-tests">Writing Tests</a></li><li class="d2"><a href="#quick-reference">Quick Reference</a></li><li class="d3"><a href="#essential-commands">Essential Commands</a></li><li class="d3"><a href="#useful-urls-when-running">Useful URLs (when running)</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../index.html#how">How it works</a></li>
+        <li><a href="../../index.html#demo">RCA simulator</a></li>
+        <li><a href="../../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../../index.html#integrations">Integrations</a></li>
+        <li><a href="../../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../../docs/index.html">All documentation</a></li>
+        <li><a href="../../docs/api/index.html">API reference</a></li>
+        <li><a href="../../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="../../assets/js/docs.js"></script>
+</body>
+</html>

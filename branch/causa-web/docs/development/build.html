@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building and Pushing Docker Images · Causa</title>
+<meta name="description" content="This guide explains how to build and push multi-architecture Docker images for causa.">
+<meta name="site-root" content="../../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="Building and Pushing Docker Images · Causa">
+<meta property="og:description" content="This guide explains how to build and push multi-architecture Docker images for causa.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/development/build.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/development/build.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../../index.html#how">Product</a>
+      <a href="../../index.html#demo">Simulator</a>
+      <a href="../../index.html#compare">Compare</a>
+      <a href="../../docs/getting-started.html">Getting started</a>
+      <a href="../../docs/index.html" aria-current="page">Docs</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="../getting-started.html">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="../architecture/alert-module.html">Alert Module Architecture</a></li>
+<li><a href="../architecture/causa_scaffolding_structure.html">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="../architecture/llm-module.html">LLM Module Architecture</a></li>
+<li><a href="../architecture/rca-generation-flow.html">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="../api/index.html">API Documentation</a></li>
+<li><a href="../api/alerts-api.html">Alerts API</a></li>
+<li><a href="../api/configs-api.html">Configs API</a></li>
+<li><a href="../api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="../api/health-checks.html">Health Checks</a></li>
+<li><a href="../api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="../tunables/index.html">Tunables — Configuration Reference</a></li>
+<li><a href="../tunables/alerts.html">Alert Tunables</a></li>
+<li><a href="../tunables/app.html">App Tunables</a></li>
+<li><a href="../tunables/llm.html">LLM Tunables</a></li>
+<li><a href="../tunables/mcp.html">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="../llm/bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="../llm/llm-config-options.html">LLM Configuration Options</a></li>
+<li><a href="../llm/skills-integration.html">Skills Integration</a></li>
+<li><a href="../llm/vertex-ai-non-production-guide.html">Vertex AI Development Guide</a></li>
+<li><a href="../llm/vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="../skills/causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="../skills/SKILL.html">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="../deployment/deployment.html">Kubernetes Deployment Guide</a></li>
+<li><a href="../deployment/kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="../deployment/postgres.html">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="build.html" aria-current="page">Building and Pushing Docker Images</a></li>
+<li><a href="database.html">Database Setup and Configuration</a></li>
+<li><a href="getting-started.html">Getting Started - Development Guide</a></li>
+<li><a href="logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="../tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="../downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="../downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>Development</span></nav>
+    <div class="prose">
+      <h1>Building and Pushing Docker Images</h1>
+      <div class="doc-meta"><span>Updated 2026-09-16</span><span>Source: <code>docs/development/build.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/docs/development/build.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <p>This guide explains how to build and push multi-architecture Docker images for causa.</p>
+<h2 id="overview">Overview<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<p>The <code>scripts/development/build_and_push.sh</code> script provides a comprehensive solution for building and pushing Docker images with support for:</p>
+<ul>
+<li>✅ Custom image names and tags</li>
+<li>✅ Multi-architecture builds (AMD64 and ARM64)</li>
+<li>✅ Environment variable configuration</li>
+<li>✅ Flexible build options</li>
+<li>✅ Registry authentication support</li>
+</ul>
+<h2 id="prerequisites">Prerequisites<a class="anchor" href="#prerequisites" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Java 17+</strong></li>
+<li><strong>Maven</strong> (uses the Maven wrapper <code>./mvnw</code> included in the project)</li>
+<li><strong>podman</strong> or <strong>docker</strong> with <code>buildx</code> support — <strong>required when <code>BUILD_IMAGE=true</code> (the default)</strong><ul>
+<li>The script auto-detects which tool is available (podman preferred; falls back to docker)</li>
+<li>podman install: <a href="https://podman.io/getting-started/installation" class="ext" target="_blank" rel="noopener noreferrer">https://podman.io/getting-started/installation</a></li>
+<li>docker install: <a href="https://docs.docker.com/get-docker/" class="ext" target="_blank" rel="noopener noreferrer">https://docs.docker.com/get-docker/</a></li>
+<li>Verify: <code>podman buildx --help</code> or <code>docker buildx --help</code></li>
+</ul>
+</li>
+<li><strong>Authentication</strong> to your container registry (only required when <code>-p true</code>)</li>
+</ol>
+<h2 id="quick-start">Quick Start<a class="anchor" href="#quick-start" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Build image locally (no push)</span>
+./scripts/dev/build_and_push.sh -i quay.io/causaai/causa-dev:<span class="hljs-built_in">local</span>
+
+<span class="hljs-comment"># Build and push with custom tag</span>
+./scripts/dev/build_and_push.sh -i quay.io/causaai/causa:v1.0.0 -p <span class="hljs-literal">true</span>
+
+<span class="hljs-comment"># Build with custom full image name</span>
+./scripts/dev/build_and_push.sh -i quay.io/myorg/causa-backend:latest -b <span class="hljs-literal">true</span> -p <span class="hljs-literal">true</span></code></pre></div>
+<h2 id="usage">Usage<a class="anchor" href="#usage" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">./scripts/dev/build_and_push.sh -i IMAGE_NAME [OPTIONS]</code></pre></div>
+<h3 id="command-line-options">Command-Line Options<a class="anchor" href="#command-line-options" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Description</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-i IMAGE_NAME</code></td>
+<td><strong>(Required)</strong> Full image name (registry/repository:tag)</td>
+<td>—</td>
+</tr>
+<tr>
+<td><code>-b BUILD</code></td>
+<td>Build image (true/false)</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>-p PUSH</code></td>
+<td>Push image (true/false)</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>-l PLATFORMS</code></td>
+<td>Target platforms</td>
+<td><code>linux/amd64,linux/arm64</code></td>
+</tr>
+<tr>
+<td><code>-c CLEAN</code></td>
+<td>Run clean build (true/false)</td>
+<td><code>true</code></td>
+</tr>
+<tr>
+<td><code>-s SKIP_TESTS</code></td>
+<td>Skip tests during build (true/false)</td>
+<td><code>false</code></td>
+</tr>
+<tr>
+<td><code>-d TOOL</code></td>
+<td>Container tool (<code>podman</code> or <code>docker</code>)</td>
+<td>auto-detect</td>
+</tr>
+<tr>
+<td><code>-h</code></td>
+<td>Show help message</td>
+<td>-</td>
+</tr>
+</tbody></table></div>
+<h3 id="environment-variables">Environment Variables<a class="anchor" href="#environment-variables" aria-label="Link to this section">#</a></h3>
+<p>Alternative to command-line flags (flags take precedence):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>IMAGE_NAME</code></td>
+<td><strong>(Required if <code>-i</code> not passed)</strong> Full image name</td>
+</tr>
+<tr>
+<td><code>BUILD_IMAGE</code></td>
+<td>Build image (true/false)</td>
+</tr>
+<tr>
+<td><code>PUSH_IMAGE</code></td>
+<td>Push image (true/false)</td>
+</tr>
+<tr>
+<td><code>PLATFORMS</code></td>
+<td>Target platforms</td>
+</tr>
+<tr>
+<td><code>CLEAN_BUILD</code></td>
+<td>Clean build (true/false)</td>
+</tr>
+<tr>
+<td><code>SKIP_TESTS</code></td>
+<td>Skip tests (true/false)</td>
+</tr>
+<tr>
+<td><code>CONTAINER_TOOL</code></td>
+<td>Container tool: <code>podman</code> or <code>docker</code> (auto-detected if unset)</td>
+</tr>
+</tbody></table></div>
+<h2 id="examples">Examples<a class="anchor" href="#examples" aria-label="Link to this section">#</a></h2>
+<h3 id="build-and-push-to-registry">Build and Push to Registry<a class="anchor" href="#build-and-push-to-registry" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Build with default settings</span>
+./scripts/dev/build_and_push.sh -i quay.io/causaai/causa-dev:<span class="hljs-built_in">local</span>
+
+<span class="hljs-comment"># Build with custom tag for testing</span>
+./scripts/dev/build_and_push.sh -i quay.io/causaai/causa-dev:dev-$(<span class="hljs-built_in">date</span> +%Y%m%d)
+
+<span class="hljs-comment"># Fast build (skip tests, no clean)</span>
+./scripts/dev/build_and_push.sh -i quay.io/causaai/causa-dev:dev -c <span class="hljs-literal">false</span> -s <span class="hljs-literal">true</span>
+
+<span class="hljs-comment"># Build and push with version tag</span>
+./scripts/dev/build_and_push.sh -i quay.io/causaai/causa:v1.0.0 -p <span class="hljs-literal">true</span>
+
+<span class="hljs-comment"># Build and push with custom full image name</span>
+./scripts/dev/build_and_push.sh -i quay.io/myorg/causa-backend:1.0.0 -p <span class="hljs-literal">true</span>
+
+<span class="hljs-comment"># Build and push to Docker Hub</span>
+./scripts/dev/build_and_push.sh -i docker.io/myusername/causa:latest -p <span class="hljs-literal">true</span>
+
+<span class="hljs-comment"># Force docker instead of podman</span>
+./scripts/dev/build_and_push.sh -i quay.io/causaai/causa-dev:<span class="hljs-built_in">local</span> -d docker
+
+<span class="hljs-comment"># Force podman explicitly</span>
+./scripts/dev/build_and_push.sh -i quay.io/causaai/causa-dev:<span class="hljs-built_in">local</span> -d podman</code></pre></div>
+<h3 id="architecture-specific-builds">Architecture-Specific Builds<a class="anchor" href="#architecture-specific-builds" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Build for AMD64 only</span>
+./scripts/dev/build_and_push.sh -i quay.io/causaai/causa-dev:amd64-only -l linux/amd64
+
+<span class="hljs-comment"># Build for ARM64 only (e.g., Apple Silicon)</span>
+./scripts/dev/build_and_push.sh -i quay.io/causaai/causa-dev:arm64-only -l linux/arm64
+
+<span class="hljs-comment"># Build for both (default)</span>
+./scripts/dev/build_and_push.sh -i quay.io/causaai/causa-dev:multi-arch -l linux/amd64,linux/arm64</code></pre></div>
+<h3 id="using-environment-variables">Using Environment Variables<a class="anchor" href="#using-environment-variables" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Set environment variables</span>
+<span class="hljs-built_in">export</span> IMAGE_NAME=quay.io/causaai/causa-dev:v2.0.0
+<span class="hljs-built_in">export</span> PUSH_IMAGE=<span class="hljs-literal">true</span>
+<span class="hljs-built_in">export</span> PLATFORMS=linux/amd64
+
+<span class="hljs-comment"># Run script</span>
+./scripts/dev/build_and_push.sh
+
+<span class="hljs-comment"># Or inline</span>
+IMAGE_NAME=quay.io/causaai/causa-dev:v2.0.0 PUSH_IMAGE=<span class="hljs-literal">true</span> ./scripts/dev/build_and_push.sh</code></pre></div>
+<h3 id="cicd-pipeline">CI/CD Pipeline<a class="anchor" href="#cicd-pipeline" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># GitHub Actions / GitLab CI example</span>
+./scripts/dev/build_and_push.sh \
+  -i quay.io/rh-ee-shesaxen/causa-backend:<span class="hljs-variable">${CI_COMMIT_TAG}</span> \
+  -b <span class="hljs-literal">true</span> \
+  -p <span class="hljs-literal">true</span> \
+  -l linux/amd64,linux/arm64 \
+  -s <span class="hljs-literal">false</span></code></pre></div>
+<h2 id="registry-authentication">Registry Authentication<a class="anchor" href="#registry-authentication" aria-label="Link to this section">#</a></h2>
+<p>Before pushing images, authenticate with your container registry.</p>
+<h3 id="quayio">Quay.io<a class="anchor" href="#quayio" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">docker login quay.io
+<span class="hljs-comment"># Enter username and password when prompted</span>
+
+<span class="hljs-comment"># Or with token</span>
+<span class="hljs-built_in">echo</span> <span class="hljs-variable">$QUAY_TOKEN</span> | docker login quay.io -u <span class="hljs-variable">$QUAY_USER</span> --password-stdin</code></pre></div>
+<h3 id="docker-hub">Docker Hub<a class="anchor" href="#docker-hub" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">docker login docker.io
+<span class="hljs-comment"># Or</span>
+docker login</code></pre></div>
+<h3 id="github-container-registry">GitHub Container Registry<a class="anchor" href="#github-container-registry" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">echo</span> <span class="hljs-variable">$GITHUB_TOKEN</span> | docker login ghcr.io -u USERNAME --password-stdin</code></pre></div>
+<h3 id="using-podman">Using Podman<a class="anchor" href="#using-podman" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">podman login quay.io
+podman login docker.io
+podman login ghcr.io</code></pre></div>
+<h2 id="build-process-details">Build Process Details<a class="anchor" href="#build-process-details" aria-label="Link to this section">#</a></h2>
+<p>The script performs the following steps:</p>
+<ol>
+<li><strong>Validation</strong>: Checks for required tools (container tool + <code>buildx</code>, <code>mvnw</code>) and the <code>Dockerfile.jvm</code></li>
+<li><strong>Configuration</strong>: Processes command-line flags and environment variables; auto-detects <code>podman</code> or <code>docker</code></li>
+<li><strong>Step 1 — Maven package</strong>: Runs <code>./mvnw package -Dquarkus.container-image.build=false</code>; image building is intentionally skipped here</li>
+<li><strong>Step 2 — buildx</strong>: Builds a multi-arch image using <code>Dockerfile.jvm</code> (amd64 + arm64)<ul>
+<li><strong>podman</strong>: uses <code>--manifest</code> to store the multi-arch manifest locally before pushing</li>
+<li><strong>docker</strong>: uses <code>--push</code> directly when pushing; single-platform builds use <code>--load</code></li>
+</ul>
+</li>
+<li><strong>Push</strong> (optional):<ul>
+<li><strong>podman</strong>: <code>podman manifest push --all</code></li>
+<li><strong>docker</strong>: handled inline via <code>--push</code> in the build step</li>
+</ul>
+</li>
+</ol>
+<h3 id="tool-selection">Tool Selection<a class="anchor" href="#tool-selection" aria-label="Link to this section">#</a></h3>
+<p>The script picks the container tool in this order:</p>
+<ol>
+<li><code>-d TOOL</code> flag (highest priority)</li>
+<li><code>CONTAINER_TOOL</code> environment variable</li>
+<li>Auto-detect: <code>podman</code> if installed, otherwise <code>docker</code></li>
+</ol>
+<blockquote>
+<p><strong>Note:</strong> <code>docker buildx</code> cannot load a multi-platform image into the local daemon — it must be pushed to a registry. If you run with multiple platforms and <code>PUSH_IMAGE=false</code> using docker, the build completes but the image won&#39;t be available locally. Use <code>podman</code> or pass <code>-p true</code> to push.</p>
+</blockquote>
+<h3 id="under-the-hood">Under the Hood<a class="anchor" href="#under-the-hood" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong><code>Dockerfile.jvm</code></strong> at <code>src/main/docker/Dockerfile.jvm</code> — used for the actual container image</li>
+<li><strong>podman / docker buildx</strong> — builds and assembles the multi-arch manifest</li>
+<li><strong>Maven Wrapper</strong> (<code>./mvnw</code>) — compiles and packages the application JAR</li>
+</ul>
+<h2 id="best-practices">Best Practices<a class="anchor" href="#best-practices" aria-label="Link to this section">#</a></h2>
+<h3 id="development">Development<a class="anchor" href="#development" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Use descriptive tags: <code>dev-YYYYMMDD</code>, <code>feature-name</code>, etc.</li>
+<li>Don&#39;t push development images to production registries</li>
+<li>Use <code>-s true</code> to skip tests for faster iteration</li>
+</ul>
+<h3 id="stagingproduction">Staging/Production<a class="anchor" href="#stagingproduction" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Use semantic versioning: <code>v1.0.0</code>, <code>v1.0.1</code>, etc.</li>
+<li>Always run tests before pushing (<code>-s false</code>)</li>
+<li>Build for both architectures (<code>-l linux/amd64,linux/arm64</code>)</li>
+</ul>
+<h3 id="cicd">CI/CD<a class="anchor" href="#cicd" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Use commit SHA or tag as image tag</li>
+<li>Always authenticate before pushing</li>
+<li>Store registry credentials securely</li>
+<li>Build and push only on main/release branches</li>
+</ul>
+<h2 id="related-documentation">Related Documentation<a class="anchor" href="#related-documentation" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="https://docs.podman.io/en/latest/markdown/podman-buildx.1.html" class="ext" target="_blank" rel="noopener noreferrer">podman buildx Documentation</a></li>
+<li><a href="https://quarkus.io/guides/container-image" class="ext" target="_blank" rel="noopener noreferrer">Quarkus Container Images Guide</a></li>
+</ul>
+<h2 id="support">Support<a class="anchor" href="#support" aria-label="Link to this section">#</a></h2>
+<p>For issues or questions: Open an issue in the project repository</p>
+
+    </div>
+    <div class="pager"><a class="prev" href="../deployment/postgres.html"><span>Previous</span>PostgreSQL with pgvector Deployment</a><a class="next" href="database.html"><span>Next</span>Database Setup and Configuration</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#overview">Overview</a></li><li class="d2"><a href="#prerequisites">Prerequisites</a></li><li class="d2"><a href="#quick-start">Quick Start</a></li><li class="d2"><a href="#usage">Usage</a></li><li class="d3"><a href="#command-line-options">Command-Line Options</a></li><li class="d3"><a href="#environment-variables">Environment Variables</a></li><li class="d2"><a href="#examples">Examples</a></li><li class="d3"><a href="#build-and-push-to-registry">Build and Push to Registry</a></li><li class="d3"><a href="#architecture-specific-builds">Architecture-Specific Builds</a></li><li class="d3"><a href="#using-environment-variables">Using Environment Variables</a></li><li class="d3"><a href="#cicd-pipeline">CI/CD Pipeline</a></li><li class="d2"><a href="#registry-authentication">Registry Authentication</a></li><li class="d3"><a href="#quayio">Quay.io</a></li><li class="d3"><a href="#docker-hub">Docker Hub</a></li><li class="d3"><a href="#github-container-registry">GitHub Container Registry</a></li><li class="d3"><a href="#using-podman">Using Podman</a></li><li class="d2"><a href="#build-process-details">Build Process Details</a></li><li class="d3"><a href="#tool-selection">Tool Selection</a></li><li class="d3"><a href="#under-the-hood">Under the Hood</a></li><li class="d2"><a href="#best-practices">Best Practices</a></li><li class="d3"><a href="#development">Development</a></li><li class="d3"><a href="#stagingproduction">Staging/Production</a></li><li class="d3"><a href="#cicd">CI/CD</a></li><li class="d2"><a href="#related-documentation">Related Documentation</a></li><li class="d2"><a href="#support">Support</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../index.html#how">How it works</a></li>
+        <li><a href="../../index.html#demo">RCA simulator</a></li>
+        <li><a href="../../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../../index.html#integrations">Integrations</a></li>
+        <li><a href="../../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../../docs/index.html">All documentation</a></li>
+        <li><a href="../../docs/api/index.html">API reference</a></li>
+        <li><a href="../../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="../../assets/js/docs.js"></script>
+</body>
+</html>

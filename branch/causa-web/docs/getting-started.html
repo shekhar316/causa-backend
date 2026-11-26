@@ -1,0 +1,1010 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting Started with Causa · Causa</title>
+<meta name="description" content="Debugging Java performance issues in Kubernetes — heap exhaustion, GC thrashing, memory leaks, OOMKills — is slow, manual, and requires deep expertise. A developer…">
+<meta name="site-root" content="../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="Getting Started with Causa · Causa">
+<meta property="og:description" content="Debugging Java performance issues in Kubernetes — heap exhaustion, GC thrashing, memory leaks, OOMKills — is slow, manual, and requires deep expertise. A developer…">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/getting-started.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/getting-started.html">
+<link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../index.html#how">Product</a>
+      <a href="../index.html#demo">Simulator</a>
+      <a href="../index.html#compare">Compare</a>
+      <a href="../docs/getting-started.html" aria-current="page">Getting started</a>
+      <a href="../docs/index.html">Docs</a>
+      <a href="../about.html">About</a>
+      <a href="../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="getting-started.html" aria-current="page">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="architecture/alert-module.html">Alert Module Architecture</a></li>
+<li><a href="architecture/causa_scaffolding_structure.html">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="architecture/llm-module.html">LLM Module Architecture</a></li>
+<li><a href="architecture/rca-generation-flow.html">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="api/index.html">API Documentation</a></li>
+<li><a href="api/alerts-api.html">Alerts API</a></li>
+<li><a href="api/configs-api.html">Configs API</a></li>
+<li><a href="api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="api/health-checks.html">Health Checks</a></li>
+<li><a href="api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="tunables/index.html">Tunables — Configuration Reference</a></li>
+<li><a href="tunables/alerts.html">Alert Tunables</a></li>
+<li><a href="tunables/app.html">App Tunables</a></li>
+<li><a href="tunables/llm.html">LLM Tunables</a></li>
+<li><a href="tunables/mcp.html">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="llm/bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="llm/llm-config-options.html">LLM Configuration Options</a></li>
+<li><a href="llm/skills-integration.html">Skills Integration</a></li>
+<li><a href="llm/vertex-ai-non-production-guide.html">Vertex AI Development Guide</a></li>
+<li><a href="llm/vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="skills/causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="skills/SKILL.html">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="deployment/deployment.html">Kubernetes Deployment Guide</a></li>
+<li><a href="deployment/kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="deployment/postgres.html">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="development/build.html">Building and Pushing Docker Images</a></li>
+<li><a href="development/database.html">Database Setup and Configuration</a></li>
+<li><a href="development/getting-started.html">Getting Started - Development Guide</a></li>
+<li><a href="development/logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>Getting started</span></nav>
+    <div class="prose">
+      <h1>Getting Started with Causa</h1>
+      <div class="doc-meta"><span>Updated 2026-10-21</span><span>Source: <code>GETTING_STARTED.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/GETTING_STARTED.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <p>Debugging Java performance issues in Kubernetes — heap exhaustion, GC thrashing, memory leaks, OOMKills — is slow, manual, and requires deep expertise. A developer typically has to correlate pod logs, inspect Kubernetes events, figure out how to attach a profiler, collect JFR recordings, and then make sense of all of it under pressure. The result is high mean time to resolution (MTTR) and significant cognitive overhead every time something goes wrong.</p>
+<p><strong>Causa</strong> eliminates that toil. It is an open-source, AI-powered root-cause analysis agent for Java workloads on Kubernetes. When a Prometheus alert fires, Causa automatically aggregates context from your cluster — pod state, logs, Kubernetes events, JVM metrics via Quarkus MCP, and continuous profiling data via Jafra — and feeds that context through an AI analysis pipeline to produce prioritised, actionable remediation steps within seconds.</p>
+<p><strong>Key benefits:</strong></p>
+<ul>
+<li><strong>Drastically reduced MTTR</strong> — the time from alert firing to a root-cause explanation drops from hours of manual investigation to seconds of automated analysis.</li>
+<li><strong>No profiling expertise required</strong> — Jafra automatically injects async-profiler into your Java pod and streams JFR recordings. You do not need to know how to attach a profiler or interpret raw flight recordings.</li>
+<li><strong>AI-native developer workflow</strong> — Causa surfaces results through your existing AI assistant (Bob IDE, Claude Code, Cursor, Windsurf, or any MCP-capable tool). Ask your IDE &quot;why is this app crashing?&quot; and get a structured diagnosis back.</li>
+<li><strong>Fully open source</strong> — every component from the RCA backend to the profiler agent is open source and available on <a href="https://github.com/causaai" class="ext" target="_blank" rel="noopener noreferrer">github.com/causaai</a>.</li>
+<li><strong>Works locally</strong> — the default installation provisions a local <a href="https://kind.sigs.k8s.io/" class="ext" target="_blank" rel="noopener noreferrer">Kind</a> cluster, so you can try Causa on your laptop with no cloud account required if you use the bundled Ollama LLM option.</li>
+</ul>
+<p>This guide walks you through everything you need to do <strong>from scratch</strong> to get Causa installed, configured, and analysing your first workload.</p>
+<hr>
+<h2 id="table-of-contents">Table of Contents<a class="anchor" href="#table-of-contents" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><a href="#1-architecture-overview">Architecture Overview</a></li>
+<li><a href="#2-prerequisites">Prerequisites</a></li>
+<li><a href="#3-install-causa">Install Causa</a><ul>
+<li><a href="#option-a--kind-local-recommended-for-getting-started">Option A — Kind (local, recommended for getting started)</a></li>
+<li><a href="#port-forwarding-on-kind-causa-backend--causa-mcp">Port-forwarding on Kind</a></li>
+<li><a href="#option-b--openshift-existing-cluster">Option B — OpenShift (existing cluster)</a></li>
+</ul>
+</li>
+<li><a href="#4-configure-the-llm-provider">Configure the LLM Provider</a><ul>
+<li><a href="#option-a--vertex-ai-claude-on-google-cloud">Option A — Vertex AI (Claude on Google Cloud)</a></li>
+<li><a href="#option-b--anthropic-direct-api">Option B — Anthropic Direct API</a></li>
+<li><a href="#option-c--ibm-bob">Option C — IBM Bob</a></li>
+</ul>
+</li>
+<li><a href="#5-onboard-a-java-workload">Onboard a Java Workload</a><ul>
+<li><a href="#enable-prometheus-alerting">Enable Prometheus alerting</a></li>
+<li><a href="#enable-jafra-continuous-profiling">Enable Jafra continuous profiling</a></li>
+</ul>
+</li>
+<li><a href="#6-connect-your-ai-assistant">Connect Your AI Assistant</a></li>
+<li><a href="#7-verify-everything-is-working">Verify Everything Is Working</a></li>
+<li><a href="#8-run-a-demo-end-to-end">Run a Demo End-to-End</a></li>
+<li><a href="#9-tear-down">Tear Down</a></li>
+</ol>
+<hr>
+<h2 id="1-architecture-overview">1. Architecture Overview<a class="anchor" href="#1-architecture-overview" aria-label="Link to this section">#</a></h2>
+<p>Causa is composed of several cooperating components. Understanding how they fit together helps you follow the installation steps.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">Your Java App (pod)
+    │
+    │  jafra.io/enabled=true label triggers injection
+    ▼
+jafra-controller  ──→  injects async-profiler via mutating webhook
+    │
+    │  JFR chunks written to node-local hostPath
+    ▼
+jafra-agent (DaemonSet) ──gRPC──→  jafra-analyzer  ──HTTP──→  Jafra MCP Server
+                                    (stores &amp; stitches             (LLM-accessible)
+                                     recordings)
+
+Prometheus + Alertmanager
+    │  memory alert fires
+    ▼
+causa  ←── gathers context from:
+    │                - Kubernetes MCP Server (pod, logs, events)
+    │                - Quarkus MCP Server (JVM metrics)
+    │                - Prometheus MCP Server (PromQL memory trend queries — Kind only)
+    │                - Jafra (Experimental) MCP Server (JFR analysis)
+    │  runs AI analysis via LLM provider
+    ▼
+causa-mcp-server  ←──  Bob IDE / Claude Code / any MCP client
+    │  returns structured RCA
+    ▼
+Developer sees root cause + prioritised remediation steps</code></pre></div>
+<p><strong>Component summary:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Repo</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>causa</code></td>
+<td><a href="https://github.com/causaai/causa" class="ext" target="_blank" rel="noopener noreferrer">causaai/causa</a></td>
+<td>Quarkus-based AI RCA agent; receives Prometheus alerts and produces diagnoses</td>
+</tr>
+<tr>
+<td><code>causa-mcp</code></td>
+<td><a href="https://github.com/causaai/causa-mcp" class="ext" target="_blank" rel="noopener noreferrer">causaai/causa-mcp</a></td>
+<td>MCP server bridging your IDE/agent to the Causa engine</td>
+</tr>
+<tr>
+<td><strong>Jafra (Experimental)</strong></td>
+<td>—</td>
+<td>Continuous profiling ecosystem for Java workloads in Kubernetes — see <a href="tools/jafra.html">docs/tools/jafra.md</a></td>
+</tr>
+<tr>
+<td><code>jafra-controller - Experimental</code></td>
+<td><a href="https://github.com/bharathappali/jafra-controller" class="ext" target="_blank" rel="noopener noreferrer">bharathappali/jafra-controller</a></td>
+<td>Go mutating webhook; injects async-profiler into opted-in Java pods</td>
+</tr>
+<tr>
+<td><code>jafra-agent - Experimental</code></td>
+<td><a href="https://github.com/bharathappali/jafra-agent" class="ext" target="_blank" rel="noopener noreferrer">bharathappali/jafra-agent</a></td>
+<td>Rust DaemonSet; streams JFR chunks from nodes to the analyzer</td>
+</tr>
+<tr>
+<td><code>jafra-analyzer - Experimental</code></td>
+<td><a href="https://github.com/bharathappali/jafra-analyzer" class="ext" target="_blank" rel="noopener noreferrer">bharathappali/jafra-analyzer</a></td>
+<td>Quarkus service; stores recordings and serves automated JFR analysis</td>
+</tr>
+<tr>
+<td><code>prometheus-mcp-server</code></td>
+<td><a href="https://github.com/prometheus/prometheus-mcp" class="ext" target="_blank" rel="noopener noreferrer">prometheus/prometheus-mcp</a></td>
+<td>Exposes PromQL instant and range queries as MCP tools; provides memory trend data to Causa</td>
+</tr>
+<tr>
+<td><code>installer</code></td>
+<td><a href="https://github.com/causaai/installer" class="ext" target="_blank" rel="noopener noreferrer">causaai/installer</a></td>
+<td>Shell installer; deploys the full stack in one command</td>
+</tr>
+<tr>
+<td><code>causa-demos</code></td>
+<td><a href="https://github.com/causaai/causa-demos" class="ext" target="_blank" rel="noopener noreferrer">causaai/causa-demos</a></td>
+<td>End-to-end demos with a pre-built chaos workload</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="2-prerequisites">2. Prerequisites<a class="anchor" href="#2-prerequisites" aria-label="Link to this section">#</a></h2>
+<h3 id="cli-tools">CLI tools<a class="anchor" href="#cli-tools" aria-label="Link to this section">#</a></h3>
+<h4 id="kind-local-kubernetes--recommended-for-getting-started">Kind (local Kubernetes — recommended for getting started)<a class="anchor" href="#kind-local-kubernetes--recommended-for-getting-started" aria-label="Link to this section">#</a></h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>docker</code> <strong>or</strong> <code>podman</code></td>
+<td>Container runtime for Kind</td>
+<td><a href="https://docs.docker.com/get-docker/" class="ext" target="_blank" rel="noopener noreferrer">docker</a> / <a href="https://podman.io/getting-started/installation" class="ext" target="_blank" rel="noopener noreferrer">podman</a></td>
+</tr>
+<tr>
+<td><code>kind</code></td>
+<td>Local Kubernetes cluster</td>
+<td><a href="https://kind.sigs.k8s.io/docs/user/quick-start/#installation" class="ext" target="_blank" rel="noopener noreferrer">kind.sigs.k8s.io</a></td>
+</tr>
+<tr>
+<td><code>kubectl</code></td>
+<td>Kubernetes CLI</td>
+<td><a href="https://kubernetes.io/docs/tasks/tools/" class="ext" target="_blank" rel="noopener noreferrer">kubernetes.io</a></td>
+</tr>
+<tr>
+<td><code>helm</code></td>
+<td>Installs the Prometheus stack</td>
+<td><a href="https://helm.sh/docs/intro/install/" class="ext" target="_blank" rel="noopener noreferrer">helm.sh</a></td>
+</tr>
+<tr>
+<td><code>git</code></td>
+<td>Cloning the installer</td>
+<td>pre-installed on most systems</td>
+</tr>
+<tr>
+<td><code>curl</code>, <code>grep</code>, <code>sed</code>, <code>awk</code></td>
+<td>Script utilities</td>
+<td>pre-installed on macOS and most Linux distributions</td>
+</tr>
+<tr>
+<td><code>jq</code></td>
+<td>JSON pretty-printer (used in verify steps)</td>
+<td><a href="https://jqlang.github.io/jq/download/" class="ext" target="_blank" rel="noopener noreferrer">jq</a> — <code>brew install jq</code> / <code>apt install jq</code></td>
+</tr>
+<tr>
+<td><code>envsubst</code></td>
+<td>Variable substitution in YAML templates</td>
+<td>pre-installed on Linux; macOS: <code>brew install gettext &amp;&amp; brew link gettext</code></td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Podman users:</strong> Kind requires rootful mode. Run:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">podman machine init --rootful --cpus 4 --memory 4096
+podman machine start</code></pre></div>
+</blockquote>
+<h4 id="openshift-existing-cluster">OpenShift (existing cluster)<a class="anchor" href="#openshift-existing-cluster" aria-label="Link to this section">#</a></h4>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Purpose</th>
+<th>Install</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>oc</code> (preferred) or <code>kubectl</code></td>
+<td>Cluster CLI</td>
+<td><a href="https://docs.openshift.com/container-platform/latest/cli_reference/openshift_cli/getting-started-cli.html" class="ext" target="_blank" rel="noopener noreferrer">OpenShift CLI</a></td>
+</tr>
+<tr>
+<td><code>helm</code>, <code>curl</code>, <code>grep</code>, <code>sed</code>, <code>awk</code></td>
+<td>Script utilities</td>
+<td>pre-installed on most systems</td>
+</tr>
+<tr>
+<td><code>python3</code> + <code>PyYAML</code></td>
+<td>Alertmanager config merge</td>
+<td><code>pip3 install pyyaml</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>Additional OpenShift cluster requirements:</strong></p>
+<ul>
+<li>Active login to the cluster (<code>oc login &lt;api-url&gt;</code>)</li>
+<li><code>cert-manager</code> installed and running in the cluster</li>
+<li>Cluster-admin permissions</li>
+</ul>
+<h3 id="system-resources-kind">System resources (Kind)<a class="anchor" href="#system-resources-kind" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Resource</th>
+<th>Minimum</th>
+<th>Recommended</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CPU</td>
+<td>4 vCPUs</td>
+<td>6+ vCPUs</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>8 GB</td>
+<td>16 GB</td>
+</tr>
+<tr>
+<td>Disk</td>
+<td>10 GB free</td>
+<td>20 GB free</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>The Jafra ecosystem and Prometheus stack together add meaningful resource pressure on a laptop. 16 GB RAM is strongly recommended.</p>
+</blockquote>
+<h3 id="verify-cluster-access-openshift-only">Verify cluster access (OpenShift only)<a class="anchor" href="#verify-cluster-access-openshift-only" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">oc <span class="hljs-built_in">whoami</span>
+oc auth can-i create deployments -n default</code></pre></div>
+<hr>
+<h2 id="3-install-causa">3. Install Causa<a class="anchor" href="#3-install-causa" aria-label="Link to this section">#</a></h2>
+<p>The installer handles everything: provisioning a Kind cluster (if needed), deploying Prometheus, cert-manager, PostgreSQL, Jafra, and all Causa components.</p>
+<h3 id="option-a--kind-local-recommended-for-getting-started">Option A — Kind (local, recommended for getting started)<a class="anchor" href="#option-a--kind-local-recommended-for-getting-started" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Clone the installer</span>
+git <span class="hljs-built_in">clone</span> https://github.com/causaai/installer.git
+<span class="hljs-built_in">cd</span> installer
+
+<span class="hljs-comment"># Dry run — validates prerequisites without making any changes</span>
+./install.sh --dry-run
+
+<span class="hljs-comment"># Full install — provisions a Kind cluster named &#x27;causa-rca&#x27; and deploys all components</span>
+./install.sh</code></pre></div>
+<p>When the installer completes, all components are running in the <code>causa-rca</code> namespace. All services are <code>ClusterIP</code> — use <code>kubectl port-forward</code> to reach them from your local machine (see <a href="#port-forwarding-on-kind-causa-backend--causa-mcp">Port-forwarding on Kind</a> below).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Local port</th>
+<th>Service</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>30000</code></td>
+<td>Kubernetes MCP Server</td>
+</tr>
+<tr>
+<td><code>30001</code></td>
+<td>Causa Backend</td>
+</tr>
+<tr>
+<td><code>30004</code></td>
+<td>Quarkus MCP Server</td>
+</tr>
+<tr>
+<td><code>30005</code></td>
+<td>Causa MCP Server</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Note:</strong> The Prometheus MCP Server is a <code>ClusterIP</code>-only service consumed internally by the Causa Backend. It does not need to be exposed locally — Causa queries it directly inside the cluster.</p>
+</blockquote>
+<p><strong>What gets installed on Kind:</strong></p>
+<ul>
+<li>Kind cluster + local registry</li>
+<li>Prometheus stack (kube-prometheus-stack) — for alerting</li>
+<li>cert-manager — required by the Jafra Controller webhook</li>
+<li>Kubernetes MCP Server</li>
+<li>Jafra Ecosystem - Experimental (Controller, Agent, Analyzer)</li>
+<li>Jafra MCP Server</li>
+<li>Quarkus MCP Server</li>
+<li>Prometheus MCP Server</li>
+<li>PostgreSQL with pgvector</li>
+<li>Causa</li>
+<li>Causa MCP Server</li>
+</ul>
+<h4 id="set-the-target-quarkus-app-url-optional-at-install-time">Set the target Quarkus app URL (optional at install time)<a class="anchor" href="#set-the-target-quarkus-app-url-optional-at-install-time" aria-label="Link to this section">#</a></h4>
+<p>If you already know the in-cluster URL of the Java app you want to monitor, set it before running the installer so the Quarkus MCP server can start scraping metrics immediately:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> CAUSA_MCP_QUARKUS_METRICS_BASE_URL=<span class="hljs-string">&quot;http://my-app.my-namespace.svc.cluster.local:8080&quot;</span>
+./install.sh</code></pre></div>
+<p>You can always set or update it after installation:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl <span class="hljs-built_in">set</span> <span class="hljs-built_in">env</span> deployment/causa-backend -n causa-rca \
+  CAUSA_MCP_QUARKUS_METRICS_BASE_URL=<span class="hljs-string">&quot;http://my-app.my-namespace.svc.cluster.local:8080&quot;</span>
+kubectl rollout status deployment/causa-backend -n causa-rca --<span class="hljs-built_in">timeout</span>=180s</code></pre></div>
+<hr>
+<h3 id="option-b--openshift-existing-cluster">Option B — OpenShift (existing cluster)<a class="anchor" href="#option-b--openshift-existing-cluster" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">git <span class="hljs-built_in">clone</span> https://github.com/causaai/installer.git
+<span class="hljs-built_in">cd</span> installer
+
+<span class="hljs-comment"># Log in to your cluster first</span>
+oc login &lt;api-url&gt;
+
+<span class="hljs-comment"># Deploy into an existing cluster (default namespace: causa-rca)</span>
+./install.sh --target openshift</code></pre></div>
+<blockquote>
+<p><strong>Note:</strong> Jafra (Ecosystem + MCP Server) is not supported on OpenShift. The installer skips it automatically.</p>
+</blockquote>
+<p><strong>What gets installed on OpenShift:</strong></p>
+<ul>
+<li>OpenShift User Workload Monitoring (enabled) + Alertmanager webhook configured</li>
+<li>Kubernetes MCP Server + Route</li>
+<li>Quarkus MCP Server</li>
+<li>PostgreSQL via CloudNativePG operator</li>
+<li>Causa + Route</li>
+<li>Causa MCP Server + Route</li>
+</ul>
+<h4 id="custom-namespace-both-targets">Custom namespace (both targets)<a class="anchor" href="#custom-namespace-both-targets" aria-label="Link to this section">#</a></h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Kind</span>
+./install.sh -n my-namespace
+
+<span class="hljs-comment"># OpenShift</span>
+./install.sh --target openshift -n my-namespace</code></pre></div>
+<hr>
+<h2 id="4-configure-the-llm-provider">4. Configure the LLM Provider<a class="anchor" href="#4-configure-the-llm-provider" aria-label="Link to this section">#</a></h2>
+<p>Causa uses an LLM to perform root-cause analysis. Three providers are currently implemented. Choose one and follow the steps below.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th><code>LLM_PROVIDER</code> value</th>
+<th>When to use</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Google Vertex AI (Claude)</td>
+<td><code>vertex-ai-anthropic</code></td>
+<td>You have a GCP project with Vertex AI and Claude access</td>
+</tr>
+<tr>
+<td>Anthropic Direct API</td>
+<td><code>anthropic</code></td>
+<td>You have an Anthropic API key (simplest, no GCP required)</td>
+</tr>
+<tr>
+<td>IBM Bob</td>
+<td><code>bob</code></td>
+<td>You have IBM Bob installed (IBM internal)</td>
+</tr>
+</tbody></table></div>
+<p>Configuration is pushed to the running Causa Backend via its config API — no redeployment is required.</p>
+<hr>
+<details>
+<summary><strong>Option A — Vertex AI (Claude on Google Cloud)</strong></summary><h4 id="step-1--obtain-gcp-credentials">Step 1 — Obtain GCP credentials<a class="anchor" href="#step-1--obtain-gcp-credentials" aria-label="Link to this section">#</a></h4>
+<p><strong>Sub-option A: Application Default Credentials</strong> <em>(quickest, personal dev)</em></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">gcloud auth application-default login
+gcloud auth application-default set-quota-project &lt;your-gcp-project-id&gt;
+<span class="hljs-comment"># Credentials are written to: ~/.config/gcloud/application_default_credentials.json</span></code></pre></div>
+<blockquote>
+<p>ADC credentials are personal and short-lived. Use Sub-option B for shared environments.</p>
+</blockquote>
+<p><strong>Sub-option B: Service account key</strong> <em>(recommended for shared / CI environments)</em></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Create the service account</span>
+gcloud iam service-accounts create causa-llm-sa \
+  --project=&lt;your-gcp-project-id&gt;
+
+<span class="hljs-comment"># Grant Vertex AI access</span>
+gcloud projects add-iam-policy-binding &lt;your-gcp-project-id&gt; \
+  --member=<span class="hljs-string">&quot;serviceAccount:causa-llm-sa@&lt;your-gcp-project-id&gt;.iam.gserviceaccount.com&quot;</span> \
+  --role=<span class="hljs-string">&quot;roles/aiplatform.user&quot;</span> \
+  --condition=None
+
+<span class="hljs-comment"># Download the key file</span>
+gcloud iam service-accounts keys create causa-gcp-key.json \
+  --iam-account=causa-llm-sa@&lt;your-gcp-project-id&gt;.iam.gserviceaccount.com</code></pre></div>
+<blockquote>
+<p>⚠️ <code>causa-gcp-key.json</code> is a sensitive credential. Never commit it to Git.</p>
+</blockquote>
+<h4 id="step-2--push-the-configuration-to-causa">Step 2 — Push the configuration to Causa<a class="anchor" href="#step-2--push-the-configuration-to-causa" aria-label="Link to this section">#</a></h4>
+<p>Set <code>CAUSA_URL</code> for your environment before running any of the <code>curl</code> commands below:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Kind (http — port-forwarded local endpoint)</span>
+CAUSA_URL=http://localhost:30001
+
+<span class="hljs-comment"># OpenShift (https — Route TLS terminates at the ingress controller)</span>
+CAUSA_URL=https://$(oc get route causa-backend -n causa-rca -o jsonpath=<span class="hljs-string">&#x27;{.spec.host}&#x27;</span>)</code></pre></div>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Read and base64-encode your credentials file</span>
+<span class="hljs-comment"># base64 flags differ by OS: -w0 on Linux disables line-wrapping; macOS base64 omits line-wraps by default</span>
+CREDS_B64=$(<span class="hljs-built_in">base64</span> -w0 &lt;path-to-credentials-file&gt; 2&gt;/dev/null || <span class="hljs-built_in">base64</span> &lt;path-to-credentials-file&gt;)
+<span class="hljs-comment"># Sub-option A: ~/.config/gcloud/application_default_credentials.json</span>
+<span class="hljs-comment"># Sub-option B: ./causa-gcp-key.json</span>
+
+curl -X POST <span class="hljs-variable">${CAUSA_URL}</span>/api/v1/configs \
+  -H <span class="hljs-string">&#x27;Content-Type: application/json&#x27;</span> \
+  -d <span class="hljs-string">&quot;{
+    \&quot;configs\&quot;: {
+      \&quot;LLM_PROVIDER\&quot;: \&quot;vertex-ai-anthropic\&quot;,
+      \&quot;LLM_MODEL_NAME\&quot;: \&quot;claude-sonnet-4-6\&quot;,
+      \&quot;VERTEX_PROJECT_ID\&quot;: \&quot;&lt;your-gcp-project-id&gt;\&quot;,
+      \&quot;VERTEX_LOCATION\&quot;: \&quot;us-east5\&quot;,
+      \&quot;GOOGLE_APPLICATION_CREDENTIALS\&quot;: \&quot;<span class="hljs-variable">${CREDS_B64}</span>\&quot;
+    }
+  }&quot;</span></code></pre></div>
+<blockquote>
+<p><strong>Valid <code>VERTEX_LOCATION</code> values:</strong> <code>us-east5</code>, <code>us-central1</code>, <code>europe-west1</code>, <code>asia-southeast1</code>
+<code>global</code> is <strong>not</strong> valid for Claude on Vertex AI.</p>
+</blockquote>
+</details><hr>
+<details>
+<summary><strong>Option B — Anthropic Direct API</strong></summary><h4 id="step-1--obtain-an-api-key">Step 1 — Obtain an API key<a class="anchor" href="#step-1--obtain-an-api-key" aria-label="Link to this section">#</a></h4>
+<p>Get your key at <a href="https://console.anthropic.com/settings/keys" class="ext" target="_blank" rel="noopener noreferrer">https://console.anthropic.com/settings/keys</a>.</p>
+<blockquote>
+<p>⚠️ Never commit API keys to Git or include them in shell history.</p>
+</blockquote>
+<h4 id="step-2--push-the-configuration-to-causa-1">Step 2 — Push the configuration to Causa<a class="anchor" href="#step-2--push-the-configuration-to-causa-1" aria-label="Link to this section">#</a></h4>
+<p>Set <code>CAUSA_URL</code> as shown at the top of this section, then:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">curl -X POST <span class="hljs-variable">${CAUSA_URL}</span>/api/v1/configs \
+  -H <span class="hljs-string">&#x27;Content-Type: application/json&#x27;</span> \
+  -d <span class="hljs-string">&#x27;{
+    &quot;configs&quot;: {
+      &quot;LLM_PROVIDER&quot;: &quot;anthropic&quot;,
+      &quot;LLM_MODEL_NAME&quot;: &quot;claude-sonnet-4-6&quot;,
+      &quot;LLM_API_KEY&quot;: &quot;&lt;your-anthropic-api-key&gt;&quot;
+    }
+  }&#x27;</span></code></pre></div>
+</details><hr>
+<details>
+<summary><strong>Option C — IBM Bob</strong></summary><p>IBM Bob must already be installed and configured on the host where <code>causa</code> runs. See the <a href="https://github.com/causaai/causa/blob/main/docs/llm/bob-shell-integration.md" class="ext" target="_blank" rel="noopener noreferrer">Bob Shell Integration Guide</a> for full prerequisites.</p>
+<p>Set <code>CAUSA_URL</code> as shown at the top of this section, then:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">curl -X POST <span class="hljs-variable">${CAUSA_URL}</span>/api/v1/configs \
+  -H <span class="hljs-string">&#x27;Content-Type: application/json&#x27;</span> \
+  -d <span class="hljs-string">&#x27;{
+    &quot;configs&quot;: {
+      &quot;LLM_PROVIDER&quot;: &quot;bob&quot;,
+      &quot;LLM_API_KEY&quot;: &quot;&lt;your-bob-api-key&gt;&quot;
+    }
+  }&#x27;</span></code></pre></div>
+</details><hr>
+<h3 id="provider-comparison">Provider comparison<a class="anchor" href="#provider-comparison" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Vertex AI (<code>vertex-ai-anthropic</code>)</th>
+<th>Anthropic Direct (<code>anthropic</code>)</th>
+<th>IBM Bob (<code>bob</code>)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LLM access</td>
+<td>GCP Vertex AI</td>
+<td>Anthropic API</td>
+<td>IBM Bob shell</td>
+</tr>
+<tr>
+<td>Credentials needed</td>
+<td>GCP credentials file + project ID</td>
+<td>API key</td>
+<td>Bob API key</td>
+</tr>
+<tr>
+<td>GCP account required</td>
+<td>✅ Yes</td>
+<td>❌ No</td>
+<td>❌ No</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="5-onboard-a-java-workload">5. Onboard a Java Workload<a class="anchor" href="#5-onboard-a-java-workload" aria-label="Link to this section">#</a></h2>
+<p>To have Causa monitor and diagnose a workload you need to do three things:</p>
+<ol>
+<li><strong>Label your pod</strong> with <code>causa.ai/monitoring=true</code> so Causa knows to watch it.</li>
+<li><strong>Apply the PrometheusRule</strong> so Causa is notified when something goes wrong.</li>
+<li>Optionally, <strong>opt your pod into Jafra</strong> so async-profiler continuously captures CPU, allocation, lock, and GC data that Causa can feed into its AI analysis.</li>
+</ol>
+<h3 id="prerequisite--label-your-workload-for-monitoring">Prerequisite — label your workload for monitoring<a class="anchor" href="#prerequisite--label-your-workload-for-monitoring" aria-label="Link to this section">#</a></h3>
+<blockquote>
+<p><strong>This label is required.</strong> Every alert rule shipped with Causa filters on <code>causa.ai/monitoring=&quot;true&quot;</code>. Pods without this label are ignored, even if Prometheus is scraping them.</p>
+</blockquote>
+<p>Add the label to your Deployment&#39;s pod template so it persists across restarts:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-comment"># In your Deployment spec.template.metadata.labels:</span>
+<span class="hljs-attr">labels:</span>
+  <span class="hljs-attr">causa.ai/monitoring:</span> <span class="hljs-string">&quot;true&quot;</span></code></pre></div>
+<p>Or apply it imperatively to a running pod (for quick testing only — it is lost on pod restart):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl label pod &lt;pod-name&gt; causa.ai/monitoring=<span class="hljs-literal">true</span> -n &lt;namespace&gt;</code></pre></div>
+<p>Or patch the Deployment directly:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl patch deployment &lt;your-deployment&gt; -n &lt;your-namespace&gt; \
+  --<span class="hljs-built_in">type</span>=merge \
+  -p=<span class="hljs-string">&#x27;{&quot;spec&quot;:{&quot;template&quot;:{&quot;metadata&quot;:{&quot;labels&quot;:{&quot;causa.ai/monitoring&quot;:&quot;true&quot;}}}}}&#x27;</span>
+kubectl rollout status deployment/&lt;your-deployment&gt; -n &lt;your-namespace&gt;</code></pre></div>
+<hr>
+<h3 id="enable-prometheus-alerting">Enable Prometheus alerting<a class="anchor" href="#enable-prometheus-alerting" aria-label="Link to this section">#</a></h3>
+<p>The installer applies the PrometheusRule from <code>installer/manifests/prometheus/prometheusrule.yaml</code>. It defines five alert rules, all scoped to pods carrying <code>causa.ai/monitoring=true</code>:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Alert</th>
+<th>Severity</th>
+<th>Condition</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CausaAppHighMemoryUsage</code></td>
+<td>warning</td>
+<td>Container exceeds <strong>80 %</strong> of its memory limit</td>
+</tr>
+<tr>
+<td><code>CausaAppOOMKilled</code></td>
+<td>critical</td>
+<td>Container was killed by the kernel OOM reaper</td>
+</tr>
+<tr>
+<td><code>CausaAppCrashLoopBackOff</code></td>
+<td>critical</td>
+<td>Pod restarts <strong>&gt; 2</strong> times in 10 minutes</td>
+</tr>
+<tr>
+<td><code>CausaAppCPUThrottling</code></td>
+<td>warning</td>
+<td>Container CPU throttling <strong>&gt; 50 %</strong> for 2 minutes</td>
+</tr>
+<tr>
+<td><code>CausaAppFrequentRestarts</code></td>
+<td>warning</td>
+<td>Pod restarts <strong>&gt; 5</strong> times in 30 minutes</td>
+</tr>
+</tbody></table></div>
+<p>When any of these alerts fire, Alertmanager POSTs the payload to <code>causa-backend</code> at <code>/api/v1/webhooks/alerts</code>, which triggers an automatic RCA for the affected workload. A 15-minute cooldown prevents duplicate analyses.</p>
+<p>If the rule was not applied automatically (e.g. you are onboarding a workload in a non-default namespace), apply it manually after substituting the namespace placeholder:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Replace PLACEHOLDER_NAMESPACE with your target namespace, then apply</span>
+sed <span class="hljs-string">&#x27;s/PLACEHOLDER_NAMESPACE/&lt;your-namespace&gt;/g&#x27;</span> \
+  installer/manifests/prometheus/prometheusrule.yaml | kubectl apply -f -</code></pre></div>
+<p>The installer also applies a NetworkPolicy (<code>installer/manifests/prometheus/networkpolicy.yaml</code>) that allows Alertmanager to reach <code>causa-backend</code> on port 8080. Apply it the same way if your cluster uses a default-deny ingress policy:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">sed <span class="hljs-string">&#x27;s/PLACEHOLDER_NAMESPACE/&lt;your-namespace&gt;/g&#x27;</span> \
+  installer/manifests/prometheus/networkpolicy.yaml | kubectl apply -f -</code></pre></div>
+<p>Verify the rule is registered:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Kind</span>
+kubectl get prometheusrule -n causa-rca
+
+<span class="hljs-comment"># OpenShift</span>
+oc get prometheusrule -n causa-rca</code></pre></div>
+<hr>
+<h3 id="enable-jafra-continuous-profiling">Enable Jafra continuous profiling<a class="anchor" href="#enable-jafra-continuous-profiling" aria-label="Link to this section">#</a></h3>
+<p>Jafra is deployed on Kind by the installer. To start profiling a Java pod, add two labels and one annotation to it:</p>
+<p><strong>Minimum required:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">labels:</span>
+    <span class="hljs-attr">jafra.io/enabled:</span> <span class="hljs-string">&quot;true&quot;</span>
+    <span class="hljs-attr">jafra.io/mode:</span> <span class="hljs-string">&quot;continuous&quot;</span>
+  <span class="hljs-attr">annotations:</span>
+    <span class="hljs-attr">jafra.io/containers:</span> <span class="hljs-string">&quot;&lt;your-container-name&gt;&quot;</span></code></pre></div>
+<p>The jafra-controller mutating webhook intercepts the pod creation, injects async-profiler, and configures JDK Flight Recorder. JFR chunks are collected by the jafra-agent DaemonSet and forwarded to jafra-analyzer automatically.</p>
+<p><strong>Imperative patch on a running deployment:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl patch deployment &lt;your-deployment&gt; -n &lt;your-namespace&gt; \
+  --<span class="hljs-built_in">type</span>=merge \
+  -p=<span class="hljs-string">&#x27;{
+    &quot;spec&quot;: {
+      &quot;template&quot;: {
+        &quot;metadata&quot;: {
+          &quot;labels&quot;: {
+            &quot;jafra.io/enabled&quot;: &quot;true&quot;,
+            &quot;jafra.io/mode&quot;: &quot;continuous&quot;
+          },
+          &quot;annotations&quot;: {
+            &quot;jafra.io/containers&quot;: &quot;&lt;your-container-name&gt;&quot;
+          }
+        }
+      }
+    }
+  }&#x27;</span>
+kubectl rollout status deployment/&lt;your-deployment&gt; -n &lt;your-namespace&gt;</code></pre></div>
+<p><strong>Advanced profiler annotations (all optional — production defaults apply if omitted):</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Annotation</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>jafra.io/event</code></td>
+<td><code>ctimer</code></td>
+<td>Profiling event type (ctimer does not require extra pod privileges)</td>
+</tr>
+<tr>
+<td><code>jafra.io/interval</code></td>
+<td><code>20ms</code></td>
+<td>CPU sampling interval</td>
+</tr>
+<tr>
+<td><code>jafra.io/alloc</code></td>
+<td><code>1m</code></td>
+<td>Allocation sampling threshold</td>
+</tr>
+<tr>
+<td><code>jafra.io/lock</code></td>
+<td><code>10ms</code></td>
+<td>Lock contention threshold</td>
+</tr>
+<tr>
+<td><code>jafra.io/nativemem</code></td>
+<td><code>2m</code></td>
+<td>Native memory allocation threshold</td>
+</tr>
+<tr>
+<td><code>jafra.io/jfrsync</code></td>
+<td><code>default</code></td>
+<td>Enables JDK Flight Recorder alongside async-profiler</td>
+</tr>
+<tr>
+<td><code>jafra.io/chunktime</code></td>
+<td><code>5s</code></td>
+<td>JFR rotation interval (minimum 5s)</td>
+</tr>
+<tr>
+<td><code>jafra.io/memlimit</code></td>
+<td><code>128m</code></td>
+<td>async-profiler internal memory limit</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><code>jfrsync=default</code> is strongly recommended — it adds GC pauses, JIT compilation, socket I/O, and code cache events to the recording, enabling the full set of JMC diagnostic rules in jafra-analyzer.</p>
+</blockquote>
+<p><strong>Verify injection succeeded:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl get pod -l app=&lt;your-app&gt; -o jsonpath=<span class="hljs-string">&#x27;{.items[0].metadata.annotations.jafra\.io/injected}&#x27;</span>
+<span class="hljs-comment"># Expected: true</span></code></pre></div>
+<p><strong>Query recordings from jafra-analyzer:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl -n causa-rca port-forward svc/jafra-analyzer 8080:8080
+curl <span class="hljs-string">&#x27;http://localhost:8080/api/v1/recordings&#x27;</span>
+curl <span class="hljs-string">&#x27;http://localhost:8080/api/v1/recordings?namespace=&lt;your-namespace&gt;&amp;pod=&lt;pod-name&gt;&amp;container=&lt;container-name&gt;&#x27;</span></code></pre></div>
+<hr>
+<h3 id="port-forwarding-on-kind-causa-backend--causa-mcp">Port-forwarding on Kind (Causa Backend &amp; Causa MCP)<a class="anchor" href="#port-forwarding-on-kind-causa-backend--causa-mcp" aria-label="Link to this section">#</a></h3>
+<p>On Kind, <code>causa-backend</code> and <code>causa-mcp</code> are <code>ClusterIP</code> services — run these in a terminal before using them:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl port-forward svc/causa-backend 30001:8080 -n causa-rca &amp;
+kubectl port-forward svc/causa-mcp     30005:8081 -n causa-rca &amp;</code></pre></div>
+<p>Keep the sessions running. Replace <code>causa-rca</code> with your namespace if you installed with <code>-n</code>.</p>
+<hr>
+<h2 id="6-connect-your-ai-assistant">6. Connect Your AI Assistant<a class="anchor" href="#6-connect-your-ai-assistant" aria-label="Link to this section">#</a></h2>
+<p>Causa exposes an MCP server so that any MCP-capable AI tool can trigger and retrieve root-cause analyses directly. Register the server in your IDE once and it is available for every project.</p>
+<h3 id="bob-ide">Bob IDE<a class="anchor" href="#bob-ide" aria-label="Link to this section">#</a></h3>
+<p>Add the following to <code>~/.bob/settings/mcp.json</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">json</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;mcpServers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;causa-rca&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://localhost:30005/mcp&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="claude-code">Claude Code<a class="anchor" href="#claude-code" aria-label="Link to this section">#</a></h3>
+<p>Add to <code>~/.claude.json</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">json</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;mcpServers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;causa-rca&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://localhost:30005/mcp&quot;</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<h3 id="other-mcp-compatible-clients">Other MCP-compatible clients<a class="anchor" href="#other-mcp-compatible-clients" aria-label="Link to this section">#</a></h3>
+<p>Use <code>http://localhost:30005/mcp</code> as the streamable-HTTP MCP endpoint. On OpenShift, replace <code>localhost:30005</code> with the <code>causa-mcp</code> route hostname.</p>
+<h3 id="install-the-causa-rca-skill-bob-and-claude-code">Install the causa-rca skill (Bob and Claude Code)<a class="anchor" href="#install-the-causa-rca-skill-bob-and-claude-code" aria-label="Link to this section">#</a></h3>
+<p>The <code>causa-rca</code> skill tells your AI assistant how to use the Causa MCP tools. It lives in the <code>causa</code> repository at <code>docs/skills/SKILL.md</code>. If you have not already cloned that repo, do so first:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">git <span class="hljs-built_in">clone</span> https://github.com/causaai/causa.git</code></pre></div>
+<p>Then copy the skill to your AI assistant&#39;s skills directory:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Bob</span>
+<span class="hljs-built_in">mkdir</span> -p ~/.bob/skills/causa-rca
+<span class="hljs-built_in">cp</span> causa/docs/skills/SKILL.md ~/.bob/skills/causa-rca/SKILL.md
+
+<span class="hljs-comment"># Claude Code</span>
+<span class="hljs-built_in">mkdir</span> -p ~/.claude/skills/causa-rca
+<span class="hljs-built_in">cp</span> causa/docs/skills/SKILL.md ~/.claude/skills/causa-rca/SKILL.md</code></pre></div>
+<p>Once the skill is installed, you can trigger RCA with natural language:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">Why is the quarkus-perf pod crashing in the causa-rca namespace?</code></pre></div>
+<h3 id="available-mcp-tools">Available MCP tools<a class="anchor" href="#available-mcp-tools" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>initiate_rca</code></td>
+<td>Triggers an RCA for a named failing app; returns a <code>diagnostic_id</code></td>
+</tr>
+<tr>
+<td><code>get_rca_status</code></td>
+<td>Polls progress — returns <code>PENDING</code>, <code>RUNNING</code>, <code>COMPLETED</code>, or <code>FAILED</code></td>
+</tr>
+<tr>
+<td><code>get_rca_result</code></td>
+<td>Returns the full RCA including root cause, evidence, and fix recommendations</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="7-verify-everything-is-working">7. Verify Everything Is Working<a class="anchor" href="#7-verify-everything-is-working" aria-label="Link to this section">#</a></h2>
+<p>Run through these checks after completing the steps above.</p>
+<p><strong>Check all pods are running:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl get pods -n causa-rca</code></pre></div>
+<p>All pods should be in <code>Running</code> state. A newly created cluster may take 2–3 minutes for all images to pull.</p>
+<p><strong>Check Causa is healthy:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Kind</span>
+curl -s http://localhost:30001/q/health/ready | jq .
+
+<span class="hljs-comment"># OpenShift</span>
+curl -s https://$(oc get route causa-backend -n causa-rca -o jsonpath=<span class="hljs-string">&#x27;{.spec.host}&#x27;</span>)/q/health/ready | jq .</code></pre></div>
+<p><strong>Verify MCP environment variables were stamped:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl <span class="hljs-built_in">set</span> <span class="hljs-built_in">env</span> deployment/causa-backend -n causa-rca --list | grep CAUSA_MCP</code></pre></div>
+<p>Expected output:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">CAUSA_MCP_QUARKUS_ENDPOINT=http://mcp-metrics.causa-rca.svc.cluster.local:8080
+CAUSA_MCP_ASYNC_PROFILER_ENDPOINT=http://jafra-mcp.causa-rca.svc.cluster.local:8083</code></pre></div>
+<p><strong>Verify Jafra is running (Kind only):</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl get pods -n causa-rca -l app=jafra-controller
+kubectl get pods -n causa-rca -l app=jafra-analyzer
+kubectl get pods -n causa-rca -l app=jafra-agent</code></pre></div>
+<p><strong>Verify the PrometheusRule exists:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl get prometheusrule -n causa-rca</code></pre></div>
+<p><strong>Watch Causa analyse a failure</strong> (after a pod triggers an alert):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl logs -n causa-rca -l app=causa-backend -f</code></pre></div>
+<p><strong>Query RCA results directly:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Kind</span>
+curl http://localhost:30001/api/v1/diagnostics | jq .</code></pre></div>
+<hr>
+<h2 id="8-run-a-demo-end-to-end">8. Run a Demo End-to-End<a class="anchor" href="#8-run-a-demo-end-to-end" aria-label="Link to this section">#</a></h2>
+<p>The fastest way to see Causa in action is with the bundled Quarkus RCA demo. It deploys a <code>quarkus-perf</code> workload engineered for chaos testing, with a load generator that gradually fills the heap until an OOMKill occurs. Causa detects and analyses the failure autonomously.</p>
+<h3 id="set-up-llm-credentials">Set up LLM credentials<a class="anchor" href="#set-up-llm-credentials" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">git <span class="hljs-built_in">clone</span> https://github.com/causaai/causa-demos.git
+<span class="hljs-built_in">cd</span> causa-demos/quarkus-rca
+
+<span class="hljs-comment"># Copy the example env file and fill in your credentials</span>
+<span class="hljs-built_in">cp</span> llm.env.example llm.env
+<span class="hljs-comment"># Edit llm.env — set your LLM_PROVIDER and matching credentials</span></code></pre></div>
+<p>The <code>llm.env.example</code> file documents every supported provider. At minimum, set one of:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Vertex AI (Google Cloud)</span>
+LLM_PROVIDER=vertex-ai-anthropic
+VERTEX_PROJECT_ID=&lt;your-gcp-project-id&gt;
+VERTEX_LOCATION=us-east5
+GOOGLE_APPLICATION_CREDENTIALS=~/.config/gcloud/application_default_credentials.json
+
+<span class="hljs-comment"># — OR —</span>
+
+<span class="hljs-comment"># Anthropic Direct</span>
+LLM_PROVIDER=anthropic
+LLM_MODEL_NAME=claude-sonnet-4-6
+LLM_API_KEY=&lt;your-anthropic-api-key&gt;</code></pre></div>
+<blockquote>
+<p>⚠️ <code>llm.env</code> is git-ignored. Never commit it.</p>
+</blockquote>
+<h3 id="run-the-demo">Run the demo<a class="anchor" href="#run-the-demo" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Full demo — provisions Kind cluster, deploys everything, registers MCP, installs the skill</span>
+./demo.sh
+
+<span class="hljs-comment"># Install the causa-rca skill to Bob at the same time</span>
+./demo.sh --skill-path ~/.bob/skills
+
+<span class="hljs-comment"># Install the causa-rca skill to Claude Code at the same time</span>
+./demo.sh --skill-path ~/.claude/skills
+
+<span class="hljs-comment"># Deploy against an existing OpenShift cluster</span>
+./demo.sh --target openshift -n my-rca</code></pre></div>
+<p>The demo script:</p>
+<ol>
+<li>Runs the Causa installer (provisions Kind + deploys the full stack)</li>
+<li>Deploys <code>quarkus-perf</code> with chaos scenarios (<code>large-response</code>, <code>idle-timeout</code>, <code>memory-cache</code>) and a load-gen job</li>
+<li>Pushes your LLM credentials to Causa</li>
+<li>Writes the Causa MCP config to <code>~/.bob/settings/mcp.json</code> and <code>~/.claude.json</code></li>
+<li>Optionally copies the <code>causa-rca</code> skill to the path you specified</li>
+<li>Prints ready-to-paste RCA prompts</li>
+</ol>
+<h3 id="watch-the-demo-in-action">Watch the demo in action<a class="anchor" href="#watch-the-demo-in-action" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Watch pod restarts as the heap fills and OOMKill fires</span>
+kubectl get pods -n causa-rca -w
+
+<span class="hljs-comment"># Watch Causa analyse the failure in real time</span>
+kubectl logs -n causa-rca -l app=causa-backend -f</code></pre></div>
+<p>The load generator fills the 512 Mi heap in approximately 3–5 minutes. Once the OOMKill fires, Prometheus triggers an alert, Alertmanager delivers it to the Causa webhook, and Causa produces a root-cause analysis automatically.</p>
+<p>Then ask your AI assistant:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">Why is the quarkus-perf app crashing?</code></pre></div>
+<hr>
+<h2 id="9-tear-down">9. Tear Down<a class="anchor" href="#9-tear-down" aria-label="Link to this section">#</a></h2>
+<h3 id="causa-stack-only-keeps-the-kind-cluster">Causa stack only (keeps the Kind cluster)<a class="anchor" href="#causa-stack-only-keeps-the-kind-cluster" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> installer
+./install.sh --terminate</code></pre></div>
+<h3 id="terminate-port-forwards-kind-only">Terminate port-forwards (Kind only)<a class="anchor" href="#terminate-port-forwards-kind-only" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">pkill -f <span class="hljs-string">&quot;port-forward svc/causa-backend&quot;</span>
+pkill -f <span class="hljs-string">&quot;port-forward svc/causa-mcp&quot;</span></code></pre></div>
+<h3 id="causa-stack--kind-cluster">Causa stack + Kind cluster<a class="anchor" href="#causa-stack--kind-cluster" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> installer
+./install.sh --terminate --delete-cluster</code></pre></div>
+<h3 id="openshift">OpenShift<a class="anchor" href="#openshift" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> installer
+./install.sh --target openshift --terminate</code></pre></div>
+<h3 id="quarkus-rca-demo-via-demo-script">Quarkus RCA demo (via demo script)<a class="anchor" href="#quarkus-rca-demo-via-demo-script" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">cd</span> causa-demos/quarkus-rca
+./demo.sh -t                   <span class="hljs-comment"># removes stack, keeps cluster</span>
+./demo.sh -t --delete-cluster  <span class="hljs-comment"># removes everything</span></code></pre></div>
+<hr>
+<h2 id="next-steps">Next Steps<a class="anchor" href="#next-steps" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><strong>Explore the API</strong> — The Causa Backend exposes a full REST API. See <a href="https://github.com/causaai/causa/tree/main/docs/api" class="ext" target="_blank" rel="noopener noreferrer">causa/docs/api</a> for the full OpenAPI specification.</li>
+<li><strong>Tune LLM behaviour</strong> — Temperature, max tokens, timeout, and model name are all configurable at runtime. See the <a href="https://github.com/causaai/causa/blob/main/docs/llm/llm-config-options.md" class="ext" target="_blank" rel="noopener noreferrer">LLM Configuration Options</a> reference.</li>
+<li><strong>Add more workloads</strong> — Repeat <a href="#5-onboard-a-java-workload">Section 5</a> for any additional Java deployment. Each newly labelled workload is automatically covered by the existing alert rule and Jafra injection with no further configuration.</li>
+<li><strong>Rotate LLM credentials</strong> — Re-POST to <code>/api/v1/configs</code> at any time. Settings take effect immediately without restarting Causa.</li>
+<li><strong>Contribute</strong> — All repos live under <a href="https://github.com/causaai" class="ext" target="_blank" rel="noopener noreferrer">github.com/causaai</a>. Fork, open a feature branch, and raise a PR.</li>
+</ul>
+
+    </div>
+    <div class="pager"><span></span><a class="next" href="architecture/alert-module.html"><span>Next</span>Alert Module Architecture</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#table-of-contents">Table of Contents</a></li><li class="d2"><a href="#1-architecture-overview">1. Architecture Overview</a></li><li class="d2"><a href="#2-prerequisites">2. Prerequisites</a></li><li class="d3"><a href="#cli-tools">CLI tools</a></li><li class="d3"><a href="#system-resources-kind">System resources (Kind)</a></li><li class="d3"><a href="#verify-cluster-access-openshift-only">Verify cluster access (OpenShift only)</a></li><li class="d2"><a href="#3-install-causa">3. Install Causa</a></li><li class="d3"><a href="#option-a--kind-local-recommended-for-getting-started">Option A — Kind (local, recommended for getting started)</a></li><li class="d3"><a href="#option-b--openshift-existing-cluster">Option B — OpenShift (existing cluster)</a></li><li class="d2"><a href="#4-configure-the-llm-provider">4. Configure the LLM Provider</a></li><li class="d3"><a href="#provider-comparison">Provider comparison</a></li><li class="d2"><a href="#5-onboard-a-java-workload">5. Onboard a Java Workload</a></li><li class="d3"><a href="#prerequisite--label-your-workload-for-monitoring">Prerequisite — label your workload for monitoring</a></li><li class="d3"><a href="#enable-prometheus-alerting">Enable Prometheus alerting</a></li><li class="d3"><a href="#enable-jafra-continuous-profiling">Enable Jafra continuous profiling</a></li><li class="d3"><a href="#port-forwarding-on-kind-causa-backend--causa-mcp">Port-forwarding on Kind (Causa Backend &amp; Causa MCP)</a></li><li class="d2"><a href="#6-connect-your-ai-assistant">6. Connect Your AI Assistant</a></li><li class="d3"><a href="#bob-ide">Bob IDE</a></li><li class="d3"><a href="#claude-code">Claude Code</a></li><li class="d3"><a href="#other-mcp-compatible-clients">Other MCP-compatible clients</a></li><li class="d3"><a href="#install-the-causa-rca-skill-bob-and-claude-code">Install the causa-rca skill (Bob and Claude Code)</a></li><li class="d3"><a href="#available-mcp-tools">Available MCP tools</a></li><li class="d2"><a href="#7-verify-everything-is-working">7. Verify Everything Is Working</a></li><li class="d2"><a href="#8-run-a-demo-end-to-end">8. Run a Demo End-to-End</a></li><li class="d3"><a href="#set-up-llm-credentials">Set up LLM credentials</a></li><li class="d3"><a href="#run-the-demo">Run the demo</a></li><li class="d3"><a href="#watch-the-demo-in-action">Watch the demo in action</a></li><li class="d2"><a href="#9-tear-down">9. Tear Down</a></li><li class="d3"><a href="#causa-stack-only-keeps-the-kind-cluster">Causa stack only (keeps the Kind cluster)</a></li><li class="d3"><a href="#terminate-port-forwards-kind-only">Terminate port-forwards (Kind only)</a></li><li class="d3"><a href="#causa-stack--kind-cluster">Causa stack + Kind cluster</a></li><li class="d3"><a href="#openshift">OpenShift</a></li><li class="d3"><a href="#quarkus-rca-demo-via-demo-script">Quarkus RCA demo (via demo script)</a></li><li class="d2"><a href="#next-steps">Next Steps</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../index.html#how">How it works</a></li>
+        <li><a href="../index.html#demo">RCA simulator</a></li>
+        <li><a href="../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../index.html#integrations">Integrations</a></li>
+        <li><a href="../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../docs/index.html">All documentation</a></li>
+        <li><a href="../docs/api/index.html">API reference</a></li>
+        <li><a href="../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../about.html">About</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../assets/js/main.js"></script>
+<script defer src="../assets/js/docs.js"></script>
+</body>
+</html>

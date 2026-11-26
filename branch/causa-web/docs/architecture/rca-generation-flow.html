@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RCA Generation Module · Causa</title>
+<meta name="description" content="Generate Root Cause Analysis (RCA) for Kubernetes pod issues using LLM-based analysis.">
+<meta name="site-root" content="../../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="RCA Generation Module · Causa">
+<meta property="og:description" content="Generate Root Cause Analysis (RCA) for Kubernetes pod issues using LLM-based analysis.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/architecture/rca-generation-flow.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/architecture/rca-generation-flow.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../../index.html#how">Product</a>
+      <a href="../../index.html#demo">Simulator</a>
+      <a href="../../index.html#compare">Compare</a>
+      <a href="../../docs/getting-started.html">Getting started</a>
+      <a href="../../docs/index.html" aria-current="page">Docs</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="../getting-started.html">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="alert-module.html">Alert Module Architecture</a></li>
+<li><a href="causa_scaffolding_structure.html">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="llm-module.html">LLM Module Architecture</a></li>
+<li><a href="rca-generation-flow.html" aria-current="page">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="../api/index.html">API Documentation</a></li>
+<li><a href="../api/alerts-api.html">Alerts API</a></li>
+<li><a href="../api/configs-api.html">Configs API</a></li>
+<li><a href="../api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="../api/health-checks.html">Health Checks</a></li>
+<li><a href="../api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="../tunables/index.html">Tunables — Configuration Reference</a></li>
+<li><a href="../tunables/alerts.html">Alert Tunables</a></li>
+<li><a href="../tunables/app.html">App Tunables</a></li>
+<li><a href="../tunables/llm.html">LLM Tunables</a></li>
+<li><a href="../tunables/mcp.html">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="../llm/bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="../llm/llm-config-options.html">LLM Configuration Options</a></li>
+<li><a href="../llm/skills-integration.html">Skills Integration</a></li>
+<li><a href="../llm/vertex-ai-non-production-guide.html">Vertex AI Development Guide</a></li>
+<li><a href="../llm/vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="../skills/causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="../skills/SKILL.html">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="../deployment/deployment.html">Kubernetes Deployment Guide</a></li>
+<li><a href="../deployment/kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="../deployment/postgres.html">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="../development/build.html">Building and Pushing Docker Images</a></li>
+<li><a href="../development/database.html">Database Setup and Configuration</a></li>
+<li><a href="../development/getting-started.html">Getting Started - Development Guide</a></li>
+<li><a href="../development/logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="../tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="../downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="../downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>Architecture</span></nav>
+    <div class="prose">
+      <h1>RCA Generation Module</h1>
+      <div class="doc-meta"><span>Updated 2026-09-30</span><span>Source: <code>docs/architecture/rca-generation-flow.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/docs/architecture/rca-generation-flow.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <p><strong>Version</strong>: 0.0.1<br><strong>Last Updated</strong>: 2026-06-24</p>
+<h2 id="purpose">Purpose<a class="anchor" href="#purpose" aria-label="Link to this section">#</a></h2>
+<p>Generate Root Cause Analysis (RCA) for Kubernetes pod issues using LLM-based analysis.</p>
+<p><strong>What it does</strong>:</p>
+<ul>
+<li>Collects diagnostic context from MCP servers (Kubernetes, Kruize, Cryostat, Quarkus, Async Profiler on cluster; JMX, Filesystem on VM)</li>
+<li>Builds provider-specific prompts from YAML templates</li>
+<li>Calls LLM (Vertex AI, Direct Anthropic, Bob/Granite, Ollama) for analysis</li>
+<li>Parses structured RCA with confidence scoring</li>
+<li>Categorizes anomalies: OOM_KILLED, POSSIBLE_OOM_KILLED, POSSIBLE_GC_PAUSE, HEALTHY</li>
+</ul>
+<hr>
+<h2 id="architecture-overview">Architecture Overview<a class="anchor" href="#architecture-overview" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">┌─────────────────────────────────────────────────────────────────┐
+│                    PRIMARY ADAPTER (Inbound)                    │
+│                                                                 │
+│   AlertWebhookController                                        │
+│   POST /api/v1/webhooks/alerts                                  │
+└────────────────────────────┬────────────────────────────────────┘
+                             ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                         CORE DOMAIN                             │
+│                                                                 │
+│   AlertService                                                  │
+│        ↓                                                        │
+│   DiagnosticService ──────┐                                     │
+│        ↓                  │                                     │
+│   buildContextForLLM()    │                                     │
+│        ↓                  │                                     │
+│   performRootCauseAnalysis()                                    │
+│        │                  │                                     │
+│        ├─→ RcaPromptBuilder (builds prompt from YAML)          │
+│        │        ↓                                               │
+│        │   PromptTemplateLoader (caches YAML templates)        │
+│        │                                                        │
+│        └─→ PromptSender (port interface)                       │
+│                 ↓                                               │
+│            parseRcaResponse()                                   │
+│                 ↓                                               │
+│            RootCauseAnalysis (domain model)                     │
+└────────────────────────────┬────────────────────────────────────┘
+                             ▼
+┌─────────────────────────────────────────────────────────────────┐
+│                   SECONDARY ADAPTERS (Outbound)                 │
+│                                                                 │
+│   LangChainPromptSender (implements PromptSender)               │
+│        ↓                                                        │
+│   Vertex AI Anthropic / Direct Anthropic / Bob Shell / Ollama  │
+└─────────────────────────────────────────────────────────────────┘</code></pre></div>
+<p><strong>Architecture Pattern</strong>: Hexagonal (Ports &amp; Adapters)</p>
+<hr>
+<h2 id="data-flow">Data Flow<a class="anchor" href="#data-flow" aria-label="Link to this section">#</a></h2>
+<h3 id="high-level-flow">High-Level Flow<a class="anchor" href="#high-level-flow" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">1. Alert received via webhook
+   ↓
+2. DiagnosticService.performRootCauseAnalysis(alert)
+   ↓
+3. buildContextForLLM(alert)
+   └─→ mcpContextCollector.collectContextAsString(alert)
+   └─→ Platform-aware: cluster path (K8s, Kruize, Cryostat, Quarkus, Async Profiler)
+       or VM path (Filesystem, JMX)
+   └─→ Returns diagnostic signals (status, events, logs, metrics, JFR, recommendations)
+   ↓
+4. RcaPromptBuilder.buildPrompt(alert, context)
+   ├─→ determineModelType() → VERTEX_AI_ANTHROPIC / DIRECT_ANTHROPIC / BOB / OLLAMA
+   ├─→ PromptTemplateLoader.loadTemplate(modelType)
+   └─→ template.render(alertDetails, context) → user prompt
+   ↓
+5. RcaPromptBuilder.getSystemPrompt()
+   └─→ Returns system prompt from YAML template
+   ↓
+6. Build LLMRequest
+   ├─ userPrompt (from step 4)
+   ├─ systemPrompt (from step 5)
+   ├─ temperature: 0.1 (deterministic)
+   └─ maxTokens: 4096
+   ↓
+7. PromptSender.send(llmRequest)
+   └─→ LLM processes prompt
+   ↓
+8. LLMResponse received
+   ├─ responseText (JSON)
+   ├─ inputTokens
+   ├─ outputTokens
+   └─ latencyMs
+   ↓
+9. parseRcaResponse(responseText)
+   ├─→ Strip Markdown code blocks
+   ├─→ Parse JSON to RootCauseAnalysis
+   └─→ Validate structure
+   ↓
+10. Return RootCauseAnalysis
+    ├─ anomalyType
+    ├─ rcaConfidence
+    ├─ solutionConfidence
+    └─ solutions with probabilities</code></pre></div>
+<hr>
+<h2 id="configuration">Configuration<a class="anchor" href="#configuration" aria-label="Link to this section">#</a></h2>
+<h3 id="application-properties">Application Properties<a class="anchor" href="#application-properties" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-comment"># LLM Configuration</span>
+<span class="hljs-attr">causa:</span>
+  <span class="hljs-attr">llm:</span>
+    <span class="hljs-attr">provider:</span> <span class="hljs-string">&quot;vertex-ai-anthropic&quot;</span>  <span class="hljs-comment"># or &quot;anthropic&quot;, &quot;bob-shell&quot;, &quot;ollama&quot;</span>
+    <span class="hljs-attr">model-name:</span> <span class="hljs-string">&quot;claude-sonnet-4-6&quot;</span>
+    <span class="hljs-attr">temperature:</span> <span class="hljs-number">0.1</span>
+    <span class="hljs-attr">max-tokens:</span> <span class="hljs-number">4096</span>
+  <span class="hljs-comment"># RCA Template Configuration</span>
+  <span class="hljs-attr">rca:</span>
+    <span class="hljs-attr">template:</span>
+      <span class="hljs-attr">path:</span> <span class="hljs-string">&quot;/prompts/rca-prompt-template.yml&quot;</span>  <span class="hljs-comment"># default</span>
+
+  <span class="hljs-comment"># Vertex AI Configuration (if provider = vertex-ai-anthropic)</span>
+  <span class="hljs-attr">vertex:</span>
+    <span class="hljs-attr">project-id:</span> <span class="hljs-string">&quot;your-gcp-project&quot;</span>
+    <span class="hljs-attr">location:</span> <span class="hljs-string">&quot;us-east5&quot;</span>
+
+  <span class="hljs-comment"># Direct Anthropic Configuration (if provider = anthropic)</span>
+  <span class="hljs-attr">anthropic:</span>
+    <span class="hljs-attr">api-key:</span> <span class="hljs-string">&quot;${ANTHROPIC_API_KEY}&quot;</span></code></pre></div>
+<h3 id="yaml-template-structure">YAML Template Structure<a class="anchor" href="#yaml-template-structure" aria-label="Link to this section">#</a></h3>
+<p><strong>File</strong>: <code>src/main/resources/prompts/rca-prompt-template.yml</code></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-comment"># Provider-specific prompts</span>
+<span class="hljs-attr">vertex-ai-anthropic:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">&quot;vertex-ai-anthropic-rca&quot;</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-string">&quot;1.0&quot;</span>
+  <span class="hljs-attr">description:</span> <span class="hljs-string">&quot;RCA for Vertex AI Anthropic&quot;</span>
+  <span class="hljs-attr">system_prompt:</span> <span class="hljs-string">&quot;You are an expert RCA engine...&quot;</span>
+  <span class="hljs-attr">user_prompt:</span> <span class="hljs-string">|
+    # ROOT CAUSE ANALYSIS TASK
+    {{context}}
+</span>
+<span class="hljs-attr">direct-anthropic:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">&quot;direct-anthropic-rca&quot;</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-string">&quot;1.0&quot;</span>
+  <span class="hljs-attr">system_prompt:</span> <span class="hljs-string">&quot;...&quot;</span>
+  <span class="hljs-attr">user_prompt:</span> <span class="hljs-string">&quot;...&quot;</span>
+
+<span class="hljs-attr">bob:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">&quot;bob-rca&quot;</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-string">&quot;1.0&quot;</span>
+  <span class="hljs-attr">system_prompt:</span> <span class="hljs-string">&quot;...&quot;</span>
+  <span class="hljs-attr">user_prompt:</span> <span class="hljs-string">&quot;...&quot;</span>
+
+<span class="hljs-attr">ollama:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">&quot;ollama-rca&quot;</span>
+  <span class="hljs-attr">version:</span> <span class="hljs-string">&quot;1.0&quot;</span>
+  <span class="hljs-attr">system_prompt:</span> <span class="hljs-string">&quot;...&quot;</span>
+  <span class="hljs-attr">user_prompt:</span> <span class="hljs-string">&quot;...&quot;</span></code></pre></div>
+<hr>
+<h2 id="model-type-selection">Model Type Selection<a class="anchor" href="#model-type-selection" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">java</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-java"><span class="hljs-comment">// RcaPromptBuilder determines model type:</span>
+<span class="hljs-keyword">if</span> (modelName.contains(<span class="hljs-string">&quot;bob&quot;</span>) || modelName.contains(<span class="hljs-string">&quot;granite&quot;</span>)) 
+    → BOB
+<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (provider.equals(<span class="hljs-string">&quot;vertex-ai-anthropic&quot;</span>)) 
+    → VERTEX_AI_ANTHROPIC
+<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (provider.equals(<span class="hljs-string">&quot;anthropic&quot;</span>)) 
+    → DIRECT_ANTHROPIC
+<span class="hljs-keyword">else</span> <span class="hljs-keyword">if</span> (provider.equals(<span class="hljs-string">&quot;ollama&quot;</span>)) 
+    → OLLAMA
+<span class="hljs-keyword">else</span> 
+    → VERTEX_AI_ANTHROPIC (<span class="hljs-keyword">default</span>)</code></pre></div>
+<hr>
+<h2 id="future-enhancements">Future Enhancements<a class="anchor" href="#future-enhancements" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><strong>Database Persistence</strong>: Store RCA results in database</li>
+<li><strong>RCA Validation</strong>: Validate confidence scores and evidence quality</li>
+<li><strong>Async Pipeline</strong>: Move RCA generation to async executor</li>
+<li><strong>Multi-Model Comparison</strong>: Generate RCA with multiple models and compare</li>
+<li><strong>Custom Templates</strong>: Allow users to upload custom YAML templates</li>
+</ol>
+<hr>
+<p><strong>Status</strong>: ✅ <strong>Production Ready</strong></p>
+
+    </div>
+    <div class="pager"><a class="prev" href="llm-module.html"><span>Previous</span>LLM Module Architecture</a><a class="next" href="../api/index.html"><span>Next</span>API Documentation</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#purpose">Purpose</a></li><li class="d2"><a href="#architecture-overview">Architecture Overview</a></li><li class="d2"><a href="#data-flow">Data Flow</a></li><li class="d3"><a href="#high-level-flow">High-Level Flow</a></li><li class="d2"><a href="#configuration">Configuration</a></li><li class="d3"><a href="#application-properties">Application Properties</a></li><li class="d3"><a href="#yaml-template-structure">YAML Template Structure</a></li><li class="d2"><a href="#model-type-selection">Model Type Selection</a></li><li class="d2"><a href="#future-enhancements">Future Enhancements</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../index.html#how">How it works</a></li>
+        <li><a href="../../index.html#demo">RCA simulator</a></li>
+        <li><a href="../../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../../index.html#integrations">Integrations</a></li>
+        <li><a href="../../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../../docs/index.html">All documentation</a></li>
+        <li><a href="../../docs/api/index.html">API reference</a></li>
+        <li><a href="../../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="../../assets/js/docs.js"></script>
+</body>
+</html>

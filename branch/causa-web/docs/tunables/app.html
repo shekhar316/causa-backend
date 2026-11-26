@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Tunables · Causa</title>
+<meta name="description" content="HTTP server, database, connection pool, logging, encryption key, and the %dev profile.
+Most of these are deployment-time settings (env var / ConfigMap); the dev…">
+<meta name="site-root" content="../../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="App Tunables · Causa">
+<meta property="og:description" content="HTTP server, database, connection pool, logging, encryption key, and the %dev profile.
+Most of these are deployment-time settings (env var / ConfigMap); the dev…">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/tunables/app.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/tunables/app.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../../index.html#how">Product</a>
+      <a href="../../index.html#demo">Simulator</a>
+      <a href="../../index.html#compare">Compare</a>
+      <a href="../../docs/getting-started.html">Getting started</a>
+      <a href="../../docs/index.html" aria-current="page">Docs</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="../getting-started.html">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="../architecture/alert-module.html">Alert Module Architecture</a></li>
+<li><a href="../architecture/causa_scaffolding_structure.html">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="../architecture/llm-module.html">LLM Module Architecture</a></li>
+<li><a href="../architecture/rca-generation-flow.html">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="../api/index.html">API Documentation</a></li>
+<li><a href="../api/alerts-api.html">Alerts API</a></li>
+<li><a href="../api/configs-api.html">Configs API</a></li>
+<li><a href="../api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="../api/health-checks.html">Health Checks</a></li>
+<li><a href="../api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="index.html">Tunables — Configuration Reference</a></li>
+<li><a href="alerts.html">Alert Tunables</a></li>
+<li><a href="app.html" aria-current="page">App Tunables</a></li>
+<li><a href="llm.html">LLM Tunables</a></li>
+<li><a href="mcp.html">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="../llm/bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="../llm/llm-config-options.html">LLM Configuration Options</a></li>
+<li><a href="../llm/skills-integration.html">Skills Integration</a></li>
+<li><a href="../llm/vertex-ai-non-production-guide.html">Vertex AI Development Guide</a></li>
+<li><a href="../llm/vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="../skills/causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="../skills/SKILL.html">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="../deployment/deployment.html">Kubernetes Deployment Guide</a></li>
+<li><a href="../deployment/kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="../deployment/postgres.html">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="../development/build.html">Building and Pushing Docker Images</a></li>
+<li><a href="../development/database.html">Database Setup and Configuration</a></li>
+<li><a href="../development/getting-started.html">Getting Started - Development Guide</a></li>
+<li><a href="../development/logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="../tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="../downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="../downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>Configuration</span></nav>
+    <div class="prose">
+      <h1>App Tunables</h1>
+      <div class="doc-meta"><span>Updated 2026-08-10</span><span>Source: <code>docs/tunables/app.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/docs/tunables/app.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <p>HTTP server, database, connection pool, logging, encryption key, and the <code>%dev</code> profile.
+Most of these are deployment-time settings (env var / ConfigMap); the dev profile also
+supports hot-reload through Quarkus Dev Services.</p>
+<hr>
+<h2 id="http-server">HTTP server<a class="anchor" href="#http-server" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Env var</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Port</td>
+<td><code>CAUSA_PORT</code></td>
+<td><code>8080</code></td>
+<td>HTTP listening port</td>
+</tr>
+<tr>
+<td>Bind address</td>
+<td><code>CAUSA_HOST</code></td>
+<td><code>0.0.0.0</code></td>
+<td>Network interface to bind to</td>
+</tr>
+<tr>
+<td>CORS origins</td>
+<td><code>CAUSA_CORS_ORIGINS</code></td>
+<td><code>*</code></td>
+<td>Allowed origins (comma-separated). Restrict to your UI route in production</td>
+</tr>
+<tr>
+<td>CORS methods</td>
+<td><code>CAUSA_CORS_METHODS</code></td>
+<td><code>GET,POST,PUT,DELETE,OPTIONS</code></td>
+<td>Allowed HTTP methods</td>
+</tr>
+<tr>
+<td>CORS headers</td>
+<td><code>CAUSA_CORS_HEADERS</code></td>
+<td><code>*</code></td>
+<td>Allowed request headers</td>
+</tr>
+<tr>
+<td>Swagger UI path</td>
+<td><code>CAUSA_SWAGGER_UI_PATH</code></td>
+<td><code>/swagger-ui</code></td>
+<td>Path where Swagger UI is served</td>
+</tr>
+<tr>
+<td>App name</td>
+<td><code>CAUSA_APP_NAME</code></td>
+<td><code>causa-backend</code></td>
+<td>Shown in health and info endpoints</td>
+</tr>
+</tbody></table></div>
+<p>Swagger UI is <strong>disabled by default</strong> in production (<code>always-include: false</code> in
+<a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/resources/application.yml" class="ext" target="_blank" rel="noopener noreferrer"><code>application.yml</code></a>). Enable it locally:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">./mvnw quarkus:dev -Dquarkus.swagger-ui.always-include=<span class="hljs-literal">true</span>
+<span class="hljs-comment"># then open http://localhost:8080/swagger-ui</span></code></pre></div>
+<hr>
+<h2 id="database">Database<a class="anchor" href="#database" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Env var</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>JDBC URL</td>
+<td><code>CAUSA_DB_URL</code></td>
+<td><code>jdbc:postgresql://iri-db-rw:5432/iri-db</code></td>
+<td>Full JDBC URL. In cluster: the CloudNativePG service FQDN. On VM: external route or NodePort</td>
+</tr>
+<tr>
+<td>Username</td>
+<td><code>CAUSA_DB_USERNAME</code></td>
+<td><code>causa_backend</code></td>
+<td>Set via <code>causa-db-secrets</code> Secret — never in ConfigMap</td>
+</tr>
+<tr>
+<td>Password</td>
+<td><code>CAUSA_DB_PASSWORD</code></td>
+<td><em>(empty)</em></td>
+<td>Set via <code>causa-db-secrets</code> Secret — never in ConfigMap</td>
+</tr>
+</tbody></table></div>
+<h3 id="creating-the-database-secret">Creating the database secret<a class="anchor" href="#creating-the-database-secret" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl create secret generic causa-db-secrets \
+  --from-literal=CAUSA_DB_USERNAME=causa_backend \
+  --from-literal=CAUSA_DB_PASSWORD=CHANGE_ME \
+  -n openshift-tuning</code></pre></div>
+<p>The secret is mounted as a mandatory <code>secretRef</code> (<code>optional: false</code>) — the pod will not
+start without it.</p>
+<h3 id="rotating-the-password">Rotating the password<a class="anchor" href="#rotating-the-password" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl patch secret causa-db-secrets \
+  --<span class="hljs-built_in">type</span>=<span class="hljs-string">&#x27;json&#x27;</span> \
+  -p=<span class="hljs-string">&#x27;[{&quot;op&quot;:&quot;replace&quot;,&quot;path&quot;:&quot;/stringData/CAUSA_DB_PASSWORD&quot;,&quot;value&quot;:&quot;NEW_PASSWORD&quot;}]&#x27;</span> \
+  -n openshift-tuning
+
+kubectl rollout restart deployment/causa-backend -n openshift-tuning</code></pre></div>
+<hr>
+<h2 id="connection-pool-agroal">Connection pool (Agroal)<a class="anchor" href="#connection-pool-agroal" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Env var</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Min pool size</td>
+<td><code>CAUSA_DB_POOL_MIN_SIZE</code></td>
+<td><code>2</code></td>
+<td>Connections kept alive at all times</td>
+</tr>
+<tr>
+<td>Max pool size</td>
+<td><code>CAUSA_DB_POOL_MAX_SIZE</code></td>
+<td><code>10</code></td>
+<td>Maximum simultaneous connections</td>
+</tr>
+<tr>
+<td>Idle removal</td>
+<td><code>CAUSA_DB_POOL_IDLE_REMOVAL</code></td>
+<td><code>PT2M</code></td>
+<td>Idle connection eviction interval (ISO-8601 duration)</td>
+</tr>
+<tr>
+<td>Max lifetime</td>
+<td><code>CAUSA_DB_POOL_MAX_LIFETIME</code></td>
+<td><code>PT10M</code></td>
+<td>Maximum age of any connection before forced recycling</td>
+</tr>
+<tr>
+<td>Acquisition timeout</td>
+<td><code>CAUSA_DB_POOL_ACQUISITION_TIMEOUT</code></td>
+<td><code>PT5S</code></td>
+<td>Time to wait for a connection from the pool before throwing</td>
+</tr>
+<tr>
+<td>Validation interval</td>
+<td><code>CAUSA_DB_POOL_VALIDATION_INTERVAL</code></td>
+<td><code>PT2M</code></td>
+<td>Background <code>SELECT 1</code> validation interval</td>
+</tr>
+</tbody></table></div>
+<p>These are deployment-time settings. Increase <code>CAUSA_DB_POOL_MAX_SIZE</code> for high-throughput
+or load-testing deployments. Settings are present in <a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/resources/application.yml" class="ext" target="_blank" rel="noopener noreferrer"><code>application.yml</code></a>)</p>
+<hr>
+<h2 id="flyway-migrations">Flyway migrations<a class="anchor" href="#flyway-migrations" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>migrate-at-start</code></td>
+<td><code>true</code></td>
+<td>Runs pending migrations on every pod startup</td>
+</tr>
+<tr>
+<td><code>baseline-on-migrate</code></td>
+<td><code>true</code></td>
+<td>Creates baseline <code>V0</code> if no Flyway history exists yet</td>
+</tr>
+<tr>
+<td><code>validate-on-migrate</code></td>
+<td><code>true</code></td>
+<td>Fails startup if an applied migration&#39;s checksum changed</td>
+</tr>
+<tr>
+<td><code>out-of-order</code></td>
+<td><code>false</code></td>
+<td>Rejects migrations applied out of version order</td>
+</tr>
+<tr>
+<td><code>locations</code></td>
+<td><code>classpath:db/migration</code></td>
+<td>Migration script location</td>
+</tr>
+</tbody></table></div>
+<p>Migration scripts live in
+<a href="https://github.com/shekhar316/causa-backend/tree/causa-web/src/main/resources/db/migration/" class="ext" target="_blank" rel="noopener noreferrer"><code>src/main/resources/db/migration/</code></a>.
+Naming convention: <code>V{version}__{description}.sql</code></p>
+<p>Settings are present in <a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/resources/application.yml" class="ext" target="_blank" rel="noopener noreferrer"><code>application.yml</code></a>)   <a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/resources/application.yml" class="ext" target="_blank" rel="noopener noreferrer"><code>application.yml</code></a>)</p>
+<hr>
+<h2 id="hibernate-orm">Hibernate ORM<a class="anchor" href="#hibernate-orm" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>database.generation</code></td>
+<td><code>none</code></td>
+<td>Schema is owned exclusively by Flyway — Hibernate never touches DDL</td>
+</tr>
+<tr>
+<td><code>log.sql</code></td>
+<td><code>false</code></td>
+<td>Set to <code>true</code> (or <code>QUARKUS_HIBERNATE_ORM_LOG_SQL=true</code>) to trace SQL locally</td>
+</tr>
+<tr>
+<td><code>physical-naming-strategy</code></td>
+<td><code>CamelCaseToUnderscoresNamingStrategy</code></td>
+<td>Java <code>camelCase</code> fields map to <code>snake_case</code> DB columns</td>
+</tr>
+</tbody></table></div>
+<p>Settings are present in <a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/resources/application.yml" class="ext" target="_blank" rel="noopener noreferrer"><code>application.yml</code></a>)</p>
+<hr>
+<h2 id="logging">Logging<a class="anchor" href="#logging" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Env var</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Root log level</td>
+<td><code>CAUSA_LOG_LEVEL</code></td>
+<td><code>INFO</code></td>
+<td>Framework and all libraries. Values: <code>TRACE</code> · <code>DEBUG</code> · <code>INFO</code> · <code>WARN</code> · <code>ERROR</code></td>
+</tr>
+<tr>
+<td>App log level</td>
+<td><code>CAUSA_APP_LOG_LEVEL</code></td>
+<td><code>INFO</code></td>
+<td>Scoped to <code>com.causa.*</code> only — use <code>DEBUG</code> for application-level traces</td>
+</tr>
+</tbody></table></div>
+<p>The <code>kind</code> overlay automatically sets <code>CAUSA_LOG_LEVEL=DEBUG</code>.</p>
+<p>Hibernate SQL logs are hard-set to <code>WARN</code> in <a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/resources/application.yml" class="ext" target="_blank" rel="noopener noreferrer"><code>application.yml</code></a> to avoid flooding.
+Override locally with:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">QUARKUS_LOG_CATEGORY__ORG_HIBERNATE_SQL__LEVEL=DEBUG ./mvnw quarkus:dev</code></pre></div>
+<p>Settings are present in <a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/resources/application.yml" class="ext" target="_blank" rel="noopener noreferrer"><code>application.yml</code></a>)</p>
+<hr>
+<h2 id="cluster-identity">Cluster identity<a class="anchor" href="#cluster-identity" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Config API key</th>
+<th>Env var</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cluster name</td>
+<td><code>CLUSTER_NAME</code></td>
+<td><code>CAUSA_CLUSTER_NAME</code></td>
+<td><code>default</code></td>
+<td>Human-readable label included in Diagnostics API responses</td>
+</tr>
+<tr>
+<td>Target type</td>
+<td><em>(env-only)</em></td>
+<td><code>CAUSA_CLUSTER_TARGET_TYPE</code></td>
+<td><code>cluster</code></td>
+<td>Platform selector — controls which MCP servers are called</td>
+</tr>
+</tbody></table></div>
+<p><code>CAUSA_CLUSTER_TARGET_TYPE</code> cannot be changed via the Config API. It must be set in the
+ConfigMap before pod startup. Cluster name can be changed via config API. See <a href="../api/configs-api.html">config-api-doc</a></p>
+<hr>
+<h2 id="encryption-key">Encryption key<a class="anchor" href="#encryption-key" aria-label="Link to this section">#</a></h2>
+<p>The <code>CAUSA_ENCRYPTION_KEY</code> is a Base64-encoded 32-byte AES-256-GCM key that protects
+sensitive Config API values stored in PostgreSQL.</p>
+<p>Generate a production key:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">openssl rand -<span class="hljs-built_in">base64</span> 32</code></pre></div>
+<p>Create a Kubernetes Secret:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl create secret generic causa-encryption \
+  --from-literal=CAUSA_ENCRYPTION_KEY=&lt;base64-output&gt; \
+  -n openshift-tuning</code></pre></div>
+<p>Add to <code>envFrom</code> in the deployment:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-bullet">-</span> <span class="hljs-attr">secretRef:</span>
+    <span class="hljs-attr">name:</span> <span class="hljs-string">causa-encryption</span>
+    <span class="hljs-attr">optional:</span> <span class="hljs-literal">false</span></code></pre></div>
+<blockquote>
+<p>The default key baked into <code>application.yml</code> is intentionally insecure.
+<strong>Never deploy without overriding <code>CAUSA_ENCRYPTION_KEY</code>.</strong></p>
+</blockquote>
+<hr>
+<h2 id="dev-profile-defaults">Dev profile defaults<a class="anchor" href="#dev-profile-defaults" aria-label="Link to this section">#</a></h2>
+<p>Active automatically when Quarkus starts with <code>./mvnw quarkus:dev</code>.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Dev default</th>
+<th>Production default</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CAUSA_DB_URL</code></td>
+<td><code>jdbc:postgresql://localhost:5432/iri-db</code></td>
+<td><code>jdbc:postgresql://iri-db-rw:5432/iri-db</code></td>
+</tr>
+<tr>
+<td><code>CAUSA_DB_PASSWORD</code></td>
+<td><code>dev_password</code></td>
+<td><em>(must be set via Secret)</em></td>
+</tr>
+<tr>
+<td><code>LLM_PROVIDER</code></td>
+<td><code>vertex-ai-anthropic</code></td>
+<td><em>(must be set via ConfigMap)</em></td>
+</tr>
+<tr>
+<td><code>LLM_MODEL_NAME</code></td>
+<td><code>claude-sonnet-4-6</code></td>
+<td><em>(must be set via ConfigMap)</em></td>
+</tr>
+<tr>
+<td><code>VERTEX_LOCATION</code></td>
+<td><code>us-east5</code></td>
+<td><em>(must be set via ConfigMap)</em></td>
+</tr>
+</tbody></table></div>
+<p>Quick start with all dev defaults:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">./mvnw quarkus:dev</code></pre></div>
+<p>Override specific values inline:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">CAUSA_DB_URL=jdbc:postgresql://localhost:5432/iri-db \
+CAUSA_DB_PASSWORD=mypass \
+LLM_PROVIDER=anthropic \
+LLM_API_KEY=sk-ant-api03-... \
+./mvnw quarkus:dev</code></pre></div>
+
+    </div>
+    <div class="pager"><a class="prev" href="alerts.html"><span>Previous</span>Alert Tunables</a><a class="next" href="llm.html"><span>Next</span>LLM Tunables</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#http-server">HTTP server</a></li><li class="d2"><a href="#database">Database</a></li><li class="d3"><a href="#creating-the-database-secret">Creating the database secret</a></li><li class="d3"><a href="#rotating-the-password">Rotating the password</a></li><li class="d2"><a href="#connection-pool-agroal">Connection pool (Agroal)</a></li><li class="d2"><a href="#flyway-migrations">Flyway migrations</a></li><li class="d2"><a href="#hibernate-orm">Hibernate ORM</a></li><li class="d2"><a href="#logging">Logging</a></li><li class="d2"><a href="#cluster-identity">Cluster identity</a></li><li class="d2"><a href="#encryption-key">Encryption key</a></li><li class="d2"><a href="#dev-profile-defaults">Dev profile defaults</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../index.html#how">How it works</a></li>
+        <li><a href="../../index.html#demo">RCA simulator</a></li>
+        <li><a href="../../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../../index.html#integrations">Integrations</a></li>
+        <li><a href="../../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../../docs/index.html">All documentation</a></li>
+        <li><a href="../../docs/api/index.html">API reference</a></li>
+        <li><a href="../../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="../../assets/js/docs.js"></script>
+</body>
+</html>

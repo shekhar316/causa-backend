@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Tunables · Causa</title>
+<meta name="description" content="Causa Backend calls MCP (Model Context Protocol) servers to gather diagnostic context before
+passing it to the LLM. Each server is independently configurable and…">
+<meta name="site-root" content="../../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="MCP Tunables · Causa">
+<meta property="og:description" content="Causa Backend calls MCP (Model Context Protocol) servers to gather diagnostic context before
+passing it to the LLM. Each server is independently configurable and…">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/tunables/mcp.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/tunables/mcp.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../../index.html#how">Product</a>
+      <a href="../../index.html#demo">Simulator</a>
+      <a href="../../index.html#compare">Compare</a>
+      <a href="../../docs/getting-started.html">Getting started</a>
+      <a href="../../docs/index.html" aria-current="page">Docs</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="../getting-started.html">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="../architecture/alert-module.html">Alert Module Architecture</a></li>
+<li><a href="../architecture/causa_scaffolding_structure.html">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="../architecture/llm-module.html">LLM Module Architecture</a></li>
+<li><a href="../architecture/rca-generation-flow.html">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="../api/index.html">API Documentation</a></li>
+<li><a href="../api/alerts-api.html">Alerts API</a></li>
+<li><a href="../api/configs-api.html">Configs API</a></li>
+<li><a href="../api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="../api/health-checks.html">Health Checks</a></li>
+<li><a href="../api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="index.html">Tunables — Configuration Reference</a></li>
+<li><a href="alerts.html">Alert Tunables</a></li>
+<li><a href="app.html">App Tunables</a></li>
+<li><a href="llm.html">LLM Tunables</a></li>
+<li><a href="mcp.html" aria-current="page">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="../llm/bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="../llm/llm-config-options.html">LLM Configuration Options</a></li>
+<li><a href="../llm/skills-integration.html">Skills Integration</a></li>
+<li><a href="../llm/vertex-ai-non-production-guide.html">Vertex AI Development Guide</a></li>
+<li><a href="../llm/vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="../skills/causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="../skills/SKILL.html">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="../deployment/deployment.html">Kubernetes Deployment Guide</a></li>
+<li><a href="../deployment/kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="../deployment/postgres.html">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="../development/build.html">Building and Pushing Docker Images</a></li>
+<li><a href="../development/database.html">Database Setup and Configuration</a></li>
+<li><a href="../development/getting-started.html">Getting Started - Development Guide</a></li>
+<li><a href="../development/logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="../tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="../downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="../downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>Configuration</span></nav>
+    <div class="prose">
+      <h1>MCP Tunables</h1>
+      <div class="doc-meta"><span>Updated 2026-11-11</span><span>Source: <code>docs/tunables/mcp.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/docs/tunables/mcp.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <p>Causa Backend calls MCP (Model Context Protocol) servers to gather diagnostic context before
+passing it to the LLM. Each server is independently configurable and fails gracefully — a
+down server never blocks the others.</p>
+<h2 id="mcp-configuration-mcpjson-supported-version-004">MCP Configuration (<code>mcp.json</code>) (Supported Version 0.0.4+)<a class="anchor" href="#mcp-configuration-mcpjson-supported-version-004" aria-label="Link to this section">#</a></h2>
+<p>MCP servers are configured via a JSON file that is loaded and validated at startup. Three
+deployment profiles ship out of the box:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>File</th>
+<th>Servers included</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cluster (default)</td>
+<td><code>mcp-cluster-default.json</code></td>
+<td>Kubernetes, Kruize, Cryostat, Instana</td>
+</tr>
+<tr>
+<td>Developer Persona</td>
+<td><code>mcp-developer-default.json</code></td>
+<td>Kubernetes, Kruize, Quarkus, Async Profiler</td>
+</tr>
+<tr>
+<td>VM</td>
+<td><code>mcp-vm-default.json</code></td>
+<td>JMX, Filesystem</td>
+</tr>
+</tbody></table></div>
+<p>The config file path is set via the <code>causa.mcp.config-file</code> property (env var <code>MCP_CONFIG_FILE</code>).
+At startup, <code>McpSettingsLoader</code> reads the file, deserializes it with Jackson, and validates it
+with Jakarta Bean Validation. <code>McpStartup</code> then populates the <code>McpRegistry</code> — a
+<code>ConcurrentHashMap&lt;String, McpClient&gt;</code> — with one client per server entry. Startup failure is
+non-fatal: the registry records the error and health checks reflect it.</p>
+<p>The JSON files live in <code>deployment/kubernetes/base/mcp-config/</code> and are mounted into the pod
+via a ConfigMap volume.</p>
+<h3 id="json-structure">JSON structure<a class="anchor" href="#json-structure" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">json</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;mcpServers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;&lt;server-name&gt;&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;streamable-http&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://&lt;server&gt;:&lt;port&gt;/mcp&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;headers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;optional&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;healthCheck&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://&lt;server&gt;:&lt;port&gt;/healthz&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;timeoutMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;timeoutMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5000</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;metadata&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Short description for LLM context&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;tools&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;tool_name&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;contextKey&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;CONTEXT_KEY&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;What the tool returns&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;arguments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;key&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;value&quot;</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Field</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>type</code></td>
+<td>Yes</td>
+<td>Transport type — currently always <code>streamable-http</code></td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>Yes</td>
+<td>MCP endpoint URL (JSON-RPC 2.0 + SSE)</td>
+</tr>
+<tr>
+<td><code>headers</code></td>
+<td>No</td>
+<td>Extra HTTP headers sent on every request</td>
+</tr>
+<tr>
+<td><code>optional</code></td>
+<td>No</td>
+<td>If <code>true</code>, this server being down does not degrade overall system health</td>
+</tr>
+<tr>
+<td><code>healthCheck.url</code></td>
+<td>Yes</td>
+<td>URL probed by <code>McpClient.checkHealth()</code> (may differ from <code>url</code> — e.g. Cryostat)</td>
+</tr>
+<tr>
+<td><code>healthCheck.timeoutMs</code></td>
+<td>Yes</td>
+<td>Health probe timeout in milliseconds</td>
+</tr>
+<tr>
+<td><code>timeoutMs</code></td>
+<td>No</td>
+<td>Default request timeout for tool calls</td>
+</tr>
+<tr>
+<td><code>metadata</code></td>
+<td>No</td>
+<td>Server-wide tunables (e.g. <code>retryDelayMs</code>, <code>metricsBaseUrl</code>)</td>
+</tr>
+<tr>
+<td><code>description</code></td>
+<td>No</td>
+<td>Plain-English summary of the server</td>
+</tr>
+<tr>
+<td><code>tools</code></td>
+<td>No</td>
+<td>Ordered tool-invocation plan with <code>name</code>, <code>contextKey</code>, <code>description</code>, <code>arguments</code></td>
+</tr>
+</tbody></table></div>
+<h3 id="environment-variable">Environment variable<a class="anchor" href="#environment-variable" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Env var</th>
+<th>Default (prod)</th>
+<th>Default (dev)</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Config file path</td>
+<td><code>MCP_CONFIG_FILE</code></td>
+<td><code>/etc/causa/mcp.json</code></td>
+<td><code>deployment/kubernetes/base/mcp-config/mcp-cluster-default.json</code></td>
+<td>Path to the <code>mcp.json</code> file loaded at startup</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="kubernetes-mcp">Kubernetes MCP<a class="anchor" href="#kubernetes-mcp" aria-label="Link to this section">#</a></h2>
+<p>Provides pod status YAML, pod events, and pod logs (current + previous container).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Env var</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Endpoint URL</td>
+<td><code>CAUSA_MCP_K8S_ENDPOINT</code></td>
+<td><code>http://kubernetes-mcp-server:8080</code></td>
+<td>Base URL of the server</td>
+</tr>
+<tr>
+<td>Health check path</td>
+<td><code>CAUSA_MCP_K8S_HEALTH_PATH</code></td>
+<td><code>/healthz</code></td>
+<td>Path probed by the health checker</td>
+</tr>
+<tr>
+<td>Request timeout</td>
+<td><code>CAUSA_MCP_K8S_TIMEOUT</code></td>
+<td><code>5000</code></td>
+<td>Milliseconds</td>
+</tr>
+</tbody></table></div>
+<p>Tools used: <code>pods_get</code> · <code>pods_log</code> · <code>events_list</code></p>
+<hr>
+<h2 id="kruize-mcp">Kruize MCP<a class="anchor" href="#kruize-mcp" aria-label="Link to this section">#</a></h2>
+<p>Provides CPU and memory resource optimisation recommendations (cost-optimised and performance-optimised).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Env var</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Endpoint URL</td>
+<td><code>CAUSA_MCP_KRUIZE_ENDPOINT</code></td>
+<td><code>http://kruize-mcp-server-service:8080</code></td>
+<td>Base URL of the server</td>
+</tr>
+<tr>
+<td>Health check path</td>
+<td><code>CAUSA_MCP_KRUIZE_HEALTH_PATH</code></td>
+<td><code>/q/health/ready</code></td>
+<td>Path probed by the health checker</td>
+</tr>
+<tr>
+<td>Request timeout</td>
+<td><code>CAUSA_MCP_KRUIZE_TIMEOUT</code></td>
+<td><code>10000</code></td>
+<td>Milliseconds</td>
+</tr>
+</tbody></table></div>
+<p>Tools used: <code>getCostOptimizedRecommendations</code> · <code>getPerformanceOptimizedRecommendations</code></p>
+<hr>
+<h2 id="cryostat-mcp">Cryostat MCP<a class="anchor" href="#cryostat-mcp" aria-label="Link to this section">#</a></h2>
+<p>The cluster diagnostic path calls the Cryostat Kubernetes mux through <code>mcp.json</code>
+(<code>deployment/kubernetes/base/mcp-config/mcp-cluster-default.json</code>). Both tools must already be
+exposed by that server (<code>toolLevel</code> <code>ALL</code>). Causa does not start a JFR recording.</p>
+<h3 id="prerequisites-cryostat-agent--discovery">Prerequisites: Cryostat agent &amp; discovery<a class="anchor" href="#prerequisites-cryostat-agent--discovery" aria-label="Link to this section">#</a></h3>
+<p><strong>JFR analysis is only available for pods that are registered in Cryostat&#39;s discovery tree.</strong></p>
+<ol>
+<li><strong>Deploy the Cryostat agent</strong> on each target pod (typically via the Cryostat operator or a sidecar).</li>
+<li>The agent registers the pod&#39;s JVM with Cryostat, making it appear in the discovery tree under its Kubernetes namespace → deployment → replica set → pod hierarchy.</li>
+<li>When an alert fires, Causa calls <code>getDiscoveryTree</code> with the alert namespace and <code>mergeRealms=true</code>.</li>
+<li><strong>If the alert pod is not found in the tree</strong>, <code>CryostatContextCollector</code> records a not-found note in <code>CRYOSTAT_DISCOVERY</code> and <strong>skips</strong> the <code>getAnalysisReport</code> call entirely — no JFR analysis is available for that alert.</li>
+<li><strong>If the pod is found</strong>, the collector proceeds to call <code>getAnalysisReport</code> with the pod name and an ISO-8601 time window (alert timestamp ± <code>analysisLookbackMinutes</code>, default 15 min).</li>
+</ol>
+<blockquote>
+<p><strong>Note</strong>: Installing the Cryostat MCP server alone is not sufficient. The target workloads must have the Cryostat agent running and be discoverable. Pods without the agent (or in namespaces not watched by Cryostat) will not receive automated JFR analysis.</p>
+</blockquote>
+<h4 id="required-pod-labels--annotations">Required pod labels / annotations<a class="anchor" href="#required-pod-labels--annotations" aria-label="Link to this section">#</a></h4>
+<p>Add the following labels to your workload&#39;s pod template (<code>spec.template.metadata.labels</code>) so the Cryostat agent auto-configures and registers the JVM:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Label</th>
+<th>Required</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>cryostat.io/name</code></td>
+<td>Yes</td>
+<td>Name of the Cryostat instance (e.g., <code>cryostat-sample</code>)</td>
+</tr>
+<tr>
+<td><code>cryostat.io/namespace</code></td>
+<td>Yes</td>
+<td>Namespace where the Cryostat instance is running (e.g., <code>openshift-tuning</code>)</td>
+</tr>
+<tr>
+<td><code>cryostat.io/harvester-template</code></td>
+<td>Yes</td>
+<td>Recording template — use <code>Continuous</code> for ongoing JFR recordings</td>
+</tr>
+<tr>
+<td><code>cryostat.io/harvester-period</code></td>
+<td>No</td>
+<td>Harvester period (e.g., <code>5m</code>) — how often to rotate recordings</td>
+</tr>
+<tr>
+<td><code>cryostat.io/harvester-max-files</code></td>
+<td>No</td>
+<td>Max archived recordings to retain (e.g., <code>&quot;6&quot;</code>)</td>
+</tr>
+<tr>
+<td><code>cryostat.io/log-level</code></td>
+<td>No</td>
+<td>Agent log level (e.g., <code>debug</code>)</td>
+</tr>
+</tbody></table></div>
+<p><strong>Example Deployment snippet:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">apiVersion:</span> <span class="hljs-string">apps/v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Deployment</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">auth-cache</span>
+  <span class="hljs-attr">namespace:</span> <span class="hljs-string">openshift-tuning</span>
+  <span class="hljs-attr">labels:</span>
+    <span class="hljs-attr">app:</span> <span class="hljs-string">auth-cache</span>
+<span class="hljs-attr">spec:</span>
+  <span class="hljs-attr">replicas:</span> <span class="hljs-number">1</span>
+  <span class="hljs-attr">selector:</span>
+    <span class="hljs-attr">matchLabels:</span>
+      <span class="hljs-attr">app:</span> <span class="hljs-string">auth-cache</span>
+  <span class="hljs-attr">template:</span>
+    <span class="hljs-attr">metadata:</span>
+      <span class="hljs-attr">labels:</span>
+        <span class="hljs-attr">app:</span> <span class="hljs-string">auth-cache</span>
+        <span class="hljs-attr">cryostat.io/name:</span> <span class="hljs-string">cryostat-sample</span>
+        <span class="hljs-attr">cryostat.io/namespace:</span> <span class="hljs-string">openshift-tuning</span>
+        <span class="hljs-attr">cryostat.io/harvester-template:</span> <span class="hljs-string">Continuous</span>
+        <span class="hljs-attr">cryostat.io/harvester-period:</span> <span class="hljs-string">5m</span>
+        <span class="hljs-attr">cryostat.io/harvester-max-files:</span> <span class="hljs-string">&quot;6&quot;</span>
+        <span class="hljs-attr">cryostat.io/log-level:</span> <span class="hljs-string">debug</span>
+    <span class="hljs-attr">spec:</span>
+      <span class="hljs-attr">containers:</span>
+        <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">auth-cache</span>
+          <span class="hljs-attr">image:</span> <span class="hljs-string">&quot;quay.io/causa-ai-hub/quarkus-gc-pause:promotion-pressure-nd&quot;</span>
+          <span class="hljs-attr">imagePullPolicy:</span> <span class="hljs-string">IfNotPresent</span>
+          <span class="hljs-attr">resources:</span>
+            <span class="hljs-attr">requests:</span>
+              <span class="hljs-attr">memory:</span> <span class="hljs-string">&quot;650Mi&quot;</span>
+            <span class="hljs-attr">limits:</span>
+              <span class="hljs-attr">memory:</span> <span class="hljs-string">&quot;650Mi&quot;</span>
+          <span class="hljs-attr">env:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">JAVA_TOOL_OPTIONS</span>
+              <span class="hljs-attr">value:</span> <span class="hljs-string">&quot;-XX:+UseContainerSupport -Xms256m -Xmx378m -Xlog:gc&quot;</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">GC_SCENARIO</span>
+              <span class="hljs-attr">value:</span> <span class="hljs-string">&quot;PROMOTION_PRESSURE&quot;</span>
+          <span class="hljs-attr">ports:</span>
+            <span class="hljs-bullet">-</span> <span class="hljs-attr">containerPort:</span> <span class="hljs-number">8080</span></code></pre></div>
+<blockquote>
+<p><strong>Reference</strong>: <a href="https://developers.redhat.com/blog/2025/03/20/effortless-java-observability-cryostat-agent-autoconfiguration" class="ext" target="_blank" rel="noopener noreferrer">Effortless Java Observability: Cryostat Agent Autoconfiguration</a> — Red Hat blog with full setup walkthrough.</p>
+</blockquote>
+<p><code>getDiscoveryTree</code> is called first with the alert namespace and <code>mergeRealms=true</code>.
+<code>getAnalysisReport</code> runs only when that tree contains the alert namespace and pod. The report
+call passes the pod name plus an ISO-8601 window ending at the alert timestamp.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Where</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MCP endpoint</td>
+<td><code>mcp.json</code> <code>url</code></td>
+<td><code>http://cryostat-mcp:8000/mcp</code></td>
+<td>Mux MCP endpoint</td>
+</tr>
+<tr>
+<td>Health endpoint</td>
+<td><code>mcp.json</code> <code>healthCheck.url</code></td>
+<td><code>http://cryostat-mcp-api:8080/healthz</code></td>
+<td>Health probe</td>
+</tr>
+<tr>
+<td>Request timeout</td>
+<td><code>mcp.json</code> <code>timeoutMs</code></td>
+<td><code>60000</code></td>
+<td>Milliseconds — report generation can take about 30s</td>
+</tr>
+<tr>
+<td>Analysis lookback</td>
+<td><code>mcp.json</code> <code>metadata.analysisLookbackMinutes</code></td>
+<td><code>15</code></td>
+<td>Minutes before the alert timestamp used as <code>fromTimestamp</code></td>
+</tr>
+</tbody></table></div>
+<p>Tools used: <code>getDiscoveryTree</code> · <code>getAnalysisReport</code></p>
+<hr>
+<h2 id="instana-mcp">Instana MCP<a class="anchor" href="#instana-mcp" aria-label="Link to this section">#</a></h2>
+<p>Provides IBM Instana APM observability data: Kubernetes events, Golden Signals (service and
+endpoint-level), JVM infrastructure snapshots, time-series metrics, releases, synthetic test
+summaries, and SLO reports.</p>
+<p>Instana is <code>optional: true</code> — if not configured or unreachable, it does not affect overall
+system health.</p>
+<h3 id="credentials">Credentials<a class="anchor" href="#credentials" aria-label="Link to this section">#</a></h3>
+<p>The Instana MCP server is deployed without embedded credentials. The API key and instance URL
+are stored in the <code>external_configs</code> database table:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>platform</code></td>
+<td><code>INSTANA</code></td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td><code>OBSERVABILITY</code></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>mcp</code></td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td>Instana instance URL (e.g. <code>https://maroon-tenant.instana.io/</code>)</td>
+</tr>
+<tr>
+<td><code>authConfig.token</code></td>
+<td>Instana API key (AES-256-GCM encrypted in DB)</td>
+</tr>
+</tbody></table></div>
+<p>On startup, <code>McpRegistry.refreshInstanaHeaders()</code> reads the config from <code>ExternalConfigCache</code>,
+decrypts the token, and sets <code>instana-api-token</code> and <code>instana-base-url</code> as runtime HTTP headers on
+the Instana <code>McpClient</code>. When the config is updated in the database, PostgreSQL LISTEN/NOTIFY
+triggers <code>ConfigCacheListener</code>, which refreshes the cache and updates the headers — no pod
+restart required.</p>
+<h3 id="tool-chaining">Tool chaining<a class="anchor" href="#tool-chaining" aria-label="Link to this section">#</a></h3>
+<p>Two tools require chaining (handled by <code>InstanaContextCollector</code>):</p>
+<ol>
+<li><strong>Snapshot chaining</strong>: <code>get_snapshots</code> discovers infrastructure snapshot IDs →
+<code>get_snapshot</code> fetches JVM command-line args, GC config, and memory pools for the first
+matching snapshot.</li>
+<li><strong>SLO chaining</strong>: <code>get_all</code> (SLO configurations) discovers SLO IDs → <code>get</code> (SLO report)
+fetches compliance status and error budget for the first SLO.</li>
+</ol>
+<p>All other tools are processed automatically from <code>mcp.json</code>.</p>
+<h3 id="pod-scoped-filtering">Pod-scoped filtering<a class="anchor" href="#pod-scoped-filtering" aria-label="Link to this section">#</a></h3>
+<p>Every Instana tool that returns infrastructure data is restricted to the alert pod, so the LLM
+never sees data from other workloads in the cluster:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Context key</th>
+<th>Scope</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>INSTANA_K8S_EVENTS</code></td>
+<td><code>from_time</code>/<code>to_time</code> = 1h before the alert → alert time. <code>get_kubernetes_info_events</code> has no server-side pod filter (its <code>query</code> is ignored), so <code>max_events</code> is set to 500 and <code>InstanaContextCollector</code> keeps only events whose <code>entityLabel</code> is exactly <code>namespace/podName</code>.</td>
+</tr>
+<tr>
+<td><code>INSTANA_SNAPSHOTS</code></td>
+<td>Query <code>entity.kubernetes.pod.name:&quot;&lt;pod&gt;&quot; AND entity.kubernetes.namespace:&quot;&lt;ns&gt;&quot;</code></td>
+</tr>
+<tr>
+<td><code>INSTANA_SNAPSHOT_DETAIL</code></td>
+<td>Chained from the pod-scoped <code>INSTANA_SNAPSHOTS</code> result</td>
+</tr>
+<tr>
+<td><code>INSTANA_JVM_METRICS</code></td>
+<td><code>kubernetes.namespace.name</code> AND <code>kubernetes.pod.name</code> tag filters</td>
+</tr>
+<tr>
+<td><code>INSTANA_INFRA_ALERTS</code></td>
+<td><code>find_active</code> has no server-side entity filter, so <code>InstanaContextCollector</code> keeps only configs with an empty <code>tagFilterExpression</code> (apply to all entities) or a tag filter whose value equals the alert pod name or namespace.</td>
+</tr>
+</tbody></table></div>
+<p>If the alert has no pod name or namespace, these five tools are skipped rather than falling back
+to a broader query.</p>
+<p>The snapshot <code>query</code> field uses <code>entity.kubernetes.namespace</code> (not <code>.namespace.name</code>); the latter
+is rejected by Instana with HTTP 400.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Where</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MCP endpoint</td>
+<td><code>mcp.json</code> <code>url</code></td>
+<td><code>http://instana-mcp-server:8080/mcp</code></td>
+<td>MCP endpoint</td>
+</tr>
+<tr>
+<td>Health endpoint</td>
+<td><code>mcp.json</code> <code>healthCheck.url</code></td>
+<td><code>http://instana-mcp-server:8080/mcp</code></td>
+<td>Health probe (POST-only — GET returns 405, accepted as healthy for Instana only)</td>
+</tr>
+<tr>
+<td>Request timeout</td>
+<td><code>mcp.json</code> <code>timeoutMs</code></td>
+<td><code>30000</code></td>
+<td>Milliseconds — Instana API queries can be slow</td>
+</tr>
+</tbody></table></div>
+<p>Tools used: <code>manage_events</code> · <code>manage_releases</code> · <code>manage_applications</code> (×2) ·
+<code>manage_infrastructure</code> (×5) · <code>manage_synthetics</code> · <code>manage_slo</code> (×2)</p>
+<p>Context keys: <code>INSTANA_K8S_EVENTS</code> · <code>INSTANA_RELEASES</code> · <code>INSTANA_SERVICE_METRICS</code> ·
+<code>INSTANA_ENDPOINT_METRICS</code> · <code>INSTANA_INFRA_METRIC_CATALOG</code> · <code>INSTANA_SNAPSHOTS</code> ·
+<code>INSTANA_SNAPSHOT_DETAIL</code> · <code>INSTANA_JVM_METRICS</code> · <code>INSTANA_INFRA_ALERTS</code> ·
+<code>INSTANA_SYNTHETIC_TESTS</code> · <code>INSTANA_SLO_CONFIGS</code> · <code>INSTANA_SLO_REPORT</code></p>
+<hr>
+<h2 id="quarkus-mcp-developer-profile">Quarkus MCP <em>(Developer profile)</em><a class="anchor" href="#quarkus-mcp-developer-profile" aria-label="Link to this section">#</a></h2>
+<p>Scrapes raw Prometheus-format metrics from the target application&#39;s <code>/q/metrics</code> endpoint.
+Included in the <strong>developer</strong> deployment profile (<code>mcp-developer-default.json</code>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Env var</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Endpoint URL</td>
+<td><code>CAUSA_MCP_QUARKUS_ENDPOINT</code></td>
+<td><em>(empty — opt-in)</em></td>
+<td>Base URL of the Quarkus MCP server</td>
+</tr>
+<tr>
+<td>Health check path</td>
+<td><code>CAUSA_MCP_QUARKUS_HEALTH_PATH</code></td>
+<td><code>/healthz</code></td>
+<td>Path probed by the health checker</td>
+</tr>
+<tr>
+<td>Request timeout</td>
+<td><code>CAUSA_MCP_QUARKUS_TIMEOUT</code></td>
+<td><code>10000</code></td>
+<td>Milliseconds</td>
+</tr>
+<tr>
+<td>Metrics base URL</td>
+<td><code>CAUSA_MCP_QUARKUS_METRICS_BASE_URL</code></td>
+<td><em>(empty — opt-in)</em></td>
+<td>Application base URL passed as <code>baseUrl</code> argument to <code>fetch_raw_metrics_from_endpoint</code></td>
+</tr>
+</tbody></table></div>
+<p>In <code>mcp.json</code>, the metrics base URL is set via <code>metadata.metricsBaseUrl</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">json</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-json"><span class="hljs-attr">&quot;quarkus&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;streamable-http&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://quarkus-mcp-server:8080/mcp&quot;</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;metadata&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;metricsBaseUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://quarkus-app.default.svc.cluster.local:8080/q/metrics&quot;</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+  <span class="hljs-attr">&quot;tools&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;fetch_raw_metrics_from_endpoint&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;contextKey&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;QUARKUS_RAW_METRICS&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;arguments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;baseUrl&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;${metadata.metricsBaseUrl}&quot;</span> <span class="hljs-punctuation">}</span> <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Tools used: <code>fetch_raw_metrics_from_endpoint</code></p>
+<hr>
+<h2 id="async-profiler-mcp-developer-profile">Async Profiler MCP <em>(Developer profile)</em><a class="anchor" href="#async-profiler-mcp-developer-profile" aria-label="Link to this section">#</a></h2>
+<p>JVM profiling via the async-profiler agent — flame graphs, JFR summaries, recording reports,
+and JVM statistics. Included in the <strong>developer</strong> deployment profile (<code>mcp-developer-default.json</code>).</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Env var</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Endpoint URL</td>
+<td><code>CAUSA_MCP_ASYNC_PROFILER_ENDPOINT</code></td>
+<td><em>(empty — opt-in)</em></td>
+<td>Base URL of the Async Profiler MCP server</td>
+</tr>
+<tr>
+<td>Health check path</td>
+<td><code>CAUSA_MCP_ASYNC_PROFILER_HEALTH_PATH</code></td>
+<td><code>/healthz</code></td>
+<td>Path probed by the health checker</td>
+</tr>
+<tr>
+<td>Request timeout</td>
+<td><code>CAUSA_MCP_ASYNC_PROFILER_TIMEOUT</code></td>
+<td><code>15000</code></td>
+<td>Milliseconds</td>
+</tr>
+</tbody></table></div>
+<p>Tools used: <code>list_profiled_pods</code> · <code>get_pod_jvm_status</code> · <code>get_jvm_statistics</code> ·
+<code>get_recording</code> · <code>get_recording_report</code> · <code>get_jfr_summary</code> · <code>get_flame_graph</code></p>
+<hr>
+<h2 id="filesystem-mcp-vm-platform">Filesystem MCP <em>(VM platform)</em><a class="anchor" href="#filesystem-mcp-vm-platform" aria-label="Link to this section">#</a></h2>
+<p>Provides Liberty <code>messages.log</code> and FFDC directory content, filtered to a time window around
+the alert timestamp.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Env var</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Endpoint URL</td>
+<td><code>CAUSA_MCP_FILESYSTEM_ENDPOINT</code></td>
+<td><code>http://filesystem-mcp-server:8080</code></td>
+<td>Base URL of the server</td>
+</tr>
+<tr>
+<td>Health check path</td>
+<td><code>CAUSA_MCP_FILESYSTEM_HEALTH_PATH</code></td>
+<td><code>/healthz</code></td>
+<td>Path probed by the health checker</td>
+</tr>
+<tr>
+<td>Request timeout</td>
+<td><code>CAUSA_MCP_FILESYSTEM_TIMEOUT</code></td>
+<td><code>10000</code></td>
+<td>Milliseconds</td>
+</tr>
+<tr>
+<td>Liberty logs root</td>
+<td><code>CAUSA_MCP_FILESYSTEM_LIBERTY_LOGS_DIR</code></td>
+<td><code>/logs</code></td>
+<td>Root directory of Liberty log files on the host</td>
+</tr>
+<tr>
+<td>Alert time window</td>
+<td><code>CAUSA_MCP_FILESYSTEM_ALERT_WINDOW_MINUTES</code></td>
+<td><code>5</code></td>
+<td>Minutes before alert timestamp used to filter log files. Reduce to 2–3 to narrow to the immediate incident</td>
+</tr>
+</tbody></table></div>
+<p>In <code>mcp.json</code>, the Liberty-specific settings are in <code>metadata</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">json</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-json"><span class="hljs-attr">&quot;filesystem&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;metadata&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;libertyLogsDir&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;/logs&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;alertWindowMinutes&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">5</span> <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>Tools used: <code>list_directory</code> · <code>list_directory_with_sizes</code> · <code>read_text_file</code></p>
+<hr>
+<h2 id="jmx-mcp-vm-platform">JMX MCP <em>(VM platform)</em><a class="anchor" href="#jmx-mcp-vm-platform" aria-label="Link to this section">#</a></h2>
+<p>Provides JVM heap status, GC activity, thread state, GC pressure analysis, memory leak
+indicators, thread contention analysis, and JVM runtime metadata.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Tunable</th>
+<th>Env var</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Endpoint URL</td>
+<td><code>CAUSA_MCP_JMX_ENDPOINT</code></td>
+<td><code>http://jmx-mcp-server:8080</code></td>
+<td>Base URL of the server</td>
+</tr>
+<tr>
+<td>Health check path</td>
+<td><code>CAUSA_MCP_JMX_HEALTH_PATH</code></td>
+<td><code>/healthz</code></td>
+<td>Path probed by the health checker</td>
+</tr>
+<tr>
+<td>Request timeout</td>
+<td><code>CAUSA_MCP_JMX_TIMEOUT</code></td>
+<td><code>10000</code></td>
+<td>Milliseconds</td>
+</tr>
+</tbody></table></div>
+<p>Tools used: <code>getHeapStatus</code> · <code>getGcActivity</code> · <code>getThreadState</code> · <code>getGcPressureAnalysis</code> ·
+<code>getMemoryLeakIndicators</code> · <code>getThreadContentionAnalysis</code> · <code>getJvmRuntimeInfo</code></p>
+<hr>
+<h2 id="how-to-apply-changes">How to apply changes<a class="anchor" href="#how-to-apply-changes" aria-label="Link to this section">#</a></h2>
+<h3 id="mcpjson-changes">mcp.json changes<a class="anchor" href="#mcpjson-changes" aria-label="Link to this section">#</a></h3>
+<p>Edit the appropriate JSON file in <code>deployment/kubernetes/base/mcp-config/</code>, then apply and
+restart:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl apply -k deployment/kubernetes/overlays/openshift/
+kubectl rollout restart deployment/causa-backend -n openshift-tuning</code></pre></div>
+<p>To use a different profile, set the <code>MCP_CONFIG_FILE</code> env var in the ConfigMap to point to the
+desired JSON file.</p>
+<h3 id="environment-variable-changes">Environment variable changes<a class="anchor" href="#environment-variable-changes" aria-label="Link to this section">#</a></h3>
+<p>All <code>CAUSA_MCP_*</code> variables are deployment-time. They require a pod restart to take effect.</p>
+<p><strong>Kubernetes / OpenShift</strong> — edit <a href="https://github.com/shekhar316/causa-backend/blob/causa-web/deployment/kubernetes/base/configmap.yaml" class="ext" target="_blank" rel="noopener noreferrer"><code>deployment/kubernetes/base/configmap.yaml</code></a>
+(or the relevant overlay patch), then apply and restart:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl apply -k deployment/kubernetes/overlays/openshift/
+kubectl rollout restart deployment/causa-backend -n openshift-tuning</code></pre></div>
+<p><strong>VM</strong> — edit <code>/opt/causa/.env</code>, then:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> systemctl restart causa-backend</code></pre></div>
+<hr>
+<h2 id="adding-a-new-mcp-server">Adding a new MCP server<a class="anchor" href="#adding-a-new-mcp-server" aria-label="Link to this section">#</a></h2>
+<h3 id="1--add-the-server-entry-to-mcpjson">1 — Add the server entry to <code>mcp.json</code><a class="anchor" href="#1--add-the-server-entry-to-mcpjson" aria-label="Link to this section">#</a></h3>
+<p>Add a new key under <code>mcpServers</code> in the appropriate profile JSON
+(<code>deployment/kubernetes/base/mcp-config/</code>):</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">json</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-json"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">&quot;mcpServers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+    <span class="hljs-attr">&quot;prometheus&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">&quot;type&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;streamable-http&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://prometheus-mcp-server:8080/mcp&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;headers&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span><span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;optional&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-literal"><span class="hljs-keyword">false</span></span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;healthCheck&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;url&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;http://prometheus-mcp-server:8080/healthz&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;timeoutMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10000</span> <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;timeoutMs&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-number">10000</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Prometheus MCP — PromQL queries for time-series metrics&quot;</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">&quot;tools&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+        <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;query&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;contextKey&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;PROMETHEUS_INSTANT_QUERY&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Instant PromQL query result.&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;arguments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;query&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;${promqlExpression}&quot;</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+        <span class="hljs-punctuation">{</span>
+          <span class="hljs-attr">&quot;name&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;query_range&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;contextKey&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;PROMETHEUS_RANGE_QUERY&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;description&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;Range PromQL query result over a time window.&quot;</span><span class="hljs-punctuation">,</span>
+          <span class="hljs-attr">&quot;arguments&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span> <span class="hljs-attr">&quot;query&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;${promqlExpression}&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;start&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;${start}&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;end&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;${end}&quot;</span><span class="hljs-punctuation">,</span> <span class="hljs-attr">&quot;step&quot;</span><span class="hljs-punctuation">:</span> <span class="hljs-string">&quot;${step}&quot;</span> <span class="hljs-punctuation">}</span>
+        <span class="hljs-punctuation">}</span>
+      <span class="hljs-punctuation">]</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">}</span>
+<span class="hljs-punctuation">}</span></code></pre></div>
+<p>The server is automatically picked up by <code>McpSettingsLoader</code> → <code>McpRegistry</code> at startup and
+health checks will appear in the <code>/api/v1/healthz</code> response.</p>
+<h3 id="2--if-needed-add-config-properties-to-mcpconfigjava">2 — (If needed) Add config properties to <code>McpConfig.java</code><a class="anchor" href="#2--if-needed-add-config-properties-to-mcpconfigjava" aria-label="Link to this section">#</a></h3>
+<p>If the MCP context collector uses per-server env vars for tool calls, add an inner interface
+and method in <a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/java/com/causa/config/McpConfig.java" class="ext" target="_blank" rel="noopener noreferrer"><code>McpConfig</code></a>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">java</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-java"><span class="hljs-meta">@WithName(&quot;prometheus&quot;)</span>
+<span class="hljs-type">PrometheusConfig</span> <span class="hljs-title function_">prometheus</span><span class="hljs-params">()</span>;
+
+<span class="hljs-keyword">interface</span> <span class="hljs-title class_">PrometheusConfig</span> {
+    <span class="hljs-meta">@WithName(&quot;endpoint&quot;)</span>   <span class="hljs-type">String</span> <span class="hljs-title function_">endpoint</span><span class="hljs-params">()</span>;
+    <span class="hljs-meta">@WithName(&quot;health-path&quot;)</span> <span class="hljs-meta">@WithDefault(&quot;/healthz&quot;)</span> <span class="hljs-type">String</span> <span class="hljs-title function_">healthPath</span><span class="hljs-params">()</span>;
+    <span class="hljs-meta">@WithName(&quot;timeout-ms&quot;)</span>  <span class="hljs-meta">@WithDefault(&quot;10000&quot;)</span>    <span class="hljs-type">int</span> <span class="hljs-title function_">timeoutMs</span><span class="hljs-params">()</span>;
+}</code></pre></div>
+<p>And add matching properties to <code>application.yml</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">causa:</span>
+  <span class="hljs-attr">mcp:</span>
+    <span class="hljs-attr">prometheus:</span>
+      <span class="hljs-attr">endpoint:</span> <span class="hljs-string">${CAUSA_MCP_PROMETHEUS_ENDPOINT:http://prometheus-mcp-server:8080}</span>
+      <span class="hljs-attr">health-path:</span> <span class="hljs-string">${CAUSA_MCP_PROMETHEUS_HEALTH_PATH:/healthz}</span>
+      <span class="hljs-attr">timeout-ms:</span> <span class="hljs-string">${CAUSA_MCP_PROMETHEUS_TIMEOUT:10000}</span></code></pre></div>
+<h3 id="3--add-tool-name-constants">3 — Add tool name constants<a class="anchor" href="#3--add-tool-name-constants" aria-label="Link to this section">#</a></h3>
+<p>In <a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/java/com/causa/common/constants/McpConstants.java" class="ext" target="_blank" rel="noopener noreferrer"><code>McpConstants.Tools</code></a>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">java</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-java"><span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-type">String</span> <span class="hljs-variable">PROMETHEUS_QUERY</span>       <span class="hljs-operator">=</span> <span class="hljs-string">&quot;query&quot;</span>;
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-type">String</span> <span class="hljs-variable">PROMETHEUS_QUERY_RANGE</span> <span class="hljs-operator">=</span> <span class="hljs-string">&quot;query_range&quot;</span>;</code></pre></div>
+<h3 id="4--add-context-fields-to-diagnosticcontext">4 — Add context fields to <code>DiagnosticContext</code><a class="anchor" href="#4--add-context-fields-to-diagnosticcontext" aria-label="Link to this section">#</a></h3>
+<p>In <a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/java/com/causa/core/domain/DiagnosticContext.java" class="ext" target="_blank" rel="noopener noreferrer"><code>DiagnosticContext</code></a>
+add the new field, a builder setter, and a <code>hasPrometheusContext()</code> helper.</p>
+<h3 id="5--call-the-server-in-mcpcontextcollector">5 — Call the server in <code>McpContextCollector</code><a class="anchor" href="#5--call-the-server-in-mcpcontextcollector" aria-label="Link to this section">#</a></h3>
+<p>In <a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/java/com/causa/mcp/McpContextCollector.java" class="ext" target="_blank" rel="noopener noreferrer"><code>McpContextCollector</code></a> add a
+<code>collectPrometheusContext(Builder, Alert)</code> method following the same pattern as the existing
+collectors, and call it from <code>collectContextFromCluster()</code> (or <code>collectContextFromVm()</code> for VM).</p>
+<h3 id="6--optional-add-a-response-formatter">6 — (Optional) Add a response formatter<a class="anchor" href="#6--optional-add-a-response-formatter" aria-label="Link to this section">#</a></h3>
+<p>If the raw tool response benefits from post-processing, register a formatter in
+<a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/java/com/causa/mcp/util/McpResponseFormatter.java" class="ext" target="_blank" rel="noopener noreferrer"><code>McpResponseFormatter</code></a>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">java</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-java"><span class="hljs-keyword">private</span> <span class="hljs-keyword">static</span> <span class="hljs-keyword">final</span> <span class="hljs-type">Map</span>&lt;String, Function&lt;String, String&gt;&gt; <span class="hljs-variable">FORMATTERS</span> <span class="hljs-operator">=</span> Map.of(
+    key(<span class="hljs-string">&quot;kubernetes&quot;</span>, <span class="hljs-string">&quot;pods_get&quot;</span>),  McpResponseFormatter::formatPodStatus,
+    key(<span class="hljs-string">&quot;kubernetes&quot;</span>, <span class="hljs-string">&quot;events_list&quot;</span>), McpResponseFormatter::formatEvents,
+    key(<span class="hljs-string">&quot;kubernetes&quot;</span>, <span class="hljs-string">&quot;pods_log&quot;</span>),  McpResponseFormatter::formatLogs,
+    key(<span class="hljs-string">&quot;prometheus&quot;</span>, <span class="hljs-string">&quot;query&quot;</span>),     McpResponseFormatter::formatPrometheusResult
+);</code></pre></div>
+<p>Servers/tools without a registered formatter pass their raw text through unchanged.</p>
+<h3 id="7--register-env-vars-in-the-configmap">7 — Register env vars in the ConfigMap<a class="anchor" href="#7--register-env-vars-in-the-configmap" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-comment"># deployment/kubernetes/base/configmap.yaml</span>
+<span class="hljs-attr">CAUSA_MCP_PROMETHEUS_ENDPOINT:</span>   <span class="hljs-string">&quot;http://prometheus-mcp-server:8080&quot;</span>
+<span class="hljs-attr">CAUSA_MCP_PROMETHEUS_HEALTH_PATH:</span> <span class="hljs-string">&quot;/healthz&quot;</span>
+<span class="hljs-attr">CAUSA_MCP_PROMETHEUS_TIMEOUT:</span>    <span class="hljs-string">&quot;10000&quot;</span></code></pre></div>
+<h3 id="8--update-the-rca-prompt">8 — Update the RCA prompt<a class="anchor" href="#8--update-the-rca-prompt" aria-label="Link to this section">#</a></h3>
+<p>Describe the new context section in
+<a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/resources/prompts/rca-prompt-template.yml" class="ext" target="_blank" rel="noopener noreferrer"><code>src/main/resources/prompts/rca-prompt-template.yml</code></a>
+so the LLM knows how to interpret it. See <a href="llm.html#prompt-templates">llm.md — Prompt templates</a>.</p>
+
+    </div>
+    <div class="pager"><a class="prev" href="llm.html"><span>Previous</span>LLM Tunables</a><a class="next" href="../llm/bob-shell-integration.html"><span>Next</span>BOB Shell Integration Guide</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#mcp-configuration-mcpjson-supported-version-004">MCP Configuration (mcp.json) (Supported Version 0.0.4+)</a></li><li class="d3"><a href="#json-structure">JSON structure</a></li><li class="d3"><a href="#environment-variable">Environment variable</a></li><li class="d2"><a href="#kubernetes-mcp">Kubernetes MCP</a></li><li class="d2"><a href="#kruize-mcp">Kruize MCP</a></li><li class="d2"><a href="#cryostat-mcp">Cryostat MCP</a></li><li class="d3"><a href="#prerequisites-cryostat-agent--discovery">Prerequisites: Cryostat agent &amp; discovery</a></li><li class="d2"><a href="#instana-mcp">Instana MCP</a></li><li class="d3"><a href="#credentials">Credentials</a></li><li class="d3"><a href="#tool-chaining">Tool chaining</a></li><li class="d3"><a href="#pod-scoped-filtering">Pod-scoped filtering</a></li><li class="d2"><a href="#quarkus-mcp-developer-profile">Quarkus MCP (Developer profile)</a></li><li class="d2"><a href="#async-profiler-mcp-developer-profile">Async Profiler MCP (Developer profile)</a></li><li class="d2"><a href="#filesystem-mcp-vm-platform">Filesystem MCP (VM platform)</a></li><li class="d2"><a href="#jmx-mcp-vm-platform">JMX MCP (VM platform)</a></li><li class="d2"><a href="#how-to-apply-changes">How to apply changes</a></li><li class="d3"><a href="#mcpjson-changes">mcp.json changes</a></li><li class="d3"><a href="#environment-variable-changes">Environment variable changes</a></li><li class="d2"><a href="#adding-a-new-mcp-server">Adding a new MCP server</a></li><li class="d3"><a href="#1--add-the-server-entry-to-mcpjson">1 — Add the server entry to mcp.json</a></li><li class="d3"><a href="#2--if-needed-add-config-properties-to-mcpconfigjava">2 — (If needed) Add config properties to McpConfig.java</a></li><li class="d3"><a href="#3--add-tool-name-constants">3 — Add tool name constants</a></li><li class="d3"><a href="#4--add-context-fields-to-diagnosticcontext">4 — Add context fields to DiagnosticContext</a></li><li class="d3"><a href="#5--call-the-server-in-mcpcontextcollector">5 — Call the server in McpContextCollector</a></li><li class="d3"><a href="#6--optional-add-a-response-formatter">6 — (Optional) Add a response formatter</a></li><li class="d3"><a href="#7--register-env-vars-in-the-configmap">7 — Register env vars in the ConfigMap</a></li><li class="d3"><a href="#8--update-the-rca-prompt">8 — Update the RCA prompt</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../index.html#how">How it works</a></li>
+        <li><a href="../../index.html#demo">RCA simulator</a></li>
+        <li><a href="../../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../../index.html#integrations">Integrations</a></li>
+        <li><a href="../../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../../docs/index.html">All documentation</a></li>
+        <li><a href="../../docs/api/index.html">API reference</a></li>
+        <li><a href="../../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="../../assets/js/docs.js"></script>
+</body>
+</html>

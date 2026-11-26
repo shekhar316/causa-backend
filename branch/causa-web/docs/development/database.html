@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database Setup and Configuration · Causa</title>
+<meta name="description" content="This guide covers the PostgreSQL database setup for Causa Backend, including schema, migrations, connection pool configuration, and local development.">
+<meta name="site-root" content="../../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="Database Setup and Configuration · Causa">
+<meta property="og:description" content="This guide covers the PostgreSQL database setup for Causa Backend, including schema, migrations, connection pool configuration, and local development.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/development/database.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/development/database.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../../index.html#how">Product</a>
+      <a href="../../index.html#demo">Simulator</a>
+      <a href="../../index.html#compare">Compare</a>
+      <a href="../../docs/getting-started.html">Getting started</a>
+      <a href="../../docs/index.html" aria-current="page">Docs</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="../getting-started.html">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="../architecture/alert-module.html">Alert Module Architecture</a></li>
+<li><a href="../architecture/causa_scaffolding_structure.html">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="../architecture/llm-module.html">LLM Module Architecture</a></li>
+<li><a href="../architecture/rca-generation-flow.html">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="../api/index.html">API Documentation</a></li>
+<li><a href="../api/alerts-api.html">Alerts API</a></li>
+<li><a href="../api/configs-api.html">Configs API</a></li>
+<li><a href="../api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="../api/health-checks.html">Health Checks</a></li>
+<li><a href="../api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="../tunables/index.html">Tunables — Configuration Reference</a></li>
+<li><a href="../tunables/alerts.html">Alert Tunables</a></li>
+<li><a href="../tunables/app.html">App Tunables</a></li>
+<li><a href="../tunables/llm.html">LLM Tunables</a></li>
+<li><a href="../tunables/mcp.html">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="../llm/bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="../llm/llm-config-options.html">LLM Configuration Options</a></li>
+<li><a href="../llm/skills-integration.html">Skills Integration</a></li>
+<li><a href="../llm/vertex-ai-non-production-guide.html">Vertex AI Development Guide</a></li>
+<li><a href="../llm/vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="../skills/causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="../skills/SKILL.html">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="../deployment/deployment.html">Kubernetes Deployment Guide</a></li>
+<li><a href="../deployment/kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="../deployment/postgres.html">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="build.html">Building and Pushing Docker Images</a></li>
+<li><a href="database.html" aria-current="page">Database Setup and Configuration</a></li>
+<li><a href="getting-started.html">Getting Started - Development Guide</a></li>
+<li><a href="logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="../tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="../downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="../downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>Development</span></nav>
+    <div class="prose">
+      <h1>Database Setup and Configuration</h1>
+      <div class="doc-meta"><span>Updated 2026-10-15</span><span>Source: <code>docs/development/database.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/docs/development/database.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <p>This guide covers the PostgreSQL database setup for Causa Backend, including schema, migrations, connection pool configuration, and local development.</p>
+<h2 id="table-of-contents">Table of Contents<a class="anchor" href="#table-of-contents" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="#overview">Overview</a></li>
+<li><a href="#schema-and-migrations">Schema and migrations</a></li>
+<li><a href="#connection-pool-agroal">Connection Pool (Agroal)</a></li>
+<li><a href="#orm-layer-hibernate--panache">ORM Layer (Hibernate + Panache)</a></li>
+<li><a href="#configuration-reference">Configuration Reference</a></li>
+<li><a href="#local-development-setup">Local Development Setup</a></li>
+<li><a href="#kubernetes-deployment">Kubernetes Deployment</a></li>
+<li><a href="#embedding-strategy">Embedding Strategy</a></li>
+<li><a href="#connection-pool-tuning">Connection Pool Tuning</a></li>
+<li><a href="#profile-based-configuration">Profile-Based Configuration</a></li>
+</ul>
+<hr>
+<h2 id="overview">Overview<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<p>Causa Backend uses PostgreSQL 17 with the pgvector extension for data persistence and vector similarity search. The database layer consists of:</p>
+<ul>
+<li><strong>Connection Pool:</strong> Agroal (Quarkus built-in)</li>
+<li><strong>ORM:</strong> Hibernate ORM with Panache</li>
+<li><strong>Schema Management:</strong> Flyway (runs migrations on startup)</li>
+<li><strong>Architecture Layer:</strong> <code>infrastructure/persistence/</code> (Secondary Adapter)</li>
+<li><strong>Dev Services:</strong> Quarkus Dev Services (automatic containerised PostgreSQL for local dev — zero config)</li>
+</ul>
+<h3 id="why-agroal">Why Agroal?<a class="anchor" href="#why-agroal" aria-label="Link to this section">#</a></h3>
+<p>Agroal is Quarkus&#39;s default connection pool implementation:</p>
+<ul>
+<li>✅ High performance with minimal overhead</li>
+<li>✅ Smart connection validation</li>
+<li>✅ Integrated with Quarkus transaction management</li>
+<li>✅ Production-ready defaults</li>
+</ul>
+<h3 id="why-hibernate-orm--panache-blocking">Why Hibernate ORM + Panache (Blocking)?<a class="anchor" href="#why-hibernate-orm--panache-blocking" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>REST layer uses blocking I/O (<code>quarkus-rest</code>)</li>
+<li>Simplifies repository pattern (aligns with hexagonal architecture)</li>
+<li>Panache provides Active Record pattern for common CRUD operations</li>
+<li><strong>Embedding operations bypass ORM</strong> (see <a href="#embedding-strategy">Embedding Strategy</a>)</li>
+</ul>
+<hr>
+<h2 id="schema-and-migrations">Schema and migrations<a class="anchor" href="#schema-and-migrations" aria-label="Link to this section">#</a></h2>
+<p>Schema is owned exclusively by Flyway — Hibernate never touches DDL. Migrations run on every pod startup (<code>migrate-at-start: true</code>).</p>
+<h3 id="v1--baseline-schema">V1 — baseline schema<a class="anchor" href="#v1--baseline-schema" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Table</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>generic_configs</code></td>
+<td>Runtime key-value config (formerly <code>configurations</code>). Stores alert and cluster settings</td>
+</tr>
+<tr>
+<td><code>alerts</code></td>
+<td>Inbound Prometheus alert records</td>
+</tr>
+<tr>
+<td><code>diagnostics</code></td>
+<td>RCA diagnostic results</td>
+</tr>
+</tbody></table></div>
+<p><code>V1</code> also creates the <code>notify_config_change()</code> function and the <code>trg_config_notify</code> trigger on <code>generic_configs</code>, which fires <code>pg_notify(&#39;config_cache_channel&#39;, &#39;reload&#39;)</code> on any write. <code>ConfigCacheListener</code> subscribes to this channel to refresh in-memory caches on all pods.</p>
+<h3 id="v2--settings-api--diagnostics-evidence">V2 — Settings API + diagnostics evidence<a class="anchor" href="#v2--settings-api--diagnostics-evidence" aria-label="Link to this section">#</a></h3>
+<p><code>V2__settings_api_and_diagnostics_evidence.sql</code> adds:</p>
+<p><strong><code>external_configs</code></strong> — observability and integration platform configs</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td><code>VARCHAR(24)</code></td>
+<td><code>ext_cnf_&lt;16-char&gt;</code></td>
+</tr>
+<tr>
+<td><code>category</code></td>
+<td><code>VARCHAR(32)</code></td>
+<td><code>OBSERVABILITY</code> or <code>INTEGRATION</code></td>
+</tr>
+<tr>
+<td><code>platform</code></td>
+<td><code>VARCHAR(64)</code></td>
+<td>e.g. <code>DATADOG</code>, <code>SLACK</code></td>
+</tr>
+<tr>
+<td><code>name</code></td>
+<td><code>VARCHAR(128)</code></td>
+<td>User-defined label; <code>UNIQUE(platform, name)</code></td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td><code>TEXT</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td><code>BOOLEAN</code></td>
+<td>Default <code>TRUE</code></td>
+</tr>
+<tr>
+<td><code>auth_config</code></td>
+<td><code>JSONB</code></td>
+<td>Sensitive fields AES-256-GCM encrypted</td>
+</tr>
+<tr>
+<td><code>additional_config</code></td>
+<td><code>JSONB</code></td>
+<td>Platform-specific fields (e.g. <code>channel</code> for Slack)</td>
+</tr>
+</tbody></table></div>
+<p><strong><code>llm_configs</code></strong> — LLM provider configs</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Column</th>
+<th>Type</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>id</code></td>
+<td><code>VARCHAR(24)</code></td>
+<td><code>llm_cnf_&lt;16-char&gt;</code></td>
+</tr>
+<tr>
+<td><code>provider</code></td>
+<td><code>VARCHAR(64)</code></td>
+<td><code>UNIQUE</code> — one row per provider</td>
+</tr>
+<tr>
+<td><code>url</code></td>
+<td><code>TEXT</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>models</code></td>
+<td><code>TEXT[]</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>temperature</code></td>
+<td><code>NUMERIC(4,2)</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>max_tokens</code></td>
+<td><code>INTEGER</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>timeout_ms</code></td>
+<td><code>INTEGER</code></td>
+<td></td>
+</tr>
+<tr>
+<td><code>is_active</code></td>
+<td><code>BOOLEAN</code></td>
+<td>Partial unique index <code>WHERE is_active = TRUE</code> enforces single active provider at DB level</td>
+</tr>
+<tr>
+<td><code>auth_config</code></td>
+<td><code>JSONB</code></td>
+<td>Sensitive fields encrypted</td>
+</tr>
+<tr>
+<td><code>additional_config</code></td>
+<td><code>JSONB</code></td>
+<td>Provider-specific fields (e.g. <code>project</code>, <code>location</code> for Vertex AI)</td>
+</tr>
+</tbody></table></div>
+<p>Both tables extend the existing <code>LISTEN/NOTIFY</code> mechanism via new triggers (<code>trg_llm_config_notify</code>, <code>trg_external_config_notify</code>) that call the same <code>notify_config_change()</code> function, so <code>ConfigCacheListener</code> refreshes <code>LlmConfigCache</code> and <code>ExternalConfigCache</code> on writes to either table.</p>
+<p><strong><code>diagnostics.all_evidence</code></strong> column — <code>JSONB</code>, nullable. Stores complete <code>EvidenceItem</code> instances (11-field model) from the validation pipeline for debugging and audit. Distinct from the existing <code>evidence</code> column (LLM-generated, 5-field model used in API responses).</p>
+<p><strong>Table rename</strong> — <code>configurations</code> renamed to <code>generic_configs</code>. All constraints, indexes, and the <code>trg_config_notify</code> trigger follow the table by OID automatically.</p>
+<hr>
+<h2 id="connection-pool-agroal">Connection Pool (Agroal)<a class="anchor" href="#connection-pool-agroal" aria-label="Link to this section">#</a></h2>
+<p>The connection pool is configured in <code>application.yml</code> and managed by the <code>DatabaseConnectionService</code> class.</p>
+<h3 id="connection-lifecycle">Connection Lifecycle<a class="anchor" href="#connection-lifecycle" aria-label="Link to this section">#</a></h3>
+<ol>
+<li><strong>Startup:</strong> <code>DatabaseConnectionService</code> verifies connectivity on startup (priority 20)</li>
+<li><strong>Runtime:</strong> Pool maintains 2-10 connections (configurable)</li>
+<li><strong>Health Check:</strong> <code>/q/health/ready</code> includes database connectivity check</li>
+<li><strong>Validation:</strong> Background validation runs every 2 minutes</li>
+</ol>
+<h3 id="databaseconnectionservice">DatabaseConnectionService<a class="anchor" href="#databaseconnectionservice" aria-label="Link to this section">#</a></h3>
+<p>Located at: <code>src/main/java/com/causa/infrastructure/persistence/DatabaseConnectionService.java</code></p>
+<p><strong>Features:</strong></p>
+<ul>
+<li><code>@ApplicationScoped</code> singleton bean</li>
+<li>Startup verification with priority 20</li>
+<li>Structured logging via <code>CausaLogger</code></li>
+</ul>
+<p><strong>Usage:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">java</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-java"><span class="hljs-meta">@Inject</span>
+DatabaseConnectionService dbService;
+
+<span class="hljs-comment">// Health check happens automatically via MicroProfile Health</span>
+<span class="hljs-comment">// Check /q/health/ready endpoint</span></code></pre></div>
+<hr>
+<h2 id="orm-layer-hibernate--panache">ORM Layer (Hibernate + Panache)<a class="anchor" href="#orm-layer-hibernate--panache" aria-label="Link to this section">#</a></h2>
+<h3 id="base-entity">Base Entity<a class="anchor" href="#base-entity" aria-label="Link to this section">#</a></h3>
+<p>All entities extend <code>BaseEntity</code> which provides:</p>
+<ul>
+<li><code>id</code> - BIGSERIAL primary key (inherited from <code>PanacheEntity</code>)</li>
+<li><code>createdAt</code> - automatic creation timestamp</li>
+<li><code>updatedAt</code> - automatic update timestamp</li>
+</ul>
+<p><strong>File:</strong> <code>src/main/java/com/causa/infrastructure/persistence/entity/BaseEntity.java</code></p>
+<h3 id="example-entity-systemhealthhistoryentity">Example Entity: SystemHealthHistoryEntity<a class="anchor" href="#example-entity-systemhealthhistoryentity" aria-label="Link to this section">#</a></h3>
+<p><strong>File:</strong> <code>src/main/java/com/causa/infrastructure/persistence/entity/SystemHealthHistoryEntity.java</code></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">java</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-java"><span class="hljs-meta">@Entity</span>
+<span class="hljs-meta">@Table(name = &quot;system_health_history&quot;)</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">SystemHealthHistoryEntity</span> <span class="hljs-keyword">extends</span> <span class="hljs-title class_">BaseEntity</span> {
+    
+    <span class="hljs-meta">@NotNull</span>
+    <span class="hljs-meta">@Column(name = &quot;timestamp&quot;, nullable = false)</span>
+    <span class="hljs-keyword">public</span> LocalDateTime timestamp;
+    
+    <span class="hljs-meta">@NotNull</span>
+    <span class="hljs-meta">@Enumerated(EnumType.STRING)</span>
+    <span class="hljs-meta">@Column(name = &quot;overall_status&quot;, nullable = false)</span>
+    <span class="hljs-keyword">public</span> AppConstants.HealthStatus overallStatus;
+    
+    <span class="hljs-meta">@JdbcTypeCode(SqlTypes.JSON)</span>
+    <span class="hljs-meta">@Column(name = &quot;component_metrics&quot;, columnDefinition = &quot;jsonb&quot;)</span>
+    <span class="hljs-keyword">public</span> JsonNode componentMetrics;
+}</code></pre></div>
+<h3 id="panache-repository-pattern">Panache Repository Pattern<a class="anchor" href="#panache-repository-pattern" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">java</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-java"><span class="hljs-comment">// Active Record pattern (methods on entity)</span>
+<span class="hljs-type">SystemHealthHistoryEntity</span> <span class="hljs-variable">history</span> <span class="hljs-operator">=</span> <span class="hljs-keyword">new</span> <span class="hljs-title class_">SystemHealthHistoryEntity</span>();
+history.timestamp = LocalDateTime.now();
+history.overallStatus = AppConstants.HealthStatus.UP;
+history.persist();
+
+<span class="hljs-comment">// Query examples</span>
+<span class="hljs-type">List</span>&lt;SystemHealthHistoryEntity&gt; <span class="hljs-variable">all</span> <span class="hljs-operator">=</span> SystemHealthHistoryEntity.listAll();
+<span class="hljs-type">SystemHealthHistoryEntity</span> <span class="hljs-variable">found</span> <span class="hljs-operator">=</span> SystemHealthHistoryEntity.findById(<span class="hljs-number">1L</span>);
+<span class="hljs-type">long</span> <span class="hljs-variable">count</span> <span class="hljs-operator">=</span> SystemHealthHistoryEntity.count();</code></pre></div>
+<hr>
+<h2 id="configuration-reference">Configuration Reference<a class="anchor" href="#configuration-reference" aria-label="Link to this section">#</a></h2>
+<p>All database configuration is in <code>src/main/resources/application.yml</code>.</p>
+<h3 id="datasource-configuration">Datasource Configuration<a class="anchor" href="#datasource-configuration" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Environment Variable</th>
+<th>Profile</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>quarkus.datasource.db-kind</code></td>
+<td>-</td>
+<td>all</td>
+<td><code>postgresql</code></td>
+<td>Database type</td>
+</tr>
+<tr>
+<td><code>quarkus.datasource.jdbc.url</code></td>
+<td><code>CAUSA_DB_URL</code></td>
+<td><code>%prod</code></td>
+<td><code>jdbc:postgresql://iri-db-rw:5432/iri-db</code></td>
+<td>JDBC connection URL</td>
+</tr>
+<tr>
+<td><code>quarkus.datasource.username</code></td>
+<td><code>CAUSA_DB_USERNAME</code></td>
+<td><code>%prod</code></td>
+<td><code>causa_backend</code></td>
+<td>Database username</td>
+</tr>
+<tr>
+<td><code>quarkus.datasource.password</code></td>
+<td><code>CAUSA_DB_PASSWORD</code></td>
+<td><code>%prod</code></td>
+<td><em>(empty — required via Secret)</em></td>
+<td>Database password</td>
+</tr>
+<tr>
+<td><code>quarkus.datasource.username</code></td>
+<td>-</td>
+<td><code>%dev</code></td>
+<td><code>causa_dev</code></td>
+<td>Dev Services container username</td>
+</tr>
+<tr>
+<td><code>quarkus.datasource.password</code></td>
+<td>-</td>
+<td><code>%dev</code></td>
+<td><code>dev_password</code></td>
+<td>Dev Services container password</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Note:</strong> In <code>%dev</code>, <code>jdbc.url</code> is intentionally absent so Quarkus Dev Services activates automatically. In <code>%prod</code>, the URL defaults to the CloudNativePG service inside the cluster; override with <code>CAUSA_DB_URL</code> for external deployments.</p>
+</blockquote>
+<h3 id="connection-pool-configuration">Connection Pool Configuration<a class="anchor" href="#connection-pool-configuration" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Environment Variable</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>jdbc.min-size</code></td>
+<td><code>CAUSA_DB_POOL_MIN_SIZE</code></td>
+<td><code>2</code></td>
+<td>Minimum connections in pool</td>
+</tr>
+<tr>
+<td><code>jdbc.max-size</code></td>
+<td><code>CAUSA_DB_POOL_MAX_SIZE</code></td>
+<td><code>10</code></td>
+<td>Maximum connections in pool</td>
+</tr>
+<tr>
+<td><code>jdbc.idle-removal-interval</code></td>
+<td><code>CAUSA_DB_POOL_IDLE_REMOVAL</code></td>
+<td><code>PT2M</code></td>
+<td>How often to remove idle connections</td>
+</tr>
+<tr>
+<td><code>jdbc.max-lifetime</code></td>
+<td><code>CAUSA_DB_POOL_MAX_LIFETIME</code></td>
+<td><code>PT10M</code></td>
+<td>Maximum connection lifetime</td>
+</tr>
+<tr>
+<td><code>jdbc.acquisition-timeout</code></td>
+<td><code>CAUSA_DB_POOL_ACQUISITION_TIMEOUT</code></td>
+<td><code>PT5S</code></td>
+<td>Max wait time for connection</td>
+</tr>
+<tr>
+<td><code>jdbc.background-validation-interval</code></td>
+<td><code>CAUSA_DB_POOL_VALIDATION_INTERVAL</code></td>
+<td><code>PT2M</code></td>
+<td>Validation interval</td>
+</tr>
+<tr>
+<td><code>jdbc.new-connection-sql</code></td>
+<td>-</td>
+<td><code>SELECT 1</code></td>
+<td>SQL to validate new connections</td>
+</tr>
+</tbody></table></div>
+<p><strong>Note:</strong> All intervals use ISO 8601 duration format (<code>PT2M</code> = 2 minutes, <code>PT5S</code> = 5 seconds).</p>
+<h3 id="hibernate-orm-configuration">Hibernate ORM Configuration<a class="anchor" href="#hibernate-orm-configuration" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Property</th>
+<th>Default</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>quarkus.hibernate-orm.database.generation</code></td>
+<td><code>none</code></td>
+<td>Schema managed exclusively by Flyway — Hibernate must not touch DDL</td>
+</tr>
+<tr>
+<td><code>quarkus.hibernate-orm.log.sql</code></td>
+<td><code>false</code></td>
+<td>SQL statement logging (enable temporarily for debugging)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="local-development-setup">Local Development Setup<a class="anchor" href="#local-development-setup" aria-label="Link to this section">#</a></h2>
+<h3 id="option-1-quarkus-dev-services-recommended--zero-config">Option 1: Quarkus Dev Services (Recommended — Zero Config)<a class="anchor" href="#option-1-quarkus-dev-services-recommended--zero-config" aria-label="Link to this section">#</a></h3>
+<p><strong>No database setup required.</strong> When you run <code>./mvnw quarkus:dev</code>, Quarkus Dev Services automatically:</p>
+<ol>
+<li>Pulls <code>pgvector/pgvector:pg17</code> from Docker Hub (cached after first pull)</li>
+<li>Starts a temporary PostgreSQL 17 container with the <code>vector</code> extension pre-installed</li>
+<li>Runs <a href="https://github.com/shekhar316/causa-backend/blob/causa-web/src/main/resources/db/dev-init.sql" class="ext" target="_blank" rel="noopener noreferrer"><code>src/main/resources/db/dev-init.sql</code></a> (<code>CREATE EXTENSION IF NOT EXISTS vector</code>)</li>
+<li>Runs Flyway migrations against it</li>
+<li>Tears the container down on <code>Ctrl+C</code></li>
+</ol>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># That&#x27;s it — just run:</span>
+./mvnw quarkus:dev</code></pre></div>
+<p>Dev Services container credentials (wired automatically — no <code>.env</code> needed):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Database</td>
+<td><code>iri-db</code></td>
+</tr>
+<tr>
+<td>Username</td>
+<td><code>causa_dev</code></td>
+</tr>
+<tr>
+<td>Password</td>
+<td><code>dev_password</code></td>
+</tr>
+<tr>
+<td>Port</td>
+<td>Randomly assigned by Testcontainers; Quarkus wires it automatically</td>
+</tr>
+</tbody></table></div>
+<p><strong>Data persistence per session:</strong></p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Action</th>
+<th>Container</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Hot reload (file save)</td>
+<td>✅ Keeps running</td>
+<td>✅ Persisted</td>
+</tr>
+<tr>
+<td><code>s</code> restart (dev console)</td>
+<td>✅ Keeps running</td>
+<td>✅ Persisted</td>
+</tr>
+<tr>
+<td><code>Ctrl+C</code> → <code>./mvnw quarkus:dev</code></td>
+<td>New container started</td>
+<td>❌ Wiped (Flyway re-runs migrations)</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p><strong>Why <code>pgvector/pgvector:pg17</code> and not the production image?</strong>
+The production image (<code>quay.io/rh-ee-shesaxen/postgres-pgvector:17</code>) is built on the CloudNativePG base which bakes CNPG-specific CMD flags (<code>--max_prepared_transactions=100</code>) into the container. Testcontainers launches the container directly without the CNPG operator, causing an OCI runtime crash. <code>pgvector/pgvector:pg17</code> is the correct standalone image — same Postgres 17 version, same <code>vector</code> extension, no CNPG dependency.</p>
+</blockquote>
+<h3 id="option-2-docker-postgresql-manual">Option 2: Docker PostgreSQL (Manual)<a class="anchor" href="#option-2-docker-postgresql-manual" aria-label="Link to this section">#</a></h3>
+<p>Use this if you want full control over the database container or need data to persist across <code>Ctrl+C</code> restarts.</p>
+<p>Start PostgreSQL 17 with pgvector using Docker:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">docker run -d \
+  --name causa-postgres \
+  -e POSTGRES_USER=causa_backend \
+  -e POSTGRES_PASSWORD=dev_password \
+  -e POSTGRES_DB=diagnostics-tool-db \
+  -p 5432:5432 \
+  pgvector/pgvector:pg17</code></pre></div>
+<p>Then initialise the vector extension:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">docker <span class="hljs-built_in">exec</span> causa-postgres psql -U causa_backend -d diagnostics-tool-db \
+  -c <span class="hljs-string">&quot;CREATE EXTENSION IF NOT EXISTS vector;&quot;</span></code></pre></div>
+<p>Set environment variables:
+The <code>application.yml</code> defaults to the Kubernetes service URL. For local development, override with environment variables:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> CAUSA_DB_URL=<span class="hljs-string">&quot;jdbc:postgresql://localhost:5432/diagnostics-tool-db&quot;</span>
+<span class="hljs-built_in">export</span> CAUSA_DB_USERNAME=<span class="hljs-string">&quot;causa_backend&quot;</span>
+<span class="hljs-built_in">export</span> CAUSA_DB_PASSWORD=<span class="hljs-string">&quot;dev_password&quot;</span></code></pre></div>
+<p><strong>Note:</strong> For LLM features, also export <code>VERTEX_PROJECT_ID=&lt;your-gcp-project-id&gt;</code> before starting.</p>
+<p>Start Quarkus dev mode:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">./mvnw quarkus:dev</code></pre></div>
+<h3 id="verify-connection">Verify Connection<a class="anchor" href="#verify-connection" aria-label="Link to this section">#</a></h3>
+<p>Check the startup logs for:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">Verifying database connection on startup | database=&quot;agroal&quot;
+Database connection pool initialized successfully | dbKind=&quot;postgresql&quot;, pool=&quot;agroal&quot;</code></pre></div>
+<p>Check the health endpoint:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">curl http://localhost:8080/q/health/ready</code></pre></div>
+<hr>
+<h2 id="kubernetes-deployment">Kubernetes Deployment<a class="anchor" href="#kubernetes-deployment" aria-label="Link to this section">#</a></h2>
+<h3 id="connection-details">Connection Details<a class="anchor" href="#connection-details" aria-label="Link to this section">#</a></h3>
+<p>The application connects to PostgreSQL deployed via CloudNativePG operator:</p>
+<ul>
+<li><strong>Host:</strong> <code>diagnostics-tool-db-rw.diagnostics-tool.svc.cluster.local</code></li>
+<li><strong>Port:</strong> <code>5432</code></li>
+<li><strong>Database:</strong> <code>diagnostics-tool-db</code></li>
+<li><strong>User:</strong> <code>causa_backend</code></li>
+<li><strong>Password:</strong> Injected from Kubernetes secret <code>diagnostics-tool-db-app</code></li>
+</ul>
+<h3 id="configuration-sources">Configuration Sources<a class="anchor" href="#configuration-sources" aria-label="Link to this section">#</a></h3>
+<p><strong>ConfigMap:</strong> <code>deployment/kubernetes/base/configmap.yaml</code></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">data:</span>
+  <span class="hljs-attr">CAUSA_DB_URL:</span> <span class="hljs-string">&quot;jdbc:postgresql://diagnostics-tool-db-rw.diagnostics-tool.svc.cluster.local:5432/diagnostics-tool-db&quot;</span></code></pre></div>
+<p><strong>Deployment:</strong> <code>deployment/kubernetes/base/deployment.yaml</code></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">env:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">CAUSA_DB_URL</span>
+    <span class="hljs-attr">valueFrom:</span>
+      <span class="hljs-attr">configMapKeyRef:</span>
+        <span class="hljs-attr">name:</span> <span class="hljs-string">causa-config</span>
+        <span class="hljs-attr">key:</span> <span class="hljs-string">CAUSA_DB_URL</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">CAUSA_DB_USERNAME</span>
+    <span class="hljs-attr">valueFrom:</span>
+      <span class="hljs-attr">secretKeyRef:</span>
+        <span class="hljs-attr">name:</span> <span class="hljs-string">diagnostics-tool-db-app</span>
+        <span class="hljs-attr">key:</span> <span class="hljs-string">username</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">CAUSA_DB_PASSWORD</span>
+    <span class="hljs-attr">valueFrom:</span>
+      <span class="hljs-attr">secretKeyRef:</span>
+        <span class="hljs-attr">name:</span> <span class="hljs-string">diagnostics-tool-db-app</span>
+        <span class="hljs-attr">key:</span> <span class="hljs-string">password</span></code></pre></div>
+<hr>
+<h2 id="embedding-strategy">Embedding Strategy<a class="anchor" href="#embedding-strategy" aria-label="Link to this section">#</a></h2>
+<p><strong>Embeddings use native SQL and LangChain4J, NOT Hibernate ORM.</strong></p>
+<h3 id="why-separate">Why Separate?<a class="anchor" href="#why-separate" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Vector operations (<code>INSERT</code>, <code>&lt;-&gt;</code> cosine similarity) are performance-critical</li>
+<li>LangChain4J has built-in pgvector integration via JDBC</li>
+<li>Bypassing ORM avoids unnecessary object mapping overhead</li>
+</ul>
+<h3 id="both-approaches-share-the-same-connection-pool">Both Approaches Share the Same Connection Pool<a class="anchor" href="#both-approaches-share-the-same-connection-pool" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">┌─────────────────────────────┐
+│   Agroal Connection Pool    │
+│     (min: 2, max: 10)        │
+└──────────┬──────────┬────────┘
+           │          │
+    ┌──────▼──────┐   │
+    │  Hibernate  │   │
+    │  (CRUD)     │   │
+    └─────────────┘   │
+                      │
+              ┌───────▼─────────┐
+              │  Native SQL /   │
+              │  LangChain4J    │
+              │  (Embeddings)   │
+              └─────────────────┘</code></pre></div>
+<p><strong>Result:</strong> No wasted resources, no performance impact. Panache handles CRUD, native SQL handles vectors.</p>
+<hr>
+<h2 id="connection-pool-tuning">Connection Pool Tuning<a class="anchor" href="#connection-pool-tuning" aria-label="Link to this section">#</a></h2>
+<h3 id="default-settings-single-pod">Default Settings (Single Pod)<a class="anchor" href="#default-settings-single-pod" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">min-size:</span> <span class="hljs-number">2</span>        <span class="hljs-comment"># Keep 2 warm connections</span>
+<span class="hljs-attr">max-size:</span> <span class="hljs-number">10</span>       <span class="hljs-comment"># Up to 10 concurrent connections</span>
+<span class="hljs-attr">idle-removal:</span> <span class="hljs-string">PT2M</span> <span class="hljs-comment"># Remove idle connections after 2 minutes</span>
+<span class="hljs-attr">max-lifetime:</span> <span class="hljs-string">PT10M</span> <span class="hljs-comment"># Recycle connections after 10 minutes</span></code></pre></div>
+<hr>
+<h2 id="profile-based-configuration">Profile-Based Configuration<a class="anchor" href="#profile-based-configuration" aria-label="Link to this section">#</a></h2>
+<p>The database URL is split across Quarkus profiles so Dev Services activates cleanly in development without polluting production config:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Activated by</th>
+<th>URL behaviour</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>%dev</code></td>
+<td><code>./mvnw quarkus:dev</code></td>
+<td>No <code>jdbc.url</code> set → Dev Services starts <code>pgvector/pgvector:pg17</code> automatically</td>
+</tr>
+<tr>
+<td><code>%prod</code></td>
+<td><code>java -jar</code> / <code>docker run</code></td>
+<td><code>${CAUSA_DB_URL:jdbc:postgresql://iri-db-rw:5432/iri-db}</code> (override via env var)</td>
+</tr>
+</tbody></table></div>
+<p>The base config block contains only shared pool tuning (min/max size, timeouts, validation). Credentials and URL live exclusively in their respective profile.</p>
+<hr>
+<h2 id="references">References<a class="anchor" href="#references" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="https://quarkus.io/guides/datasource" class="ext" target="_blank" rel="noopener noreferrer">Quarkus Datasource Guide</a></li>
+<li><a href="https://quarkus.io/guides/dev-services" class="ext" target="_blank" rel="noopener noreferrer">Quarkus Dev Services</a></li>
+<li><a href="https://quarkus.io/guides/hibernate-orm-panache" class="ext" target="_blank" rel="noopener noreferrer">Quarkus Hibernate ORM with Panache</a></li>
+<li><a href="https://agroal.github.io/" class="ext" target="_blank" rel="noopener noreferrer">Agroal Connection Pool</a></li>
+<li><a href="https://hub.docker.com/r/pgvector/pgvector" class="ext" target="_blank" rel="noopener noreferrer">pgvector/pgvector Docker Hub</a></li>
+</ul>
+
+    </div>
+    <div class="pager"><a class="prev" href="build.html"><span>Previous</span>Building and Pushing Docker Images</a><a class="next" href="getting-started.html"><span>Next</span>Getting Started - Development Guide</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#table-of-contents">Table of Contents</a></li><li class="d2"><a href="#overview">Overview</a></li><li class="d3"><a href="#why-agroal">Why Agroal?</a></li><li class="d3"><a href="#why-hibernate-orm--panache-blocking">Why Hibernate ORM + Panache (Blocking)?</a></li><li class="d2"><a href="#schema-and-migrations">Schema and migrations</a></li><li class="d3"><a href="#v1--baseline-schema">V1 — baseline schema</a></li><li class="d3"><a href="#v2--settings-api--diagnostics-evidence">V2 — Settings API + diagnostics evidence</a></li><li class="d2"><a href="#connection-pool-agroal">Connection Pool (Agroal)</a></li><li class="d3"><a href="#connection-lifecycle">Connection Lifecycle</a></li><li class="d3"><a href="#databaseconnectionservice">DatabaseConnectionService</a></li><li class="d2"><a href="#orm-layer-hibernate--panache">ORM Layer (Hibernate + Panache)</a></li><li class="d3"><a href="#base-entity">Base Entity</a></li><li class="d3"><a href="#example-entity-systemhealthhistoryentity">Example Entity: SystemHealthHistoryEntity</a></li><li class="d3"><a href="#panache-repository-pattern">Panache Repository Pattern</a></li><li class="d2"><a href="#configuration-reference">Configuration Reference</a></li><li class="d3"><a href="#datasource-configuration">Datasource Configuration</a></li><li class="d3"><a href="#connection-pool-configuration">Connection Pool Configuration</a></li><li class="d3"><a href="#hibernate-orm-configuration">Hibernate ORM Configuration</a></li><li class="d2"><a href="#local-development-setup">Local Development Setup</a></li><li class="d3"><a href="#option-1-quarkus-dev-services-recommended--zero-config">Option 1: Quarkus Dev Services (Recommended — Zero Config)</a></li><li class="d3"><a href="#option-2-docker-postgresql-manual">Option 2: Docker PostgreSQL (Manual)</a></li><li class="d3"><a href="#verify-connection">Verify Connection</a></li><li class="d2"><a href="#kubernetes-deployment">Kubernetes Deployment</a></li><li class="d3"><a href="#connection-details">Connection Details</a></li><li class="d3"><a href="#configuration-sources">Configuration Sources</a></li><li class="d2"><a href="#embedding-strategy">Embedding Strategy</a></li><li class="d3"><a href="#why-separate">Why Separate?</a></li><li class="d3"><a href="#both-approaches-share-the-same-connection-pool">Both Approaches Share the Same Connection Pool</a></li><li class="d2"><a href="#connection-pool-tuning">Connection Pool Tuning</a></li><li class="d3"><a href="#default-settings-single-pod">Default Settings (Single Pod)</a></li><li class="d2"><a href="#profile-based-configuration">Profile-Based Configuration</a></li><li class="d2"><a href="#references">References</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../index.html#how">How it works</a></li>
+        <li><a href="../../index.html#demo">RCA simulator</a></li>
+        <li><a href="../../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../../index.html#integrations">Integrations</a></li>
+        <li><a href="../../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../../docs/index.html">All documentation</a></li>
+        <li><a href="../../docs/api/index.html">API reference</a></li>
+        <li><a href="../../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="../../assets/js/docs.js"></script>
+</body>
+</html>

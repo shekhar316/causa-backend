@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubernetes Deployment Guide · Causa</title>
+<meta name="description" content="This directory contains Kubernetes manifests for deploying Causa Backend using Kustomize.">
+<meta name="site-root" content="../../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="Kubernetes Deployment Guide · Causa">
+<meta property="og:description" content="This directory contains Kubernetes manifests for deploying Causa Backend using Kustomize.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/deployment/deployment.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/deployment/deployment.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../../index.html#how">Product</a>
+      <a href="../../index.html#demo">Simulator</a>
+      <a href="../../index.html#compare">Compare</a>
+      <a href="../../docs/getting-started.html">Getting started</a>
+      <a href="../../docs/index.html" aria-current="page">Docs</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="../getting-started.html">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="../architecture/alert-module.html">Alert Module Architecture</a></li>
+<li><a href="../architecture/causa_scaffolding_structure.html">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="../architecture/llm-module.html">LLM Module Architecture</a></li>
+<li><a href="../architecture/rca-generation-flow.html">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="../api/index.html">API Documentation</a></li>
+<li><a href="../api/alerts-api.html">Alerts API</a></li>
+<li><a href="../api/configs-api.html">Configs API</a></li>
+<li><a href="../api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="../api/health-checks.html">Health Checks</a></li>
+<li><a href="../api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="../tunables/index.html">Tunables — Configuration Reference</a></li>
+<li><a href="../tunables/alerts.html">Alert Tunables</a></li>
+<li><a href="../tunables/app.html">App Tunables</a></li>
+<li><a href="../tunables/llm.html">LLM Tunables</a></li>
+<li><a href="../tunables/mcp.html">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="../llm/bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="../llm/llm-config-options.html">LLM Configuration Options</a></li>
+<li><a href="../llm/skills-integration.html">Skills Integration</a></li>
+<li><a href="../llm/vertex-ai-non-production-guide.html">Vertex AI Development Guide</a></li>
+<li><a href="../llm/vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="../skills/causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="../skills/SKILL.html">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="deployment.html" aria-current="page">Kubernetes Deployment Guide</a></li>
+<li><a href="kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="postgres.html">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="../development/build.html">Building and Pushing Docker Images</a></li>
+<li><a href="../development/database.html">Database Setup and Configuration</a></li>
+<li><a href="../development/getting-started.html">Getting Started - Development Guide</a></li>
+<li><a href="../development/logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="../tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="../downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="../downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>Deployment</span></nav>
+    <div class="prose">
+      <h1>Kubernetes Deployment Guide</h1>
+      <div class="doc-meta"><span>Updated 2026-09-30</span><span>Source: <code>docs/deployment/deployment.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/docs/deployment/deployment.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <p>This directory contains Kubernetes manifests for deploying Causa Backend using Kustomize.</p>
+<h2 id="directory-structure">Directory Structure<a class="anchor" href="#directory-structure" aria-label="Link to this section">#</a></h2>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">deployment/kubernetes/
+├── base/                    # Base Kubernetes resources
+│   ├── deployment.yaml      # Main application deployment
+│   ├── service.yaml         # ClusterIP service
+│   ├── configmap.yaml       # Configuration
+│   ├── serviceaccount.yaml  # Service account
+│   ├── namespace.yaml       # Base namespace
+│   ├── kustomization.yaml   # Base kustomization
+│   └── mcp-config/          # MCP server configuration (JSON)
+│       ├── mcp-cluster-default.json    # Cluster profile (K8s, Kruize, Cryostat)
+│       ├── mcp-developer-default.json  # Developer profile (K8s, Kruize, Quarkus, Async Profiler)
+│       └── mcp-vm-default.json         # VM profile (JMX, Filesystem)
+│
+└── overlays/
+    ├── kind/                # Kind (local) environment
+    │   ├── configmap-patch.yaml
+    │   ├── ingress.yaml     # NGINX Ingress
+    │   └── kustomization.yaml
+    │
+    └── openshift/           # OpenShift environment
+        ├── configmap-patch.yaml
+        ├── deployment-patch.yaml  # Security contexts
+        ├── route.yaml       # OpenShift Route
+        └── kustomization.yaml</code></pre></div>
+<h2 id="prerequisites">Prerequisites<a class="anchor" href="#prerequisites" aria-label="Link to this section">#</a></h2>
+<h3 id="for-all-deployments">For All Deployments<a class="anchor" href="#for-all-deployments" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>kubectl</code> CLI installed</li>
+<li><code>kustomize</code> installed (or kubectl 1.14+)</li>
+<li>Access to a Kubernetes cluster</li>
+</ul>
+<h3 id="for-kind-local-development">For Kind (Local Development)<a class="anchor" href="#for-kind-local-development" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><a href="https://kind.sigs.kubernetes.io/" class="ext" target="_blank" rel="noopener noreferrer">kind</a> installed</li>
+<li>For Vertex AI: <code>gcloud</code> CLI installed</li>
+</ul>
+<h3 id="for-openshift-production">For OpenShift (Production)<a class="anchor" href="#for-openshift-production" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><code>oc</code> CLI installed</li>
+<li>Access to an OpenShift cluster</li>
+<li>For Vertex AI: <code>gcloud</code> CLI installed</li>
+</ul>
+<h2 id="llm-setup-required-first">LLM Setup (Required First)<a class="anchor" href="#llm-setup-required-first" aria-label="Link to this section">#</a></h2>
+<p>Causa Backend requires LLM (Claude/ Ollama/ BoB) integration. You <strong>must</strong> create secrets <strong>before</strong> deploying.</p>
+<p><strong>IMPORTANT:</strong> Secrets are managed <strong>separately</strong> from kustomize. Never add secrets to kustomization.yaml.</p>
+<p>Refer to <a href="kubernetes-secrets.html">Kubernetes Secrets Guide</a> for more details.</p>
+<hr>
+<h3 id="case-1-direct-anthropic-api-simplest">CASE 1: Direct Anthropic API (Simplest)<a class="anchor" href="#case-1-direct-anthropic-api-simplest" aria-label="Link to this section">#</a></h3>
+<h4 id="step-1-create-secret">Step 1: Create Secret<a class="anchor" href="#step-1-create-secret" aria-label="Link to this section">#</a></h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Recommended: Create secret directly with kubectl</span>
+kubectl create secret generic causa-llm-secrets \
+  --from-literal=LLM_API_KEY=sk-ant-api03-xxxxxxxx \
+  -n diagnostics-tool</code></pre></div>
+<p><strong>Alternative:</strong> Use template from <code>deployment/kubernetes/secrets/secret.yaml</code></p>
+<h4 id="step-2-update-configmap">Step 2: Update ConfigMap<a class="anchor" href="#step-2-update-configmap" aria-label="Link to this section">#</a></h4>
+<p>Edit <code>deployment/kubernetes/base/configmap.yaml</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">data:</span>
+  <span class="hljs-attr">LLM_PROVIDER:</span> <span class="hljs-string">&quot;anthropic&quot;</span>
+  <span class="hljs-attr">LLM_MODEL_NAME:</span> <span class="hljs-string">&quot;claude-sonnet-4-6&quot;</span></code></pre></div>
+<p><strong>Done!</strong> Proceed to deployment steps below.</p>
+<hr>
+<h3 id="case-2-claude-via-google-vertex-ai">CASE 2: Claude via Google Vertex AI<a class="anchor" href="#case-2-claude-via-google-vertex-ai" aria-label="Link to this section">#</a></h3>
+<p>⚠️ <strong>IMPORTANT: Vertex AI requires a specific deployment order!</strong></p>
+<h4 id="automated-setup-recommended">Automated Setup (Recommended)<a class="anchor" href="#automated-setup-recommended" aria-label="Link to this section">#</a></h4>
+<p><strong>Generate Configuration</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">./scripts/llm/setup-vertex-ai.sh --<span class="hljs-built_in">env</span> [kind|openshift] --project YOUR_GCP_PROJECT_ID</code></pre></div>
+<p>This generates deployment files in <code>deployment/kubernetes/vertex-ai/generated/</code></p>
+<p><strong>See detailed guides:</strong></p>
+<ul>
+<li><strong>Development/POC:</strong> <a href="../llm/vertex-ai-non-production-guide.html">Vertex AI Non-Production Guide</a></li>
+<li><strong>Production:</strong> <a href="../llm/vertex-ai-production-guide.html">Vertex AI Production Guide</a></li>
+</ul>
+<h4 id="manual-setup">Manual Setup<a class="anchor" href="#manual-setup" aria-label="Link to this section">#</a></h4>
+<p><strong>For Development (Local/KIND/OpenShift):</strong> See <a href="../llm/vertex-ai-non-production-guide.html">Vertex AI Non-Production Guide</a>
+<strong>For Production:</strong> See <a href="../llm/vertex-ai-production-guide.html">Vertex AI Production Guide</a></p>
+<hr>
+<h3 id="secret-templates">Secret Templates<a class="anchor" href="#secret-templates" aria-label="Link to this section">#</a></h3>
+<p>A template file with placeholders is available in <code>deployment/kubernetes/secrets/</code>:</p>
+<ul>
+<li><a href="../../deployment/kubernetes/secrets/secret.yaml">secret.yaml</a> - LLM API key template</li>
+</ul>
+<p><strong>For Vertex AI:</strong> Use the automated setup script instead:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">./scripts/llm/setup-vertex-ai.sh --<span class="hljs-built_in">env</span> [<span class="hljs-built_in">local</span>|kind|openshift] --project &lt;GCP_PROJECT_ID&gt;</code></pre></div>
+<p><strong>See:</strong></p>
+<ul>
+<li><a href="kubernetes-secrets.html">Kubernetes Secrets Guide</a> for Anthropic secrets</li>
+</ul>
+<hr>
+<h2 id="quick-start-deployment">Quick Start Deployment<a class="anchor" href="#quick-start-deployment" aria-label="Link to this section">#</a></h2>
+<h3 id="1-deploy-to-kind-local-development">1. Deploy to Kind (Local Development)<a class="anchor" href="#1-deploy-to-kind-local-development" aria-label="Link to this section">#</a></h3>
+<h4 id="create-kind-cluster-if-needed">Create Kind Cluster (if needed)<a class="anchor" href="#create-kind-cluster-if-needed" aria-label="Link to this section">#</a></h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Create simple KIND cluster (no ingress needed)</span>
+kind create cluster --name causa-dev
+
+<span class="hljs-comment"># Verify cluster</span>
+kubectl cluster-info --context kind-causa-dev</code></pre></div>
+<h4 id="deploy-causa">Deploy Causa<a class="anchor" href="#deploy-causa" aria-label="Link to this section">#</a></h4>
+<p><strong>If using Vertex AI:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Use the generated apply script</span>
+<span class="hljs-built_in">cd</span> deployment/kubernetes/vertex-ai/generated
+./apply.sh
+
+<span class="hljs-comment"># This handles the correct deployment order automatically</span>
+
+
+<span class="hljs-string">&quot;OR&quot;</span>
+
+
+<span class="hljs-comment"># 1. Deploy base deployment FIRST (if not already deployed)</span>
+kubectl apply -k deployment/kubernetes/overlays/kind  <span class="hljs-comment"># or overlays/openshift</span>
+
+<span class="hljs-comment"># 2. Apply ADC secrets</span>
+<span class="hljs-built_in">cd</span> deployment/kubernetes/vertex-ai/generated
+kubectl apply -f causa-llm-secrets.yaml
+kubectl apply -f gcp-adc-credentials.yaml
+
+<span class="hljs-comment"># 3. Patch deployment to mount secrets</span>
+kubectl patch deployment causa-backend -n diagnostics-tool \
+  --patch-file deployment-adc-patch.yaml
+
+<span class="hljs-comment"># 4. Restart deployment to pick up changes</span>
+kubectl rollout restart deployment/causa-backend -n diagnostics-tool
+kubectl rollout status deployment/causa-backend -n diagnostics-tool
+
+</code></pre></div>
+<p><strong>If using Anthropic Direct API:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># IMPORTANT: Create secrets first (see LLM Setup above)</span>
+
+<span class="hljs-comment"># From repository root</span>
+kubectl apply -k deployment/kubernetes/overlays/kind
+
+<span class="hljs-comment"># Verify deployment</span>
+kubectl get all -n diagnostics-tool
+
+<span class="hljs-comment"># Check logs</span>
+kubectl logs -n diagnostics-tool -l app.kubernetes.io/name=causa-backend -f</code></pre></div>
+<h4 id="access-application">Access Application<a class="anchor" href="#access-application" aria-label="Link to this section">#</a></h4>
+<p><strong>Using Port-Forward:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Forward service port to localhost</span>
+kubectl port-forward -n diagnostics-tool svc/causa-backend 8080:8080
+
+<span class="hljs-comment"># In another terminal, access endpoints</span>
+curl http://localhost:8080/q/health/live
+curl http://localhost:8080/q/health/ready
+
+<span class="hljs-comment"># Check LLM health specifically</span>
+curl http://localhost:8080/q/health/ready | jq <span class="hljs-string">&#x27;.checks[] | select(.name==&quot;llm&quot;)&#x27;</span></code></pre></div>
+<p><strong>Keep port-forward running in background:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Run in background</span>
+kubectl port-forward -n diagnostics-tool svc/causa-backend 8080:8080 &amp;
+
+<span class="hljs-comment"># Stop later with: fg then Ctrl+C</span></code></pre></div>
+<h3 id="2-deploy-to-openshift">2. Deploy to OpenShift<a class="anchor" href="#2-deploy-to-openshift" aria-label="Link to this section">#</a></h3>
+<h4 id="login-to-openshift">Login to OpenShift<a class="anchor" href="#login-to-openshift" aria-label="Link to this section">#</a></h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">oc login --server=https://api.your-cluster.com:6443</code></pre></div>
+<h4 id="deploy-causa-1">Deploy Causa<a class="anchor" href="#deploy-causa-1" aria-label="Link to this section">#</a></h4>
+<p><strong>If using Vertex AI:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Use the generated apply script</span>
+<span class="hljs-built_in">cd</span> deployment/kubernetes/vertex-ai/generated
+./apply.sh
+
+<span class="hljs-comment"># This handles the correct deployment order automatically</span>
+
+
+<span class="hljs-string">&quot;OR&quot;</span>
+
+
+<span class="hljs-comment"># 1. Deploy base deployment FIRST (if not already deployed)</span>
+kubectl apply -k deployment/kubernetes/overlays/openshift  <span class="hljs-comment"># or overlays/openshift</span>
+
+<span class="hljs-comment"># 2. Apply ADC secrets</span>
+<span class="hljs-built_in">cd</span> deployment/kubernetes/vertex-ai/generated
+kubectl apply -f causa-llm-secrets.yaml
+kubectl apply -f gcp-adc-credentials.yaml
+
+<span class="hljs-comment"># 3. Patch deployment to mount secrets</span>
+kubectl patch deployment causa-backend -n diagnostics-tool \
+  --patch-file deployment-adc-patch.yaml
+
+<span class="hljs-comment"># 4. Restart deployment to pick up changes</span>
+kubectl rollout restart deployment/causa-backend -n diagnostics-tool
+kubectl rollout status deployment/causa-backend -n diagnostics-tool
+
+</code></pre></div>
+<p><strong>If using Anthropic Direct API:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># IMPORTANT: Create secrets first (see LLM Setup above)</span>
+
+<span class="hljs-comment"># From repository root</span>
+oc apply -k deployment/kubernetes/overlays/openshift
+
+<span class="hljs-comment"># Verify deployment</span>
+oc get all -n diagnostics-tool
+
+<span class="hljs-comment"># Check logs</span>
+oc logs -n diagnostics-tool -l app.kubernetes.io/name=causa-backend -f
+
+<span class="hljs-comment"># Get route URL</span>
+oc get route -n diagnostics-tool ocp-causa-backend -o jsonpath=<span class="hljs-string">&#x27;{.spec.host}&#x27;</span></code></pre></div>
+<h4 id="access-application-1">Access Application<a class="anchor" href="#access-application-1" aria-label="Link to this section">#</a></h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Get the route</span>
+ROUTE_URL=$(oc get route -n diagnostics-tool ocp-causa-backend -o jsonpath=<span class="hljs-string">&#x27;{.spec.host}&#x27;</span>)
+
+<span class="hljs-comment"># Access endpoints (HTTPS)</span>
+curl https://<span class="hljs-variable">$ROUTE_URL</span>/q/health/live
+curl https://<span class="hljs-variable">$ROUTE_URL</span>/q/health/ready</code></pre></div>
+<h2 id="configuration">Configuration<a class="anchor" href="#configuration" aria-label="Link to this section">#</a></h2>
+<p>All configuration is managed via ConfigMaps and can be customized per environment.</p>
+<h3 id="base-configuration-all-environments">Base Configuration (all environments)<a class="anchor" href="#base-configuration-all-environments" aria-label="Link to this section">#</a></h3>
+<p>Edit <code>deployment/kubernetes/base/configmap.yaml</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">data:</span>
+  <span class="hljs-attr">CAUSA_PORT:</span> <span class="hljs-string">&quot;8080&quot;</span>
+  <span class="hljs-attr">CAUSA_LOG_LEVEL:</span> <span class="hljs-string">&quot;INFO&quot;</span></code></pre></div>
+<h3 id="kind-specific-configuration">Kind-Specific Configuration<a class="anchor" href="#kind-specific-configuration" aria-label="Link to this section">#</a></h3>
+<p>Edit <code>deployment/kubernetes/overlays/kind/configmap-patch.yaml</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">data:</span>
+  <span class="hljs-attr">CAUSA_LOG_LEVEL:</span> <span class="hljs-string">&quot;DEBUG&quot;</span>  <span class="hljs-comment"># More verbose for local dev</span>
+  <span class="hljs-attr">CLUSTER_TYPE:</span> <span class="hljs-string">&quot;kind&quot;</span></code></pre></div>
+<h3 id="openshift-specific-configuration">OpenShift-Specific Configuration<a class="anchor" href="#openshift-specific-configuration" aria-label="Link to this section">#</a></h3>
+<p>Edit <code>deployment/kubernetes/overlays/openshift/configmap-patch.yaml</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">data:</span>
+  <span class="hljs-attr">CAUSA_LOG_LEVEL:</span> <span class="hljs-string">&quot;INFO&quot;</span>
+  <span class="hljs-attr">CLUSTER_TYPE:</span> <span class="hljs-string">&quot;openshift&quot;</span></code></pre></div>
+<h2 id="environment-variables">Environment Variables<a class="anchor" href="#environment-variables" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Description</th>
+<th>Default</th>
+<th>Kind</th>
+<th>OpenShift</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>CAUSA_PORT</code></td>
+<td>HTTP port</td>
+<td><code>8080</code></td>
+<td><code>8080</code></td>
+<td><code>8080</code></td>
+</tr>
+<tr>
+<td><code>CAUSA_LOG_LEVEL</code></td>
+<td>Log level</td>
+<td><code>INFO</code></td>
+<td><code>DEBUG</code></td>
+<td><code>INFO</code></td>
+</tr>
+<tr>
+<td><code>CAUSA_SWAGGER_UI_PATH</code></td>
+<td>Swagger UI path</td>
+<td><code>/swagger-ui</code></td>
+<td><code>/swagger-ui</code></td>
+<td><code>/swagger-ui</code></td>
+</tr>
+<tr>
+<td><code>CLUSTER_TYPE</code></td>
+<td>Cluster type</td>
+<td>-</td>
+<td><code>kind</code></td>
+<td><code>openshift</code></td>
+</tr>
+<tr>
+<td><code>MCP_CONFIG_FILE</code></td>
+<td>Path to <code>mcp.json</code> config file</td>
+<td><code>mcp-cluster-default.json</code></td>
+<td>Profile-dependent</td>
+<td>Profile-dependent</td>
+</tr>
+</tbody></table></div>
+<h2 id="customization">Customization<a class="anchor" href="#customization" aria-label="Link to this section">#</a></h2>
+<h3 id="change-image-tag">Change Image Tag<a class="anchor" href="#change-image-tag" aria-label="Link to this section">#</a></h3>
+<h4 id="for-kind">For Kind<a class="anchor" href="#for-kind" aria-label="Link to this section">#</a></h4>
+<p>Edit <code>deployment/kubernetes/overlays/kind/kustomization.yaml</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">images:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">quay.io/rh-ee-shesaxen/causa-backend</span>
+    <span class="hljs-attr">newTag:</span> <span class="hljs-string">v1.0.0</span>  <span class="hljs-comment"># Change this</span></code></pre></div>
+<h4 id="for-openshift">For OpenShift<a class="anchor" href="#for-openshift" aria-label="Link to this section">#</a></h4>
+<p>Edit <code>deployment/kubernetes/overlays/openshift/kustomization.yaml</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">images:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">quay.io/rh-ee-shesaxen/causa-backend</span>
+    <span class="hljs-attr">newTag:</span> <span class="hljs-string">v1.0.0</span>  <span class="hljs-comment"># Change this</span></code></pre></div>
+<h3 id="change-replica-count">Change Replica Count<a class="anchor" href="#change-replica-count" aria-label="Link to this section">#</a></h3>
+<h4 id="for-kind-1">For Kind<a class="anchor" href="#for-kind-1" aria-label="Link to this section">#</a></h4>
+<p>Edit <code>deployment/kubernetes/overlays/kind/kustomization.yaml</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">replicas:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">causa-backend</span>
+    <span class="hljs-attr">count:</span> <span class="hljs-number">2</span>  <span class="hljs-comment"># Change this</span></code></pre></div>
+<h4 id="for-openshift-1">For OpenShift<a class="anchor" href="#for-openshift-1" aria-label="Link to this section">#</a></h4>
+<p>Edit <code>deployment/kubernetes/overlays/openshift/kustomization.yaml</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">replicas:</span>
+  <span class="hljs-bullet">-</span> <span class="hljs-attr">name:</span> <span class="hljs-string">causa-backend</span>
+    <span class="hljs-attr">count:</span> <span class="hljs-number">3</span>  <span class="hljs-comment"># Change this</span></code></pre></div>
+<h3 id="resource-limits">Resource Limits<a class="anchor" href="#resource-limits" aria-label="Link to this section">#</a></h3>
+<h4 id="for-kind-2">For Kind<a class="anchor" href="#for-kind-2" aria-label="Link to this section">#</a></h4>
+<p>Uses base resources (defined in <code>deployment/kubernetes/base/deployment.yaml</code>):</p>
+<ul>
+<li>Requests: 100m CPU, 256Mi memory</li>
+<li>Limits: 500m CPU, 512Mi memory</li>
+</ul>
+<h4 id="for-openshift-2">For OpenShift<a class="anchor" href="#for-openshift-2" aria-label="Link to this section">#</a></h4>
+<p>Override in <code>deployment/kubernetes/overlays/openshift/deployment-patch.yaml</code>:</p>
+<ul>
+<li>Requests: 200m CPU, 512Mi memory</li>
+<li>Limits: 1000m CPU, 1Gi memory</li>
+</ul>
+<h2 id="health-checks">Health Checks<a class="anchor" href="#health-checks" aria-label="Link to this section">#</a></h2>
+<p>The deployment includes two types of health probes:</p>
+<h3 id="liveness-probe">Liveness Probe<a class="anchor" href="#liveness-probe" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Path</strong>: <code>/q/health/live</code></li>
+<li><strong>Purpose</strong>: Determines if pod should be restarted</li>
+<li><strong>Initial Delay</strong>: 30s</li>
+<li><strong>Period</strong>: 10s</li>
+<li><strong>Timeout</strong>: 3s</li>
+<li><strong>Failure Threshold</strong>: 3</li>
+</ul>
+<h3 id="readiness-probe">Readiness Probe<a class="anchor" href="#readiness-probe" aria-label="Link to this section">#</a></h3>
+<ul>
+<li><strong>Path</strong>: <code>/q/health/ready</code></li>
+<li><strong>Purpose</strong>: Determines if pod should receive traffic</li>
+<li><strong>Initial Delay</strong>: 30s</li>
+<li><strong>Period</strong>: 5s</li>
+<li><strong>Timeout</strong>: 3s</li>
+<li><strong>Failure Threshold</strong>: 3</li>
+</ul>
+<h2 id="monitoring">Monitoring<a class="anchor" href="#monitoring" aria-label="Link to this section">#</a></h2>
+<h3 id="prometheus-metrics">Prometheus Metrics<a class="anchor" href="#prometheus-metrics" aria-label="Link to this section">#</a></h3>
+<p>Metrics are exposed at <code>/q/metrics</code> on port 8080.</p>
+<p>Pods are annotated for Prometheus auto-discovery:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">annotations:</span>
+  <span class="hljs-attr">prometheus.io/scrape:</span> <span class="hljs-string">&quot;true&quot;</span>
+  <span class="hljs-attr">prometheus.io/port:</span> <span class="hljs-string">&quot;8080&quot;</span>
+  <span class="hljs-attr">prometheus.io/path:</span> <span class="hljs-string">&quot;/q/metrics&quot;</span></code></pre></div>
+<h2 id="cleanup">Cleanup<a class="anchor" href="#cleanup" aria-label="Link to this section">#</a></h2>
+<h3 id="kind">Kind<a class="anchor" href="#kind" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Delete Causa</span>
+kubectl delete -k deployment/kubernetes/overlays/kind
+
+<span class="hljs-comment"># Delete entire cluster</span>
+kind delete cluster --name causa-dev</code></pre></div>
+<h3 id="openshift">OpenShift<a class="anchor" href="#openshift" aria-label="Link to this section">#</a></h3>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Delete Causa</span>
+oc delete -k deployment/kubernetes/overlays/openshift
+
+<span class="hljs-comment"># Or delete namespace (removes everything)</span>
+oc delete namespace diagnostics-tool</code></pre></div>
+<h2 id="advanced-usage">Advanced Usage<a class="anchor" href="#advanced-usage" aria-label="Link to this section">#</a></h2>
+<h3 id="dry-run-preview-changes">Dry Run (Preview Changes)<a class="anchor" href="#dry-run-preview-changes" aria-label="Link to this section">#</a></h3>
+<h4 id="kind-1">Kind<a class="anchor" href="#kind-1" aria-label="Link to this section">#</a></h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">kubectl kustomize deployment/kubernetes/overlays/kind</code></pre></div>
+<h4 id="openshift-1">OpenShift<a class="anchor" href="#openshift-1" aria-label="Link to this section">#</a></h4>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">oc kustomize deployment/kubernetes/overlays/openshift</code></pre></div>
+<h2 id="security">Security<a class="anchor" href="#security" aria-label="Link to this section">#</a></h2>
+<h3 id="kind-2">Kind<a class="anchor" href="#kind-2" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Uses default Kubernetes security context</li>
+<li>No specific security constraints</li>
+</ul>
+<h3 id="openshift-2">OpenShift<a class="anchor" href="#openshift-2" aria-label="Link to this section">#</a></h3>
+<ul>
+<li>Uses <code>restricted</code> SCC (Security Context Constraint)</li>
+<li><code>runAsNonRoot: true</code></li>
+<li>Drops all capabilities</li>
+<li><code>allowPrivilegeEscalation: false</code></li>
+<li>TLS termination at Route level</li>
+</ul>
+
+    </div>
+    <div class="pager"><a class="prev" href="../skills/SKILL.html"><span>Previous</span>Causa RCA Skill</a><a class="next" href="kubernetes-secrets.html"><span>Next</span>Kubernetes Secrets</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#directory-structure">Directory Structure</a></li><li class="d2"><a href="#prerequisites">Prerequisites</a></li><li class="d3"><a href="#for-all-deployments">For All Deployments</a></li><li class="d3"><a href="#for-kind-local-development">For Kind (Local Development)</a></li><li class="d3"><a href="#for-openshift-production">For OpenShift (Production)</a></li><li class="d2"><a href="#llm-setup-required-first">LLM Setup (Required First)</a></li><li class="d3"><a href="#case-1-direct-anthropic-api-simplest">CASE 1: Direct Anthropic API (Simplest)</a></li><li class="d3"><a href="#case-2-claude-via-google-vertex-ai">CASE 2: Claude via Google Vertex AI</a></li><li class="d3"><a href="#secret-templates">Secret Templates</a></li><li class="d2"><a href="#quick-start-deployment">Quick Start Deployment</a></li><li class="d3"><a href="#1-deploy-to-kind-local-development">1. Deploy to Kind (Local Development)</a></li><li class="d3"><a href="#2-deploy-to-openshift">2. Deploy to OpenShift</a></li><li class="d2"><a href="#configuration">Configuration</a></li><li class="d3"><a href="#base-configuration-all-environments">Base Configuration (all environments)</a></li><li class="d3"><a href="#kind-specific-configuration">Kind-Specific Configuration</a></li><li class="d3"><a href="#openshift-specific-configuration">OpenShift-Specific Configuration</a></li><li class="d2"><a href="#environment-variables">Environment Variables</a></li><li class="d2"><a href="#customization">Customization</a></li><li class="d3"><a href="#change-image-tag">Change Image Tag</a></li><li class="d3"><a href="#change-replica-count">Change Replica Count</a></li><li class="d3"><a href="#resource-limits">Resource Limits</a></li><li class="d2"><a href="#health-checks">Health Checks</a></li><li class="d3"><a href="#liveness-probe">Liveness Probe</a></li><li class="d3"><a href="#readiness-probe">Readiness Probe</a></li><li class="d2"><a href="#monitoring">Monitoring</a></li><li class="d3"><a href="#prometheus-metrics">Prometheus Metrics</a></li><li class="d2"><a href="#cleanup">Cleanup</a></li><li class="d3"><a href="#kind">Kind</a></li><li class="d3"><a href="#openshift">OpenShift</a></li><li class="d2"><a href="#advanced-usage">Advanced Usage</a></li><li class="d3"><a href="#dry-run-preview-changes">Dry Run (Preview Changes)</a></li><li class="d2"><a href="#security">Security</a></li><li class="d3"><a href="#kind-2">Kind</a></li><li class="d3"><a href="#openshift-2">OpenShift</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../index.html#how">How it works</a></li>
+        <li><a href="../../index.html#demo">RCA simulator</a></li>
+        <li><a href="../../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../../index.html#integrations">Integrations</a></li>
+        <li><a href="../../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../../docs/index.html">All documentation</a></li>
+        <li><a href="../../docs/api/index.html">API reference</a></li>
+        <li><a href="../../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="../../assets/js/docs.js"></script>
+</body>
+</html>

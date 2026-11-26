@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Configuration Options · Causa</title>
+<meta name="description" content="Complete reference for configuring the LLM module in Causa Backend.">
+<meta name="site-root" content="../../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="LLM Configuration Options · Causa">
+<meta property="og:description" content="Complete reference for configuring the LLM module in Causa Backend.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/llm/llm-config-options.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/llm/llm-config-options.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../../index.html#how">Product</a>
+      <a href="../../index.html#demo">Simulator</a>
+      <a href="../../index.html#compare">Compare</a>
+      <a href="../../docs/getting-started.html">Getting started</a>
+      <a href="../../docs/index.html" aria-current="page">Docs</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="../getting-started.html">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="../architecture/alert-module.html">Alert Module Architecture</a></li>
+<li><a href="../architecture/causa_scaffolding_structure.html">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="../architecture/llm-module.html">LLM Module Architecture</a></li>
+<li><a href="../architecture/rca-generation-flow.html">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="../api/index.html">API Documentation</a></li>
+<li><a href="../api/alerts-api.html">Alerts API</a></li>
+<li><a href="../api/configs-api.html">Configs API</a></li>
+<li><a href="../api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="../api/health-checks.html">Health Checks</a></li>
+<li><a href="../api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="../tunables/index.html">Tunables — Configuration Reference</a></li>
+<li><a href="../tunables/alerts.html">Alert Tunables</a></li>
+<li><a href="../tunables/app.html">App Tunables</a></li>
+<li><a href="../tunables/llm.html">LLM Tunables</a></li>
+<li><a href="../tunables/mcp.html">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="llm-config-options.html" aria-current="page">LLM Configuration Options</a></li>
+<li><a href="skills-integration.html">Skills Integration</a></li>
+<li><a href="vertex-ai-non-production-guide.html">Vertex AI Development Guide</a></li>
+<li><a href="vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="../skills/causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="../skills/SKILL.html">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="../deployment/deployment.html">Kubernetes Deployment Guide</a></li>
+<li><a href="../deployment/kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="../deployment/postgres.html">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="../development/build.html">Building and Pushing Docker Images</a></li>
+<li><a href="../development/database.html">Database Setup and Configuration</a></li>
+<li><a href="../development/getting-started.html">Getting Started - Development Guide</a></li>
+<li><a href="../development/logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="../tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="../downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="../downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>LLM providers</span></nav>
+    <div class="prose">
+      <h1>LLM Configuration Options</h1>
+      <div class="doc-meta"><span>Updated 2026-10-15</span><span>Source: <code>docs/llm/llm-config-options.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/docs/llm/llm-config-options.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <p>Complete reference for configuring the LLM module in Causa Backend.</p>
+<hr>
+<h2 id="overview">Overview<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<p>LLM configuration is stored in the <code>llm_configs</code> database table and managed via the Configs API (<code>PUT /api/v1/configs/llm/{provider}</code>). One row per provider; only one row can be active at a time.</p>
+<p>Environment variables (<code>LLM_PROVIDER</code>, <code>LLM_API_KEY</code>, etc.) act as <strong>startup defaults</strong> — they seed the initial DB row if no row exists for a provider. Once a DB row exists, the DB value is authoritative and API updates take effect without a restart.</p>
+<p><strong>Runtime config chain:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">PUT /api/v1/configs/llm/{provider}  (DB-backed, live-reload via LISTEN/NOTIFY)
+    ↓ fallback if no DB row
+Environment Variables (LLM_*)  →  application.yml (causa.llm.*)
+    ↓
+LlmConfigCache.getActive()
+    ↓
+ChatModelFactory → LangChainPromptSender / BobShellPromptSender</code></pre></div>
+<p>See <a href="../tunables/llm.html">docs/tunables/llm.md</a> for the API-based workflow. The sections below document the equivalent environment variable names for deployment-time configuration.</p>
+<hr>
+<h2 id="provider-selection">Provider Selection<a class="anchor" href="#provider-selection" aria-label="Link to this section">#</a></h2>
+<h3 id="llm_provider"><code>LLM_PROVIDER</code><a class="anchor" href="#llm_provider" aria-label="Link to this section">#</a></h3>
+<p><strong>Description:</strong> The AI provider integration to use via LangChain4J.</p>
+<p><strong>Type:</strong> String (enum-like)</p>
+<p><strong>Default:</strong> <code>anthropic</code></p>
+<p><strong>Valid Values:</strong></p>
+<ul>
+<li><code>anthropic</code> — Claude via direct Anthropic API (<strong>✅ Implemented</strong>)</li>
+<li><code>vertex-ai-anthropic</code> — Claude via Google Cloud Vertex AI (<strong>✅ Implemented</strong>)</li>
+<li><code>bob</code> — IBM BOB Shell CLI (<strong>✅ Implemented</strong>)</li>
+<li><code>ibm-bob</code> — IBM Bob via OpenAI-compatible REST API (<strong>🚧 Planned</strong>)</li>
+<li><code>ollama</code> — Ollama local models (<strong>🚧 Planned</strong>)</li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> LLM_PROVIDER=vertex-ai-anthropic</code></pre></div>
+<p><strong>In ConfigMap:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">LLM_PROVIDER:</span> <span class="hljs-string">&quot;anthropic&quot;</span></code></pre></div>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>Case-insensitive (converted to lowercase in <code>ChatModelFactory</code>)</li>
+<li>Unsupported values throw <code>LLMException</code> at startup</li>
+<li>Determines which <code>ChatModel</code> implementation is created</li>
+</ul>
+<hr>
+<h2 id="model-configuration">Model Configuration<a class="anchor" href="#model-configuration" aria-label="Link to this section">#</a></h2>
+<h3 id="llm_model_name"><code>LLM_MODEL_NAME</code><a class="anchor" href="#llm_model_name" aria-label="Link to this section">#</a></h3>
+<p><strong>Description:</strong> The specific model version optimized for diagnostics.</p>
+<p><strong>Type:</strong> String</p>
+<p><strong>Default:</strong> <code>claude-sonnet-4-6</code></p>
+<p><strong>Note:</strong> The setup script (<code>scripts/llm/setup-vertex-ai.sh</code>) uses <code>claude-sonnet-4-6</code> as the default model.</p>
+<p><strong>Valid Values (Claude):</strong></p>
+<ul>
+<li><code>claude-sonnet-4-6</code> — Latest Sonnet 4.6 (recommended)</li>
+<li><code>claude-opus-4-6</code> — Opus 4.6 (highest quality, slower)</li>
+<li><code>claude-haiku-4-5</code> — Haiku 4.5 (fastest, lower cost)</li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> LLM_MODEL_NAME=claude-sonnet-4-5-20250514</code></pre></div>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>Model availability depends on provider (Vertex AI may have different names)</li>
+<li>Invalid model names cause runtime errors (400 Bad Request from API)</li>
+<li>Newer models may require dependency version upgrades</li>
+</ul>
+<hr>
+<h2 id="inference-parameters">Inference Parameters<a class="anchor" href="#inference-parameters" aria-label="Link to this section">#</a></h2>
+<h3 id="llm_temperature"><code>LLM_TEMPERATURE</code><a class="anchor" href="#llm_temperature" aria-label="Link to this section">#</a></h3>
+<p><strong>Description:</strong> Controls the randomness of the output. Set low for deterministic, factual diagnostics.</p>
+<p><strong>Type:</strong> Double (0.0 - 1.0)</p>
+<p><strong>Default:</strong> <code>0.1</code></p>
+<p><strong>Recommended Values:</strong></p>
+<ul>
+<li><code>0.0</code> — Deterministic (same input = same output)</li>
+<li><code>0.1</code> — Near-deterministic with slight variation (recommended for diagnostics)</li>
+<li><code>0.5</code> — Balanced creativity and consistency</li>
+<li><code>1.0</code> — Maximum randomness (not recommended for diagnostics)</li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> LLM_TEMPERATURE=0.1</code></pre></div>
+<hr>
+<h3 id="llm_max_tokens"><code>LLM_MAX_TOKENS</code><a class="anchor" href="#llm_max_tokens" aria-label="Link to this section">#</a></h3>
+<p><strong>Description:</strong> The maximum number of tokens generated in the response.</p>
+<p><strong>Type:</strong> Integer</p>
+<p><strong>Default:</strong> <code>4096</code></p>
+<p><strong>Valid Range:</strong> <code>1</code> - <code>200000</code> (model-dependent)</p>
+<p><strong>Model Limits (Claude):</strong></p>
+<ul>
+<li>Sonnet 4.6: 200,000 tokens</li>
+<li>Opus 4.6: 200,000 tokens</li>
+<li>Haiku 4.5: 200,000 tokens</li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> LLM_MAX_TOKENS=2048</code></pre></div>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>Higher values = more detailed responses but slower + more expensive</li>
+<li>Does NOT limit input tokens (controlled separately by context window)</li>
+<li>Responses may be shorter than max_tokens (model stops when complete)</li>
+</ul>
+<hr>
+<h3 id="llm_timeout_seconds"><code>LLM_TIMEOUT_SECONDS</code><a class="anchor" href="#llm_timeout_seconds" aria-label="Link to this section">#</a></h3>
+<p><strong>Description:</strong> Timeout for the LLM call. Applies to <strong>all providers</strong> — Claude (HTTP streaming) and BOB Shell (process execution).</p>
+<p><strong>Type:</strong> Integer</p>
+<p><strong>Default:</strong> <code>180</code></p>
+<p><strong>Recommended Values:</strong></p>
+<ul>
+<li><code>60</code> — Claude on Anthropic / Vertex AI (short-to-medium responses)</li>
+<li><code>120</code> — Claude with long responses (4000+ tokens)</li>
+<li><code>180</code> — BOB Shell (process startup + analysis, default for this deployment)</li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> LLM_TIMEOUT_SECONDS=180</code></pre></div>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>For Claude: includes HTTP connection + response streaming</li>
+<li>For BOB Shell: controls the <code>Process.waitFor()</code> deadline — BOB Shell analysis on large prompts can take 100–130 s, so <code>180</code> is the safe default</li>
+<li>Too short = premature failures on slow networks / large prompts</li>
+<li>Too long = hung requests block worker threads</li>
+</ul>
+<hr>
+<h2 id="authentication-anthropic-direct-api">Authentication (Anthropic Direct API)<a class="anchor" href="#authentication-anthropic-direct-api" aria-label="Link to this section">#</a></h2>
+<h3 id="llm_api_key"><code>LLM_API_KEY</code><a class="anchor" href="#llm_api_key" aria-label="Link to this section">#</a></h3>
+<p><strong>Description:</strong> (Secret) The authentication key for the LLM provider.</p>
+<p><strong>Type:</strong> String (secret)</p>
+<p><strong>Default:</strong> (empty)</p>
+<p><strong>Required For:</strong> <code>LLM_PROVIDER=anthropic</code></p>
+<p><strong>Format:</strong> Starts with <code>sk-ant-</code> (Anthropic)</p>
+<p><strong>Example:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> LLM_API_KEY=sk-ant-api03-xxxxxxxxxxxxxxxxxxx</code></pre></div>
+<p><strong>In Kubernetes:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-comment"># Store in Secret, NOT ConfigMap</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Secret</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">causa-llm-secrets</span>
+<span class="hljs-attr">type:</span> <span class="hljs-string">Opaque</span>
+<span class="hljs-attr">stringData:</span>
+  <span class="hljs-attr">LLM_API_KEY:</span> <span class="hljs-string">sk-ant-api03-xxxxxxxxxxxxxxxxxxx</span></code></pre></div>
+<p><strong>Security:</strong></p>
+<ul>
+<li>⚠️ <strong>NEVER</strong> commit to Git</li>
+<li>⚠️ <strong>NEVER</strong> put in ConfigMap (use Secret)</li>
+<li>✅ Use secret management (Vault, GCP Secret Manager, AWS Secrets Manager)</li>
+<li>✅ Rotate regularly</li>
+</ul>
+<hr>
+<h2 id="authentication-vertex-ai">Authentication (Vertex AI)<a class="anchor" href="#authentication-vertex-ai" aria-label="Link to this section">#</a></h2>
+<h3 id="vertex_project_id"><code>VERTEX_PROJECT_ID</code><a class="anchor" href="#vertex_project_id" aria-label="Link to this section">#</a></h3>
+<p><strong>Description:</strong> Google Cloud project ID with Vertex AI enabled.</p>
+<p><strong>Type:</strong> String</p>
+<p><strong>Default:</strong> (empty)</p>
+<p><strong>Required For:</strong> <code>LLM_PROVIDER=vertex-ai-anthropic</code></p>
+<p><strong>Format:</strong> GCP project ID (lowercase, hyphens, numbers)</p>
+<p><strong>Example:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> VERTEX_PROJECT_ID=my-gcp-project-123456</code></pre></div>
+<p><strong>How to find:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">gcloud projects list</code></pre></div>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>Project must have Vertex AI API enabled</li>
+<li>Project must have Claude model access granted</li>
+<li>Billing must be enabled on the project</li>
+</ul>
+<hr>
+<h3 id="vertex_location"><code>VERTEX_LOCATION</code><a class="anchor" href="#vertex_location" aria-label="Link to this section">#</a></h3>
+<p><strong>Description:</strong> Google Cloud region for Vertex AI endpoint.</p>
+<p><strong>Type:</strong> String</p>
+<p><strong>Default:</strong> <code>us-east5</code></p>
+<p><strong>Script Default:</strong> <code>us-east5</code> (in <code>scripts/llm/setup-vertex-ai.sh</code>)</p>
+<p><strong>Valid Values:</strong></p>
+<ul>
+<li><code>us-east5</code> — US East (South Carolina) ✅ <strong>Recommended, default</strong></li>
+<li><code>us-central1</code> — US Central (Iowa)</li>
+<li><code>europe-west1</code> — Europe West (Belgium)</li>
+<li><code>asia-southeast1</code> — Asia Southeast (Singapore)</li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> VERTEX_LOCATION=us-east5</code></pre></div>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>⚠️ <strong><code>global</code> is NOT a valid location for Claude on Vertex AI</strong> (will return 404 errors)</li>
+<li>Regional endpoints required for Claude models</li>
+<li>Choose region closest to your deployment for lower latency</li>
+<li>All regions have same pricing for Claude via Vertex AI</li>
+</ul>
+<hr>
+<h3 id="google-cloud-authentication-vertex-ai">Google Cloud Authentication (Vertex AI)<a class="anchor" href="#google-cloud-authentication-vertex-ai" aria-label="Link to this section">#</a></h3>
+<p><strong>Vertex AI uses Google Cloud credentials, NOT <code>LLM_API_KEY</code>.</strong></p>
+<p><strong>Authentication methods (in order of precedence):</strong></p>
+<ol>
+<li><p><strong>Application Default Credentials (ADC)</strong> — For development (local/KIND/OpenShift)</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">gcloud auth application-default login
+gcloud auth application-default set-quota-project &lt;PROJECT_ID&gt;</code></pre></div>
+<p>📖 <strong>See:</strong> <a href="vertex-ai-non-production-guide.html">Vertex AI Non-Production Guide</a> for detailed ADC configuration</p>
+</li>
+<li><p><strong>Service Account Key File</strong> — For production (OpenShift/Kubernetes)</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> GOOGLE_APPLICATION_CREDENTIALS=/var/secrets/google/key.json</code></pre></div>
+<p>📖 <strong>See:</strong> <a href="vertex-ai-production-guide.html">Vertex AI Production Guide</a> for production deployment (reference only, not yet fully tested)</p>
+</li>
+</ol>
+<p><strong>Quick Setup:</strong></p>
+<ul>
+<li><strong>Automated Script:</strong> Use <a href="https://github.com/shekhar316/causa-backend/blob/causa-web/scripts/llm/setup-vertex-ai.sh" class="ext" target="_blank" rel="noopener noreferrer">setup-vertex-ai.sh</a> for development setups (local/kind/openshift)</li>
+<li><strong>Manual Setup:</strong> Follow the <a href="vertex-ai-non-production-guide.html">Vertex AI Non-Production Guide</a></li>
+</ul>
+<hr>
+<h2 id="optional-configuration">Optional Configuration<a class="anchor" href="#optional-configuration" aria-label="Link to this section">#</a></h2>
+<h3 id="llm_base_url"><code>LLM_BASE_URL</code><a class="anchor" href="#llm_base_url" aria-label="Link to this section">#</a></h3>
+<p><strong>Description:</strong> The HTTP/HTTPS target root endpoint. Overrides default cloud endpoints to redirect traffic to local runtimes or proxies.</p>
+<p><strong>Type:</strong> String (URL)</p>
+<p><strong>Default:</strong> (empty — uses provider defaults)</p>
+<p><strong>Use Cases:</strong></p>
+<ul>
+<li>Proxy/gateway routing (e.g., corporate proxy)</li>
+<li>Local model serving (Ollama, vLLM)</li>
+<li>Custom Anthropic-compatible endpoints</li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-comment"># Ollama local server</span>
+<span class="hljs-built_in">export</span> LLM_BASE_URL=http://localhost:11434
+
+<span class="hljs-comment"># Corporate proxy</span>
+<span class="hljs-built_in">export</span> LLM_BASE_URL=https://llm-proxy.company.com</code></pre></div>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>Must be a valid HTTP/HTTPS URL</li>
+<li>No trailing slash</li>
+<li>Provider-specific path suffixes appended automatically</li>
+</ul>
+<hr>
+<h3 id="llm_auth_type"><code>LLM_AUTH_TYPE</code><a class="anchor" href="#llm_auth_type" aria-label="Link to this section">#</a></h3>
+<p><strong>Description:</strong> The authentication protocol used by the HTTP client.</p>
+<p><strong>Type:</strong> String (enum-like)</p>
+<p><strong>Default:</strong> <code>API_KEY</code></p>
+<p><strong>Valid Values:</strong></p>
+<ul>
+<li><code>API_KEY</code> — Header-based API key (Anthropic default)</li>
+<li><code>BEARER_TOKEN</code> — OAuth2 Bearer token</li>
+<li><code>MTLS</code> — Mutual TLS (certificate-based)</li>
+<li><code>NONE</code> — No authentication (local/dev)</li>
+</ul>
+<p><strong>Example:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> LLM_AUTH_TYPE=API_KEY</code></pre></div>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>Currently informational only (logged, not enforced)</li>
+<li>Future: custom auth handler selection</li>
+</ul>
+<hr>
+<h3 id="llm_custom_headers"><code>LLM_CUSTOM_HEADERS</code><a class="anchor" href="#llm_custom_headers" aria-label="Link to this section">#</a></h3>
+<p><strong>Description:</strong> A JSON object of injected key-value pairs used for custom gateway routing, tenancy tags, or proxy handshakes.</p>
+<p><strong>Type:</strong> String (JSON object)</p>
+<p><strong>Default:</strong> <code>{}</code></p>
+<p><strong>Example:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> LLM_CUSTOM_HEADERS=<span class="hljs-string">&#x27;{&quot;X-Tenant-ID&quot;:&quot;diagnostics&quot;,&quot;X-Request-Source&quot;:&quot;causa-backend&quot;}&#x27;</span></code></pre></div>
+<p><strong>In ConfigMap (YAML-escaped):</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-attr">LLM_CUSTOM_HEADERS:</span> <span class="hljs-string">&#x27;{&quot;X-Tenant-ID&quot;:&quot;diagnostics&quot;}&#x27;</span></code></pre></div>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>Must be valid JSON</li>
+<li>Keys are case-sensitive HTTP headers</li>
+<li>Sent with every LLM request</li>
+<li>Useful for gateway routing, tracing, multi-tenancy</li>
+</ul>
+<hr>
+<h3 id="llm_chat_memory_size"><code>LLM_CHAT_MEMORY_SIZE</code><a class="anchor" href="#llm_chat_memory_size" aria-label="Link to this section">#</a></h3>
+<p><strong>Description:</strong> Number of previous messages retained if conversational follow-ups are enabled.</p>
+<p><strong>Type:</strong> Integer</p>
+<p><strong>Default:</strong> <code>10</code></p>
+<p><strong>Example:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash"><span class="hljs-built_in">export</span> LLM_CHAT_MEMORY_SIZE=20</code></pre></div>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>Currently unused (single-turn requests only)</li>
+<li>Reserved for future multi-turn conversation support</li>
+<li>Larger values = more context but higher token cost</li>
+</ul>
+<hr>
+<h2 id="kubernetes-deployment-example">Kubernetes Deployment Example<a class="anchor" href="#kubernetes-deployment-example" aria-label="Link to this section">#</a></h2>
+<h3 id="-security-configmap-vs-secret">⚠️ Security: ConfigMap vs Secret<a class="anchor" href="#-security-configmap-vs-secret" aria-label="Link to this section">#</a></h3>
+<p><strong>Rule:</strong> Public config → ConfigMap, Sensitive data → Secret</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Location</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>LLM_PROVIDER</code></td>
+<td>✅ ConfigMap</td>
+<td>Not sensitive</td>
+</tr>
+<tr>
+<td><code>LLM_MODEL_NAME</code></td>
+<td>✅ ConfigMap</td>
+<td>Not sensitive</td>
+</tr>
+<tr>
+<td><code>LLM_TEMPERATURE</code></td>
+<td>✅ ConfigMap</td>
+<td>Not sensitive</td>
+</tr>
+<tr>
+<td><code>LLM_MAX_TOKENS</code></td>
+<td>✅ ConfigMap</td>
+<td>Not sensitive</td>
+</tr>
+<tr>
+<td><code>LLM_TIMEOUT_SECONDS</code></td>
+<td>✅ ConfigMap</td>
+<td>Not sensitive</td>
+</tr>
+<tr>
+<td><code>VERTEX_LOCATION</code></td>
+<td>✅ ConfigMap</td>
+<td>Not sensitive</td>
+</tr>
+<tr>
+<td><code>LLM_BASE_URL</code></td>
+<td>✅ ConfigMap</td>
+<td>Not sensitive</td>
+</tr>
+<tr>
+<td><code>LLM_AUTH_TYPE</code></td>
+<td>✅ ConfigMap</td>
+<td>Not sensitive</td>
+</tr>
+<tr>
+<td><code>LLM_CUSTOM_HEADERS</code></td>
+<td>✅ ConfigMap</td>
+<td>Not sensitive</td>
+</tr>
+<tr>
+<td><strong><code>LLM_API_KEY</code></strong></td>
+<td>⚠️ <strong>Secret</strong></td>
+<td><strong>Anthropic API key - NEVER in ConfigMap</strong></td>
+</tr>
+<tr>
+<td><strong><code>VERTEX_PROJECT_ID</code></strong></td>
+<td>⚠️ <strong>Secret</strong></td>
+<td><strong>GCP project ID - NEVER in ConfigMap</strong></td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="configuration-by-provider">Configuration by Provider<a class="anchor" href="#configuration-by-provider" aria-label="Link to this section">#</a></h2>
+<h3 id="anthropic-direct-api--implemented">Anthropic Direct API (✅ Implemented)<a class="anchor" href="#anthropic-direct-api--implemented" aria-label="Link to this section">#</a></h3>
+<p><strong>Required:</strong></p>
+<ul>
+<li><code>LLM_PROVIDER=anthropic</code></li>
+<li><code>LLM_API_KEY=sk-ant-...</code></li>
+</ul>
+<p><strong>Optional:</strong></p>
+<ul>
+<li><code>LLM_MODEL_NAME</code> (default: <code>claude-sonnet-4-6</code>)</li>
+<li><code>LLM_TEMPERATURE</code> (default: <code>0.1</code>)</li>
+<li><code>LLM_MAX_TOKENS</code> (default: <code>4096</code>)</li>
+<li><code>LLM_TIMEOUT_SECONDS</code> (default: <code>180</code> — lower to <code>60</code> if only using Claude with short responses)</li>
+</ul>
+<p><strong>Example <code>.env</code>:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">LLM_PROVIDER=anthropic
+LLM_API_KEY=sk-ant-api03-xxxxxxxxxxxxxxxx
+LLM_MODEL_NAME=claude-sonnet-4-6
+LLM_TEMPERATURE=0.1
+LLM_MAX_TOKENS=4096
+LLM_TIMEOUT_SECONDS=180</code></pre></div>
+<hr>
+<h3 id="vertex-ai-anthropic--implemented">Vertex AI Anthropic (✅ Implemented)<a class="anchor" href="#vertex-ai-anthropic--implemented" aria-label="Link to this section">#</a></h3>
+<p><strong>Required:</strong></p>
+<ul>
+<li><code>LLM_PROVIDER=vertex-ai-anthropic</code></li>
+<li><code>VERTEX_PROJECT_ID=my-gcp-project</code></li>
+<li>Google Cloud credentials configured (ADC or service account)</li>
+</ul>
+<p><strong>Optional:</strong></p>
+<ul>
+<li><code>VERTEX_LOCATION</code> (default: <code>us-east5</code>)</li>
+<li><code>LLM_MODEL_NAME</code> (default: <code>claude-sonnet-4-6</code>)</li>
+<li><code>LLM_TEMPERATURE</code> (default: <code>0.1</code>)</li>
+<li><code>LLM_MAX_TOKENS</code> (default: <code>4096</code>)</li>
+<li><code>LLM_TIMEOUT_SECONDS</code> (default: <code>180</code> — lower to <code>60</code> if only using Claude with short responses)</li>
+</ul>
+<p><strong>Example <code>.env</code>:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">LLM_PROVIDER=vertex-ai-anthropic
+VERTEX_PROJECT_ID=my-gcp-project-123456
+VERTEX_LOCATION=us-east5
+LLM_MODEL_NAME=claude-sonnet-4-6</code></pre></div>
+<hr>
+<h3 id="bob-shell--implemented">BOB Shell (✅ Implemented)<a class="anchor" href="#bob-shell--implemented" aria-label="Link to this section">#</a></h3>
+<p><strong>Required:</strong></p>
+<ul>
+<li><code>LLM_PROVIDER=bob</code></li>
+<li><code>LLM_API_KEY=&lt;bob-api-key&gt;</code> (BOB Shell authentication key)</li>
+</ul>
+<p><strong>Optional:</strong></p>
+<ul>
+<li><code>LLM_TIMEOUT_SECONDS</code> (default: <code>180</code> — BOB Shell analysis can take 100–130 s; keep at <code>180</code> or higher)</li>
+</ul>
+<p><strong>Example <code>.env</code>:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">bash</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-bash">LLM_PROVIDER=bob
+LLM_API_KEY=your-bob-api-key-here
+LLM_TIMEOUT_SECONDS=180</code></pre></div>
+<p><strong>Notes:</strong></p>
+<ul>
+<li>BOB Shell must be installed using official IBM script:<ul>
+<li><strong>macOS/Linux:</strong> <code>curl -fsSL https://bob.ibm.com/download/bobshell.sh | bash</code></li>
+<li><strong>Windows:</strong> <code>powershell -ep Bypass &#39;irm -Uri &quot;https://bob.ibm.com/download/bobshell.ps1&quot; | iex&#39;</code></li>
+<li>See <a href="bob-shell-installation.md">BOB Shell Installation Guide</a> for details</li>
+</ul>
+</li>
+<li>Uses the same <code>LLM_API_KEY</code> as other providers (provider-specific key)</li>
+<li>Executes BOB Shell CLI directly via ProcessBuilder</li>
+<li>All prompts sent via stdin for reliability</li>
+<li>No separate wrapper service required</li>
+</ul>
+<p><strong>In Kubernetes ConfigMap:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-comment"># BOB Shell requires longer execution time — set to 180s (3 min) for long-running analysis</span>
+<span class="hljs-attr">LLM_TIMEOUT_SECONDS:</span> <span class="hljs-string">&quot;180&quot;</span></code></pre></div>
+<p><strong>In Kubernetes Secret:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">yaml</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-yaml"><span class="hljs-comment"># Store API key in Secret, NOT ConfigMap</span>
+<span class="hljs-attr">apiVersion:</span> <span class="hljs-string">v1</span>
+<span class="hljs-attr">kind:</span> <span class="hljs-string">Secret</span>
+<span class="hljs-attr">metadata:</span>
+  <span class="hljs-attr">name:</span> <span class="hljs-string">causa-llm-secrets</span>
+<span class="hljs-attr">type:</span> <span class="hljs-string">Opaque</span>
+<span class="hljs-attr">stringData:</span>
+  <span class="hljs-attr">LLM_API_KEY:</span> <span class="hljs-string">your-bob-api-key-here</span></code></pre></div>
+<hr>
+<h3 id="ibm-bob-rest-api--planned">IBM Bob REST API (🚧 Planned)<a class="anchor" href="#ibm-bob-rest-api--planned" aria-label="Link to this section">#</a></h3>
+<p><strong>Required:</strong></p>
+<ul>
+<li><code>LLM_PROVIDER=ibm-bob</code></li>
+<li><code>LLM_API_KEY=&lt;bob-api-key&gt;</code></li>
+<li><code>LLM_BASE_URL=https://base-url/api/v1</code></li>
+</ul>
+<p><strong>Optional:</strong></p>
+<ul>
+<li><code>LLM_MODEL_NAME</code> (TBD)</li>
+<li>Standard inference parameters</li>
+</ul>
+<p><strong>Status:</strong> Not yet implemented. Will use <code>langchain4j-open-ai</code> with custom base URL for BOB REST API (when available).</p>
+<hr>
+<h3 id="ollama--planned">Ollama (🚧 Planned)<a class="anchor" href="#ollama--planned" aria-label="Link to this section">#</a></h3>
+<p><strong>Required:</strong></p>
+<ul>
+<li><code>LLM_PROVIDER=ollama</code></li>
+<li><code>LLM_BASE_URL=http://localhost:11434</code></li>
+</ul>
+<p><strong>Optional:</strong></p>
+<ul>
+<li><code>LLM_MODEL_NAME=llama3</code></li>
+<li>Standard inference parameters</li>
+</ul>
+<p><strong>Status:</strong> Not yet implemented. Will use <code>langchain4j-ollama</code>.</p>
+<hr>
+<h2 id="references">References<a class="anchor" href="#references" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="https://docs.langchain4j.dev/" class="ext" target="_blank" rel="noopener noreferrer">LangChain4J Configuration</a></li>
+<li><a href="https://docs.anthropic.com/en/api" class="ext" target="_blank" rel="noopener noreferrer">Claude API Documentation</a></li>
+<li><a href="https://cloud.google.com/vertex-ai/generative-ai/docs/partner-models/use-claude" class="ext" target="_blank" rel="noopener noreferrer">Google Vertex AI Claude</a></li>
+<li><a href="https://quarkus.io/guides/config-reference" class="ext" target="_blank" rel="noopener noreferrer">Quarkus Config Reference</a></li>
+</ul>
+
+    </div>
+    <div class="pager"><a class="prev" href="bob-shell-integration.html"><span>Previous</span>BOB Shell Integration Guide</a><a class="next" href="skills-integration.html"><span>Next</span>Skills Integration</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#overview">Overview</a></li><li class="d2"><a href="#provider-selection">Provider Selection</a></li><li class="d3"><a href="#llm_provider">LLM_PROVIDER</a></li><li class="d2"><a href="#model-configuration">Model Configuration</a></li><li class="d3"><a href="#llm_model_name">LLM_MODEL_NAME</a></li><li class="d2"><a href="#inference-parameters">Inference Parameters</a></li><li class="d3"><a href="#llm_temperature">LLM_TEMPERATURE</a></li><li class="d3"><a href="#llm_max_tokens">LLM_MAX_TOKENS</a></li><li class="d3"><a href="#llm_timeout_seconds">LLM_TIMEOUT_SECONDS</a></li><li class="d2"><a href="#authentication-anthropic-direct-api">Authentication (Anthropic Direct API)</a></li><li class="d3"><a href="#llm_api_key">LLM_API_KEY</a></li><li class="d2"><a href="#authentication-vertex-ai">Authentication (Vertex AI)</a></li><li class="d3"><a href="#vertex_project_id">VERTEX_PROJECT_ID</a></li><li class="d3"><a href="#vertex_location">VERTEX_LOCATION</a></li><li class="d3"><a href="#google-cloud-authentication-vertex-ai">Google Cloud Authentication (Vertex AI)</a></li><li class="d2"><a href="#optional-configuration">Optional Configuration</a></li><li class="d3"><a href="#llm_base_url">LLM_BASE_URL</a></li><li class="d3"><a href="#llm_auth_type">LLM_AUTH_TYPE</a></li><li class="d3"><a href="#llm_custom_headers">LLM_CUSTOM_HEADERS</a></li><li class="d3"><a href="#llm_chat_memory_size">LLM_CHAT_MEMORY_SIZE</a></li><li class="d2"><a href="#kubernetes-deployment-example">Kubernetes Deployment Example</a></li><li class="d3"><a href="#-security-configmap-vs-secret">⚠️ Security: ConfigMap vs Secret</a></li><li class="d2"><a href="#configuration-by-provider">Configuration by Provider</a></li><li class="d3"><a href="#anthropic-direct-api--implemented">Anthropic Direct API (✅ Implemented)</a></li><li class="d3"><a href="#vertex-ai-anthropic--implemented">Vertex AI Anthropic (✅ Implemented)</a></li><li class="d3"><a href="#bob-shell--implemented">BOB Shell (✅ Implemented)</a></li><li class="d3"><a href="#ibm-bob-rest-api--planned">IBM Bob REST API (🚧 Planned)</a></li><li class="d3"><a href="#ollama--planned">Ollama (🚧 Planned)</a></li><li class="d2"><a href="#references">References</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../index.html#how">How it works</a></li>
+        <li><a href="../../index.html#demo">RCA simulator</a></li>
+        <li><a href="../../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../../index.html#integrations">Integrations</a></li>
+        <li><a href="../../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../../docs/index.html">All documentation</a></li>
+        <li><a href="../../docs/api/index.html">API reference</a></li>
+        <li><a href="../../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="../../assets/js/docs.js"></script>
+</body>
+</html>

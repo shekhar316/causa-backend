@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About · Causa</title>
+<meta name="description" content="Why Causa exists, the principles behind it, the technology it is built on and the team building it.">
+<meta name="site-root" content="./">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="About · Causa">
+<meta property="og:description" content="Why Causa exists, the principles behind it, the technology it is built on and the team building it.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/about.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/about.html">
+<link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="./assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="./index.html#how">Product</a>
+      <a href="./index.html#demo">Simulator</a>
+      <a href="./index.html#compare">Compare</a>
+      <a href="./docs/getting-started.html">Getting started</a>
+      <a href="./docs/index.html">Docs</a>
+      <a href="./about.html" aria-current="page">About</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="./docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">About Causa</span>
+    <h1>Make the first hour of an incident boring.</h1>
+    <p>Production incidents burn time on collecting and correlating evidence. Causa does that part automatically, so engineers start with a diagnosis and spend their effort on the fix.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="grid grid-2" style="gap:48px;align-items:start">
+      <div class="reveal">
+        <span class="eyebrow">Mission</span>
+        <h2>Shorter incidents, calmer on-call</h2>
+        <p>When a Java service on Kubernetes runs out of memory or stalls in garbage collection, the answer is usually already in the cluster: in pod events, logs, JVM metrics and JFR recordings. It is spread over five tools and needs an expert to read it.</p>
+        <p>Causa reads those sources through MCP servers the moment an alert fires, asks an LLM to reason over the evidence, and checks the answer before presenting it. The result is a root cause, the evidence behind it, a confidence score and a ranked plan.</p>
+      </div>
+      <div class="reveal">
+        <span class="eyebrow">The problem we focus on</span>
+        <h2>Java on Kubernetes, done deeply</h2>
+        <p>Rather than be a general chatbot for infrastructure, Causa concentrates on JVM workloads: OOM kills, heap growth, GC pauses, promotion pressure and container sizing. Depth is what makes the diagnosis trustworthy.</p>
+        <p>VM support, more anomaly classes and bring-your-own MCP servers are on the roadmap. See the <a href="./index.html#roadmap">roadmap</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Principles</span>
+      <h2>How we build</h2>
+    </div>
+    <div class="values">
+      <div class="card reveal"><h3>Evidence over eloquence</h3><p>A fluent explanation is not a correct one. Every finding should point to a snippet someone can verify.</p></div>
+      <div class="card reveal"><h3>Say what you could not see</h3><p>If logs are gone or JFR is empty, confidence goes down and the summary says why. We would rather under-claim.</p></div>
+      <div class="card reveal"><h3>Read-only by default</h3><p>Causa investigates and advises. It does not change your cluster. Humans decide and apply.</p></div>
+      <div class="card reveal"><h3>Open and portable</h3><p>Apache 2.0, standard protocols (Alertmanager, MCP, OpenAPI) and a choice of LLM providers. No lock-in to a model or a vendor console.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Technology</span>
+      <h2>What Causa is built with</h2>
+      <p>Hexagonal architecture: the core domain depends on ports, and adapters connect it to webhooks, MCP servers and LLMs.</p>
+    </div>
+    <div class="stack reveal">
+      <div><strong>Quarkus 3.36</strong><span>Java 21 backend</span></div>
+      <div><strong>LangChain4j 1.15</strong><span>LLM orchestration and skills</span></div>
+      <div><strong>PostgreSQL + pgvector</strong><span>Alerts, diagnostics, config</span></div>
+      <div><strong>MCP</strong><span>JSON-RPC 2.0 tool servers</span></div>
+      <div><strong>Prometheus Alertmanager</strong><span>Webhook trigger</span></div>
+      <div><strong>React + Carbon</strong><span>Operations UI</span></div>
+      <div><strong>Kubernetes / OpenShift</strong><span>Kustomize overlays</span></div>
+      <div><strong>OpenAPI</strong><span>Spec and Postman collection</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="team">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Team</span>
+      <h2>Built in the open</h2>
+      <p>Causa is developed by a team of contributors on GitHub. See everyone who has worked on it, and join them.</p>
+      <p style="margin-top:22px"><a class="btn btn-secondary" href="https://github.com/causaai/causa/graphs/contributors" target="_blank" rel="noopener noreferrer">View contributors on GitHub ↗</a> <a class="btn btn-ghost" href="./contact.html#contribute">Contribute</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:56px">
+  <div class="container">
+    <div class="cta reveal">
+      <h2>Help us make incidents shorter</h2>
+      <p>Try Causa, report what is missing, or send a pull request.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="./docs/getting-started.html">Get started</a>
+        <a class="btn btn-secondary" href="./contact.html">Contact the team</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="./index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="./index.html#how">How it works</a></li>
+        <li><a href="./index.html#demo">RCA simulator</a></li>
+        <li><a href="./index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="./index.html#integrations">Integrations</a></li>
+        <li><a href="./index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="./docs/getting-started.html">Getting started</a></li>
+        <li><a href="./docs/index.html">All documentation</a></li>
+        <li><a href="./docs/api/index.html">API reference</a></li>
+        <li><a href="./docs/tunables/index.html">Configuration</a></li>
+        <li><a href="./docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="./assets/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LLM Module Architecture · Causa</title>
+<meta name="description" content="The LLM module provides a provider-agnostic abstraction for integrating Large Language Models into the Causa diagnostic platform. It follows hexagonal architecture…">
+<meta name="site-root" content="../../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="LLM Module Architecture · Causa">
+<meta property="og:description" content="The LLM module provides a provider-agnostic abstraction for integrating Large Language Models into the Causa diagnostic platform. It follows hexagonal architecture…">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/architecture/llm-module.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/architecture/llm-module.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../../index.html#how">Product</a>
+      <a href="../../index.html#demo">Simulator</a>
+      <a href="../../index.html#compare">Compare</a>
+      <a href="../../docs/getting-started.html">Getting started</a>
+      <a href="../../docs/index.html" aria-current="page">Docs</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="../getting-started.html">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="alert-module.html">Alert Module Architecture</a></li>
+<li><a href="causa_scaffolding_structure.html">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="llm-module.html" aria-current="page">LLM Module Architecture</a></li>
+<li><a href="rca-generation-flow.html">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="../api/index.html">API Documentation</a></li>
+<li><a href="../api/alerts-api.html">Alerts API</a></li>
+<li><a href="../api/configs-api.html">Configs API</a></li>
+<li><a href="../api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="../api/health-checks.html">Health Checks</a></li>
+<li><a href="../api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="../tunables/index.html">Tunables — Configuration Reference</a></li>
+<li><a href="../tunables/alerts.html">Alert Tunables</a></li>
+<li><a href="../tunables/app.html">App Tunables</a></li>
+<li><a href="../tunables/llm.html">LLM Tunables</a></li>
+<li><a href="../tunables/mcp.html">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="../llm/bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="../llm/llm-config-options.html">LLM Configuration Options</a></li>
+<li><a href="../llm/skills-integration.html">Skills Integration</a></li>
+<li><a href="../llm/vertex-ai-non-production-guide.html">Vertex AI Development Guide</a></li>
+<li><a href="../llm/vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="../skills/causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="../skills/SKILL.html">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="../deployment/deployment.html">Kubernetes Deployment Guide</a></li>
+<li><a href="../deployment/kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="../deployment/postgres.html">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="../development/build.html">Building and Pushing Docker Images</a></li>
+<li><a href="../development/database.html">Database Setup and Configuration</a></li>
+<li><a href="../development/getting-started.html">Getting Started - Development Guide</a></li>
+<li><a href="../development/logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="../tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="../downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="../downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>Architecture</span></nav>
+    <div class="prose">
+      <h1>LLM Module Architecture</h1>
+      <div class="doc-meta"><span>Updated 2026-07-02</span><span>Source: <code>docs/architecture/llm-module.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/docs/architecture/llm-module.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <h2 id="overview">Overview<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<p>The LLM module provides a <strong>provider-agnostic abstraction</strong> for integrating Large Language Models into the Causa diagnostic platform. It follows <strong>hexagonal architecture</strong> principles, using <strong>LangChain4J</strong> as the common integration layer across multiple LLM providers.</p>
+<p><strong>Current Status:</strong> ✅ Claude (Anthropic API + Vertex AI) implemented | ✅ IBM BOB Shell (<code>bob</code>) implemented | 🚧 IBM Bob REST API, Ollama planned</p>
+<hr>
+<h2 id="architecture-approach">Architecture Approach<a class="anchor" href="#architecture-approach" aria-label="Link to this section">#</a></h2>
+<h3 id="design-philosophy">Design Philosophy<a class="anchor" href="#design-philosophy" aria-label="Link to this section">#</a></h3>
+<p>We chose a <strong>single adapter pattern</strong> over multiple provider-specific implementations:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">PromptSender (interface)
+    └── LangChainPromptSender (ONE adapter for ALL providers)
+            └── wraps ChatModel (LangChain4J's provider interface)
+                    ├── AnthropicChatModel (Claude via direct API)
+                    ├── VertexAiAnthropicChatModel (Claude via Vertex AI)
+                    ├── IbmBoBChatModel (future)
+                    └── OllamaChatModel (future)</code></pre></div>
+<p><strong>Why this approach?</strong></p>
+<ol>
+<li><strong>LangChain4J provides unified abstractions</strong> — <code>ChatModel</code> interface works identically across all providers</li>
+<li><strong>Single code path</strong> — business logic calls ONE <code>PromptSender</code> implementation regardless of provider</li>
+<li><strong>MCP tool support</strong> — LangChain4J has built-in Model Context Protocol integration</li>
+<li><strong>Extensibility</strong> — adding a new provider = 1 case in factory + 1 dependency</li>
+<li><strong>Consistent error handling</strong> — all provider errors normalized to <code>LLMException</code></li>
+</ol>
+<hr>
+<h2 id="component-architecture">Component Architecture<a class="anchor" href="#component-architecture" aria-label="Link to this section">#</a></h2>
+<h3 id="layer-diagram">Layer Diagram<a class="anchor" href="#layer-diagram" aria-label="Link to this section">#</a></h3>
+<figure class="diagram"><div class="mermaid" data-source="flowchart LR
+
+    subgraph CORE[&quot;Core Business Logic&quot;]
+        SERVICE[&quot;Services &amp; Use Cases&quot;]
+        PORT[&quot;PromptSender (Port)&quot;]
+        SERVICE --&gt; PORT
+    end
+
+    subgraph ADAPTERS[&quot;Adapters&quot;]
+        LCPS[&quot;LangChainPromptSender&quot;]
+    end
+
+    subgraph FRAMEWORK[&quot;LangChain4J&quot;]
+        FACTORY[&quot;ChatModelFactory&quot;]
+        CHATMODEL[&quot;ChatModel&quot;]
+        FACTORY --&gt; CHATMODEL
+    end
+
+    subgraph PROVIDERS[&quot;LLM Providers&quot;]
+        ANTHROPIC[&quot;AnthropicChatModel&quot;]
+        VERTEX[&quot;VertexAiAnthropicChatModel&quot;]
+        OPENAI[&quot;IbmBoBChatModel (future)&quot;]
+        OLLAMA[&quot;OllamaChatModel (future)&quot;]
+    end
+
+    LCPS -. impl .-&gt; PORT
+    LCPS --&gt; CHATMODEL
+
+    CHATMODEL --&gt; ANTHROPIC
+    CHATMODEL --&gt; VERTEX
+    CHATMODEL --&gt; OPENAI
+    CHATMODEL --&gt; OLLAMA">flowchart LR
+
+    subgraph CORE[&quot;Core Business Logic&quot;]
+        SERVICE[&quot;Services &amp; Use Cases&quot;]
+        PORT[&quot;PromptSender (Port)&quot;]
+        SERVICE --&gt; PORT
+    end
+
+    subgraph ADAPTERS[&quot;Adapters&quot;]
+        LCPS[&quot;LangChainPromptSender&quot;]
+    end
+
+    subgraph FRAMEWORK[&quot;LangChain4J&quot;]
+        FACTORY[&quot;ChatModelFactory&quot;]
+        CHATMODEL[&quot;ChatModel&quot;]
+        FACTORY --&gt; CHATMODEL
+    end
+
+    subgraph PROVIDERS[&quot;LLM Providers&quot;]
+        ANTHROPIC[&quot;AnthropicChatModel&quot;]
+        VERTEX[&quot;VertexAiAnthropicChatModel&quot;]
+        OPENAI[&quot;IbmBoBChatModel (future)&quot;]
+        OLLAMA[&quot;OllamaChatModel (future)&quot;]
+    end
+
+    LCPS -. impl .-&gt; PORT
+    LCPS --&gt; CHATMODEL
+
+    CHATMODEL --&gt; ANTHROPIC
+    CHATMODEL --&gt; VERTEX
+    CHATMODEL --&gt; OPENAI
+    CHATMODEL --&gt; OLLAMA</div></figure>
+<hr>
+<h2 id="complete-workflow-example-claude-via-vertex-ai">Complete Workflow Example: Claude via Vertex AI<a class="anchor" href="#complete-workflow-example-claude-via-vertex-ai" aria-label="Link to this section">#</a></h2>
+<h3 id="startup-flow-startup">Startup Flow (@Startup)<a class="anchor" href="#startup-flow-startup" aria-label="Link to this section">#</a></h3>
+<figure class="diagram"><div class="mermaid" data-source="sequenceDiagram
+    participant Q as Quarkus CDI Container
+    participant C as LLMConfig
+    participant F as ChatModelFactory
+    participant M as VertexAiAnthropicChatModel
+    participant P as LangChainPromptSender
+    participant S as LLMStartup
+    participant V as Google Vertex AI
+
+    Q-&gt;&gt;C: Bind application.yml + env vars
+    Note over C: provider=vertex-ai-anthropic&lt;br/&gt;model=claude-sonnet-4-6&lt;br/&gt;projectId=my-gcp-project
+
+    Q-&gt;&gt;F: Inject LLMConfig
+
+    F-&gt;&gt;F: Validate configuration
+    F-&gt;&gt;F: Select provider via switch()
+
+    F-&gt;&gt;M: Build ChatModel
+    Note over M: project=...&lt;br/&gt;location=us-east5&lt;br/&gt;model=claude-sonnet-4-6
+
+    M--&gt;&gt;F: ChatModel instance
+    F--&gt;&gt;Q: @Produces ChatModel bean
+
+    Q-&gt;&gt;P: Inject ChatModel + LLMConfig
+    P--&gt;&gt;Q: PromptSender bean ready
+
+    Q-&gt;&gt;S: Create Startup Bean
+    Q-&gt;&gt;S: @PostConstruct initialize()
+
+    S-&gt;&gt;S: Log connectivity verification
+
+    S-&gt;&gt;P: setReady(true)
+
+    S-&gt;&gt;P: send('Respond with OK')
+
+    P-&gt;&gt;P: Convert LLMRequest → UserMessage
+
+    P-&gt;&gt;M: chat(messages)
+
+    M-&gt;&gt;V: POST streamRawPredict
+    Note over M,V: Auth via Google ADC
+
+    V--&gt;&gt;M: Response: &quot;OK&quot;
+
+    M--&gt;&gt;P: ChatResponse
+
+    P--&gt;&gt;S: LLMResponse(&quot;OK&quot;)
+
+    alt Connectivity Successful
+        S-&gt;&gt;P: setReady(true)
+        S-&gt;&gt;S: Log &quot;LLM ready&quot;
+    else Connectivity Failed
+        S-&gt;&gt;P: setReady(false)
+        S-&gt;&gt;S: Log startup failure
+    end">sequenceDiagram
+    participant Q as Quarkus CDI Container
+    participant C as LLMConfig
+    participant F as ChatModelFactory
+    participant M as VertexAiAnthropicChatModel
+    participant P as LangChainPromptSender
+    participant S as LLMStartup
+    participant V as Google Vertex AI
+
+    Q-&gt;&gt;C: Bind application.yml + env vars
+    Note over C: provider=vertex-ai-anthropic&lt;br/&gt;model=claude-sonnet-4-6&lt;br/&gt;projectId=my-gcp-project
+
+    Q-&gt;&gt;F: Inject LLMConfig
+
+    F-&gt;&gt;F: Validate configuration
+    F-&gt;&gt;F: Select provider via switch()
+
+    F-&gt;&gt;M: Build ChatModel
+    Note over M: project=...&lt;br/&gt;location=us-east5&lt;br/&gt;model=claude-sonnet-4-6
+
+    M--&gt;&gt;F: ChatModel instance
+    F--&gt;&gt;Q: @Produces ChatModel bean
+
+    Q-&gt;&gt;P: Inject ChatModel + LLMConfig
+    P--&gt;&gt;Q: PromptSender bean ready
+
+    Q-&gt;&gt;S: Create Startup Bean
+    Q-&gt;&gt;S: @PostConstruct initialize()
+
+    S-&gt;&gt;S: Log connectivity verification
+
+    S-&gt;&gt;P: setReady(true)
+
+    S-&gt;&gt;P: send('Respond with OK')
+
+    P-&gt;&gt;P: Convert LLMRequest → UserMessage
+
+    P-&gt;&gt;M: chat(messages)
+
+    M-&gt;&gt;V: POST streamRawPredict
+    Note over M,V: Auth via Google ADC
+
+    V--&gt;&gt;M: Response: &quot;OK&quot;
+
+    M--&gt;&gt;P: ChatResponse
+
+    P--&gt;&gt;S: LLMResponse(&quot;OK&quot;)
+
+    alt Connectivity Successful
+        S-&gt;&gt;P: setReady(true)
+        S-&gt;&gt;S: Log &quot;LLM ready&quot;
+    else Connectivity Failed
+        S-&gt;&gt;P: setReady(false)
+        S-&gt;&gt;S: Log startup failure
+    end</div></figure>
+<h3 id="runtime-flow-business-logic-call">Runtime Flow (Business Logic Call)<a class="anchor" href="#runtime-flow-business-logic-call" aria-label="Link to this section">#</a></h3>
+<figure class="diagram"><div class="mermaid" data-source="sequenceDiagram
+    participant D as DiagnosticService
+    participant P as PromptSender
+    participant L as LangChainPromptSender
+    participant M as VertexAiAnthropicChatModel
+    participant V as Google Vertex AI
+    participant C as Claude Sonnet 4.6
+
+    D-&gt;&gt;P: send(LLMRequest)
+
+    Note over D: Prompt: Analyze this OutOfMemoryError stack trace&lt;br/&gt;System: Java diagnostic expert&lt;br/&gt;Context: Known memory leak patterns...
+
+    P-&gt;&gt;L: send(request)
+
+    L-&gt;&gt;L: isReady() == true
+
+    L-&gt;&gt;L: Build Messages
+
+    Note over L: SystemMessage&lt;br/&gt;+ RAG Context&lt;br/&gt;+ UserMessage
+
+    L-&gt;&gt;L: Start latency timer
+
+    L-&gt;&gt;M: chat(messages)
+
+    M-&gt;&gt;V: POST Vertex AI Request
+
+    Note over M,V: model=claude-sonnet-4-6&lt;br/&gt;max_tokens=2048&lt;br/&gt;ADC Authentication
+
+    V-&gt;&gt;C: Forward request
+
+    C--&gt;&gt;V: Analysis response
+
+    V--&gt;&gt;M: ChatResponse
+
+    M--&gt;&gt;L: AI Message + Token Usage
+
+    L-&gt;&gt;L: Extract response text
+    L-&gt;&gt;L: Calculate latency
+    L-&gt;&gt;L: Build LLMResponse
+
+    Note over L: inputTokens=1523&lt;br/&gt;outputTokens=847&lt;br/&gt;latency=2400ms
+
+    L--&gt;&gt;P: LLMResponse
+    P--&gt;&gt;D: LLMResponse
+
+    D-&gt;&gt;D: Store diagnostic report
+    D-&gt;&gt;D: Return analysis to user">sequenceDiagram
+    participant D as DiagnosticService
+    participant P as PromptSender
+    participant L as LangChainPromptSender
+    participant M as VertexAiAnthropicChatModel
+    participant V as Google Vertex AI
+    participant C as Claude Sonnet 4.6
+
+    D-&gt;&gt;P: send(LLMRequest)
+
+    Note over D: Prompt: Analyze this OutOfMemoryError stack trace&lt;br/&gt;System: Java diagnostic expert&lt;br/&gt;Context: Known memory leak patterns...
+
+    P-&gt;&gt;L: send(request)
+
+    L-&gt;&gt;L: isReady() == true
+
+    L-&gt;&gt;L: Build Messages
+
+    Note over L: SystemMessage&lt;br/&gt;+ RAG Context&lt;br/&gt;+ UserMessage
+
+    L-&gt;&gt;L: Start latency timer
+
+    L-&gt;&gt;M: chat(messages)
+
+    M-&gt;&gt;V: POST Vertex AI Request
+
+    Note over M,V: model=claude-sonnet-4-6&lt;br/&gt;max_tokens=2048&lt;br/&gt;ADC Authentication
+
+    V-&gt;&gt;C: Forward request
+
+    C--&gt;&gt;V: Analysis response
+
+    V--&gt;&gt;M: ChatResponse
+
+    M--&gt;&gt;L: AI Message + Token Usage
+
+    L-&gt;&gt;L: Extract response text
+    L-&gt;&gt;L: Calculate latency
+    L-&gt;&gt;L: Build LLMResponse
+
+    Note over L: inputTokens=1523&lt;br/&gt;outputTokens=847&lt;br/&gt;latency=2400ms
+
+    L--&gt;&gt;P: LLMResponse
+    P--&gt;&gt;D: LLMResponse
+
+    D-&gt;&gt;D: Store diagnostic report
+    D-&gt;&gt;D: Return analysis to user</div></figure>
+<hr>
+<h2 id="libraries-and-dependencies">Libraries and Dependencies<a class="anchor" href="#libraries-and-dependencies" aria-label="Link to this section">#</a></h2>
+<h3 id="core-dependencies">Core Dependencies<a class="anchor" href="#core-dependencies" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Library</th>
+<th>Version</th>
+<th>Purpose</th>
+<th>Maven Coordinates</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>LangChain4J Core</strong></td>
+<td>1.15.1</td>
+<td>AI orchestration framework, unified ChatModel interface</td>
+<td><code>dev.langchain4j:langchain4j:1.15.1</code></td>
+</tr>
+<tr>
+<td><strong>LangChain4J Anthropic</strong></td>
+<td>1.15.1</td>
+<td>Direct Anthropic API integration (uses HTTP + API key)</td>
+<td><code>dev.langchain4j:langchain4j-anthropic:1.15.1</code></td>
+</tr>
+<tr>
+<td><strong>LangChain4J Vertex AI Anthropic</strong></td>
+<td>1.15.1-beta25</td>
+<td>Google Cloud Vertex AI integration for Claude (uses Google ADC)</td>
+<td><code>dev.langchain4j:langchain4j-vertex-ai-anthropic:1.15.1-beta25</code></td>
+</tr>
+<tr>
+<td><strong>Quarkus SmallRye Config</strong></td>
+<td>3.36.1</td>
+<td>Type-safe configuration via @ConfigMapping</td>
+<td>Built-in to Quarkus platform</td>
+</tr>
+<tr>
+<td><strong>Quarkus SmallRye Health</strong></td>
+<td>3.36.1</td>
+<td>MicroProfile Health checks for readiness probes</td>
+<td>Built-in to Quarkus platform</td>
+</tr>
+</tbody></table></div>
+<h3 id="why-langchain4j">Why LangChain4J?<a class="anchor" href="#why-langchain4j" aria-label="Link to this section">#</a></h3>
+<ol>
+<li><strong>Unified interface</strong> — <code>ChatModel.chat(messages)</code> works for all providers</li>
+<li><strong>Built-in MCP support</strong> — Model Context Protocol for tool calling</li>
+<li><strong>Production features</strong> — Retry logic, timeouts, request/response logging</li>
+<li><strong>Community</strong> — Active development, regular updates, enterprise adoption</li>
+<li><strong>Java-first</strong> — Idiomatic Java APIs, not a Python port</li>
+</ol>
+<hr>
+<h2 id="configuration">Configuration<a class="anchor" href="#configuration" aria-label="Link to this section">#</a></h2>
+<h3 id="environment-variable-sources">Environment Variable Sources<a class="anchor" href="#environment-variable-sources" aria-label="Link to this section">#</a></h3>
+<p>Causa Backend reads configuration from <strong>two sources</strong> with strict separation of concerns:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>Contains</th>
+<th>Example Variables</th>
+<th>Location in Kubernetes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ConfigMap</strong></td>
+<td>Public, non-sensitive settings</td>
+<td><code>LLM_PROVIDER</code>, <code>LLM_MODEL_NAME</code>, <code>LLM_TEMPERATURE</code>, <code>LLM_MAX_TOKENS</code>, <code>VERTEX_LOCATION</code></td>
+<td><code>deployment/kubernetes/base/configmap.yaml</code></td>
+</tr>
+<tr>
+<td><strong>Secret</strong></td>
+<td>Credentials, API keys, sensitive IDs</td>
+<td><code>LLM_API_KEY</code>, <code>VERTEX_PROJECT_ID</code></td>
+<td><code>deployment/kubernetes/base/secret.yaml</code></td>
+</tr>
+</tbody></table></div>
+<p><strong>⚠️ Security Rule:</strong> NEVER put <code>LLM_API_KEY</code> or <code>VERTEX_PROJECT_ID</code> in ConfigMap.</p>
+<p><strong>Configuration Flow:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">1. Kubernetes ConfigMap (causa-config)
+   ├─&gt; LLM_PROVIDER=vertex-ai-anthropic
+   ├─&gt; LLM_MODEL_NAME=claude-sonnet-4-6
+   ├─&gt; LLM_TEMPERATURE=0.1
+   ├─&gt; LLM_MAX_TOKENS=4096
+   └─&gt; VERTEX_LOCATION=us-east5
+
+2. Kubernetes Secret (causa-llm-secrets)
+   ├─&gt; LLM_API_KEY=sk-ant-...          (for anthropic provider)
+   └─&gt; VERTEX_PROJECT_ID=my-project    (for vertex-ai-anthropic provider)
+
+3. Deployment injects both via envFrom:
+   - configMapRef: causa-config
+   - secretRef: causa-llm-secrets (optional: true)
+
+4. application.yml reads ${LLM_*} env vars
+
+5. LLMConfig (@ConfigMapping) binds to Java interface
+
+6. ChatModelFactory uses LLMConfig to build ChatModel</code></pre></div>
+<p>See <a href="../llm/llm-config-options.html">LLM Configuration Options</a> for complete configuration reference.</p>
+<h2 id="health-checks">Health Checks<a class="anchor" href="#health-checks" aria-label="Link to this section">#</a></h2>
+<p>The <code>LLMHealthCheck</code> class implements MicroProfile <code>@Readiness</code>:</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">GET /q/health/ready
+
+{
+  &quot;status&quot;: &quot;UP&quot;,
+  &quot;checks&quot;: [
+    {
+      &quot;name&quot;: &quot;llm&quot;,
+      &quot;status&quot;: &quot;UP&quot;,
+      &quot;data&quot;: {
+        &quot;status&quot;: &quot;READY&quot;,
+        &quot;message&quot;: &quot;LLM provider is connected and responsive&quot;
+      }
+    }
+  ]
+}</code></pre></div>
+<p>Kubernetes uses this to decide whether to route traffic to the pod.</p>
+<p><strong>Status logic:</strong></p>
+<ul>
+<li><code>UP</code> — <code>LLMStartup</code> connectivity check succeeded</li>
+<li><code>DOWN</code> — <code>LLMStartup</code> connectivity check failed (non-fatal, app still runs)</li>
+</ul>
+<hr>
+<h2 id="future-enhancements">Future Enhancements<a class="anchor" href="#future-enhancements" aria-label="Link to this section">#</a></h2>
+<h3 id="planned-providers">Planned Providers<a class="anchor" href="#planned-providers" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Provider</th>
+<th>Library</th>
+<th>Authentication</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>IBM Bob REST API (<code>ibm-bob</code>)</td>
+<td><code>langchain4j-open-ai</code> (OpenAI-compatible)</td>
+<td><code>LLM_API_KEY</code> + <code>LLM_BASE_URL</code></td>
+</tr>
+<tr>
+<td>Ollama (<code>ollama</code>)</td>
+<td><code>langchain4j-ollama</code></td>
+<td>None (local runtime)</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="references">References<a class="anchor" href="#references" aria-label="Link to this section">#</a></h2>
+<ul>
+<li><a href="https://docs.langchain4j.dev/" class="ext" target="_blank" rel="noopener noreferrer">LangChain4J Documentation</a></li>
+<li><a href="https://docs.langchain4j.dev/integrations/language-models/anthropic/" class="ext" target="_blank" rel="noopener noreferrer">LangChain4J Anthropic Integration</a></li>
+<li><a href="https://docs.anthropic.com/en/api/claude-on-vertex-ai" class="ext" target="_blank" rel="noopener noreferrer">Claude on Vertex AI - Anthropic Docs</a></li>
+</ul>
+
+    </div>
+    <div class="pager"><a class="prev" href="causa_scaffolding_structure.html"><span>Previous</span>Causa Backend - Scaffolding Architecture Proposal</a><a class="next" href="rca-generation-flow.html"><span>Next</span>RCA Generation Module</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#overview">Overview</a></li><li class="d2"><a href="#architecture-approach">Architecture Approach</a></li><li class="d3"><a href="#design-philosophy">Design Philosophy</a></li><li class="d2"><a href="#component-architecture">Component Architecture</a></li><li class="d3"><a href="#layer-diagram">Layer Diagram</a></li><li class="d2"><a href="#complete-workflow-example-claude-via-vertex-ai">Complete Workflow Example: Claude via Vertex AI</a></li><li class="d3"><a href="#startup-flow-startup">Startup Flow (@Startup)</a></li><li class="d3"><a href="#runtime-flow-business-logic-call">Runtime Flow (Business Logic Call)</a></li><li class="d2"><a href="#libraries-and-dependencies">Libraries and Dependencies</a></li><li class="d3"><a href="#core-dependencies">Core Dependencies</a></li><li class="d3"><a href="#why-langchain4j">Why LangChain4J?</a></li><li class="d2"><a href="#configuration">Configuration</a></li><li class="d3"><a href="#environment-variable-sources">Environment Variable Sources</a></li><li class="d2"><a href="#health-checks">Health Checks</a></li><li class="d2"><a href="#future-enhancements">Future Enhancements</a></li><li class="d3"><a href="#planned-providers">Planned Providers</a></li><li class="d2"><a href="#references">References</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../index.html#how">How it works</a></li>
+        <li><a href="../../index.html#demo">RCA simulator</a></li>
+        <li><a href="../../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../../index.html#integrations">Integrations</a></li>
+        <li><a href="../../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../../docs/index.html">All documentation</a></li>
+        <li><a href="../../docs/api/index.html">API reference</a></li>
+        <li><a href="../../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="../../assets/js/vendor/mermaid.min.js"></script>
+<script defer src="../../assets/js/docs.js"></script>
+</body>
+</html>

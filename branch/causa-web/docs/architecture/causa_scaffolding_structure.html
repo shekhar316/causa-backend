@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causa Backend - Scaffolding Architecture Proposal · Causa</title>
+<meta name="description" content="This document outlines the architectural approach for the Causa Backend - an intelligent diagnostic tool for Java/Kubernetes memory anomalies. The application is…">
+<meta name="site-root" content="../../">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="Causa Backend - Scaffolding Architecture Proposal · Causa">
+<meta property="og:description" content="This document outlines the architectural approach for the Causa Backend - an intelligent diagnostic tool for Java/Kubernetes memory anomalies. The application is…">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/architecture/causa_scaffolding_structure.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/docs/architecture/causa_scaffolding_structure.html">
+<link rel="icon" type="image/svg+xml" href="../../assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="../../assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../../index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="../../index.html#how">Product</a>
+      <a href="../../index.html#demo">Simulator</a>
+      <a href="../../index.html#compare">Compare</a>
+      <a href="../../docs/getting-started.html">Getting started</a>
+      <a href="../../docs/index.html" aria-current="page">Docs</a>
+      <a href="../../about.html">About</a>
+      <a href="../../contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="../../docs/getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<div class="docs-shell">
+  <aside class="docs-side" aria-label="Documentation navigation">
+    <button class="search-btn side-search" type="button" data-search-open aria-label="Search the docs"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg><span>Search docs</span><kbd>/</kbd></button>
+    <details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 3l14 9-14 9V3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Getting started</summary><ul>
+<li><a href="../getting-started.html">Getting Started with Causa</a></li>
+</ul></details>
+<details class="side-group" open><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM8.5 14h7v7h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Architecture</summary><ul>
+<li><a href="alert-module.html">Alert Module Architecture</a></li>
+<li><a href="causa_scaffolding_structure.html" aria-current="page">Causa Backend - Scaffolding Architecture Proposal</a></li>
+<li><a href="llm-module.html">LLM Module Architecture</a></li>
+<li><a href="rca-generation-flow.html">RCA Generation Module</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>API reference</summary><ul>
+<li><a href="../api/index.html">API Documentation</a></li>
+<li><a href="../api/alerts-api.html">Alerts API</a></li>
+<li><a href="../api/configs-api.html">Configs API</a></li>
+<li><a href="../api/diagnostics-api.html">Diagnostics API</a></li>
+<li><a href="../api/health-checks.html">Health Checks</a></li>
+<li><a href="../api/health-endpoint.html">Health Endpoint</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0M14 4v4M10 10v4M18 16v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Configuration</summary><ul>
+<li><a href="../tunables/index.html">Tunables — Configuration Reference</a></li>
+<li><a href="../tunables/alerts.html">Alert Tunables</a></li>
+<li><a href="../tunables/app.html">App Tunables</a></li>
+<li><a href="../tunables/llm.html">LLM Tunables</a></li>
+<li><a href="../tunables/mcp.html">MCP Tunables</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3a6 6 0 00-6 6c0 2 1 3 2 4v3h8v-3c1-1 2-2 2-4a6 6 0 00-6-6zM9 20h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>LLM providers</summary><ul>
+<li><a href="../llm/bob-shell-integration.html">BOB Shell Integration Guide</a></li>
+<li><a href="../llm/llm-config-options.html">LLM Configuration Options</a></li>
+<li><a href="../llm/skills-integration.html">Skills Integration</a></li>
+<li><a href="../llm/vertex-ai-non-production-guide.html">Vertex AI Development Guide</a></li>
+<li><a href="../llm/vertex-ai-production-guide.html">Vertex AI Production Guide (NOT TESTED YET, PLANNED)</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Agent skills</summary><ul>
+<li><a href="../skills/causa-mcp-skill.html">Causa RCA Skill</a></li>
+<li><a href="../skills/SKILL.html">Causa RCA Skill</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Deployment</summary><ul>
+<li><a href="../deployment/deployment.html">Kubernetes Deployment Guide</a></li>
+<li><a href="../deployment/kubernetes-secrets.html">Kubernetes Secrets</a></li>
+<li><a href="../deployment/postgres.html">PostgreSQL with pgvector Deployment</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M14 4l-4 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Development</summary><ul>
+<li><a href="../development/build.html">Building and Pushing Docker Images</a></li>
+<li><a href="../development/database.html">Database Setup and Configuration</a></li>
+<li><a href="../development/getting-started.html">Getting Started - Development Guide</a></li>
+<li><a href="../development/logging-guide.html">Logging Guide</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14.7 6.3a4 4 0 005 5L10 21l-4-4 8.7-10.7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Tools</summary><ul>
+<li><a href="../tools/jafra.html">Jafra</a></li>
+</ul></details>
+<details class="side-group"><summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Downloads</summary><ul>
+<li><a href="../downloads/openapi.yaml" download>OpenAPI specification</a></li>
+<li><a href="../downloads/postman-collection.json" download>Postman collection</a></li>
+</ul></details>
+  </aside>
+  <article class="docs-main">
+    <button class="btn btn-secondary btn-sm mobile-docs-nav" type="button" data-docs-nav>Browse documentation</button>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../../docs/index.html">Docs</a><span aria-hidden="true">/</span><span>Architecture</span></nav>
+    <div class="prose">
+      <h1>Causa Backend - Scaffolding Architecture Proposal</h1>
+      <div class="doc-meta"><span>Updated 2026-10-15</span><span>Source: <code>docs/architecture/causa_scaffolding_structure.md</code></span><a href="https://github.com/shekhar316/causa-backend/edit/causa-web/docs/architecture/causa_scaffolding_structure.md" target="_blank" rel="noopener noreferrer">Edit this page on GitHub ↗</a></div>
+      <ul>
+<li><strong>Document Type:</strong> Architecture Decision Record (ADR)  </li>
+<li><strong>Status:</strong> Proposed  </li>
+<li><strong>Last Updated:</strong> 2026-06-03  </li>
+<li><strong>Author:</strong> Shekhar Saxena</li>
+<li><strong>Version:</strong> 1.0</li>
+</ul>
+<hr>
+<h2 id="table-of-contents">Table of Contents<a class="anchor" href="#table-of-contents" aria-label="Link to this section">#</a></h2>
+<ol>
+<li><a href="#executive-summary">Executive Summary</a></li>
+<li><a href="#architecture-decision">Architecture Decision</a></li>
+<li><a href="#architectural-style-hexagonal-architecture">Architectural Style: Hexagonal Architecture</a></li>
+<li><a href="#module-overview">Module Overview</a></li>
+<li><a href="#project-structure-high-level">Project Structure</a> </li>
+<li><a href="#detailed-module-breakdown">Detailed Module Breakdown</a> </li>
+<li><a href="#supporting-directories">Supporting Directories</a></li>
+<li><a href="#conclusion">Conclusion</a></li>
+</ol>
+<hr>
+<h2 id="executive-summary">Executive Summary<a class="anchor" href="#executive-summary" aria-label="Link to this section">#</a></h2>
+<p>This document outlines the architectural approach for the <strong>Causa Backend</strong> - an intelligent diagnostic tool for Java/Kubernetes memory anomalies. The application is built on <strong>Quarkus</strong> with <strong>LangChain4J</strong> integration, supporting multiple LLM providers (Claude, Ollama, IBM Bob), MCP server connections (Kubernetes, Cryostat, Kruize), and leveraging PostgreSQL with pgvector for vector embeddings.</p>
+<h3 id="key-architectural-decisions">Key Architectural Decisions<a class="anchor" href="#key-architectural-decisions" aria-label="Link to this section">#</a></h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Choice</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Architectural Style</strong></td>
+<td>Hexagonal Architecture (Ports &amp; Adapters)</td>
+<td>Maximum testability, framework independence, clear boundaries</td>
+</tr>
+<tr>
+<td><strong>Persistence</strong></td>
+<td>PostgreSQL + pgvector + Flyway</td>
+<td>ACID compliance, vector search, versioned migrations</td>
+</tr>
+<tr>
+<td><strong>Configuration</strong></td>
+<td>Centralized Config Service + DB + K8s Secrets</td>
+<td>Single source of truth, runtime updates, secure credential management</td>
+</tr>
+<tr>
+<td><strong>Singleton Scope</strong></td>
+<td>CDI @ApplicationScoped for DB pools, clients</td>
+<td>Resource optimization, connection pooling, lifecycle management</td>
+</tr>
+<tr>
+<td><strong>Constants Management</strong></td>
+<td>Layered constant classes by domain</td>
+<td>Type safety, maintainability, IDE auto-completion</td>
+</tr>
+<tr>
+<td><strong>Caching</strong> (Planned)</td>
+<td>Multi-layer</td>
+<td>Performance optimization, distributed cache support</td>
+</tr>
+<tr>
+<td><strong>Security</strong></td>
+<td>Dedicated Security Module + K8s Secrets</td>
+<td>Defense in depth, centralized auth/authz strategies, secure credential injection</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="architecture-decision">Architecture Decision<a class="anchor" href="#architecture-decision" aria-label="Link to this section">#</a></h2>
+<h3 id="context">Context<a class="anchor" href="#context" aria-label="Link to this section">#</a></h3>
+<p>Causa requires:</p>
+<ul>
+<li>Integration with <strong>multiple external systems</strong> (MCP servers, LLM providers, notification channels)</li>
+<li><strong>High configurability</strong> without code changes</li>
+<li><strong>Testability</strong> at all layers</li>
+<li><strong>Scalability</strong> for production workloads</li>
+<li><strong>Security</strong> for handling sensitive credentials and telemetry data</li>
+<li><strong>Extensibility</strong> for adding new LLM providers or MCP servers</li>
+</ul>
+<h3 id="decision">Decision<a class="anchor" href="#decision" aria-label="Link to this section">#</a></h3>
+<p>We adopt <strong>Hexagonal Architecture</strong> (also known as Ports and Adapters) to achieve:</p>
+<ol>
+<li><strong>Domain-Centric Design:</strong> Business logic (core) is independent of infrastructure concerns</li>
+<li><strong>Pluggable Adapters:</strong> Easy to swap implementations (e.g., switching from Claude to Ollama)</li>
+<li><strong>Testability:</strong> Core logic testable without external dependencies</li>
+<li><strong>Clear Boundaries:</strong> Explicit contracts between layers via interfaces (ports)</li>
+<li><strong>Framework Independence:</strong> Core domain doesn&#39;t depend on Quarkus, JAX-RS, or persistence frameworks</li>
+</ol>
+<hr>
+<h2 id="architectural-style-hexagonal-architecture">Architectural Style: Hexagonal Architecture<a class="anchor" href="#architectural-style-hexagonal-architecture" aria-label="Link to this section">#</a></h2>
+<h3 id="core-principles">Core Principles<a class="anchor" href="#core-principles" aria-label="Link to this section">#</a></h3>
+<figure class="diagram"><div class="mermaid" data-source="flowchart TB
+    EW[&quot;EXTERNAL WORLD&lt;br/&gt;(Prometheus, UI, Kubernetes, Cryostat, LLMs, etc.)&quot;]
+
+    PA[&quot;Primary Adapter&lt;br/&gt;(REST API)&lt;br/&gt;&lt;br/&gt;Controllers&quot;]
+    SA1[&quot;Secondary Adapter&lt;br/&gt;(MCP Clients,&lt;br/&gt;LLM Providers,&lt;br/&gt;Repositories)&quot;]
+
+    PP[&quot;PRIMARY PORTS&lt;br/&gt;(Service Interfaces)&quot;]
+
+    CD[&quot;CORE DOMAIN&lt;br/&gt;(Business Logic, Domain Models, Use Cases)&lt;br/&gt;&lt;br/&gt;- AlertService&lt;br/&gt;- DiagnosticService&lt;br/&gt;- ValidationEngine&quot;]
+
+    SP[&quot;SECONDARY PORTS&lt;br/&gt;(Repository Interfaces)&quot;]
+
+    SA2[&quot;Secondary Adapter&lt;br/&gt;(PostgreSQL,&lt;br/&gt;pgvector)&quot;]
+
+    EW --&gt; PA
+    EW --&gt; SA1
+
+    PA --&gt; PP
+    SA1 --&gt; PP
+
+    PP --&gt; CD
+    CD --&gt; SP
+    SP --&gt; SA2">flowchart TB
+    EW[&quot;EXTERNAL WORLD&lt;br/&gt;(Prometheus, UI, Kubernetes, Cryostat, LLMs, etc.)&quot;]
+
+    PA[&quot;Primary Adapter&lt;br/&gt;(REST API)&lt;br/&gt;&lt;br/&gt;Controllers&quot;]
+    SA1[&quot;Secondary Adapter&lt;br/&gt;(MCP Clients,&lt;br/&gt;LLM Providers,&lt;br/&gt;Repositories)&quot;]
+
+    PP[&quot;PRIMARY PORTS&lt;br/&gt;(Service Interfaces)&quot;]
+
+    CD[&quot;CORE DOMAIN&lt;br/&gt;(Business Logic, Domain Models, Use Cases)&lt;br/&gt;&lt;br/&gt;- AlertService&lt;br/&gt;- DiagnosticService&lt;br/&gt;- ValidationEngine&quot;]
+
+    SP[&quot;SECONDARY PORTS&lt;br/&gt;(Repository Interfaces)&quot;]
+
+    SA2[&quot;Secondary Adapter&lt;br/&gt;(PostgreSQL,&lt;br/&gt;pgvector)&quot;]
+
+    EW --&gt; PA
+    EW --&gt; SA1
+
+    PA --&gt; PP
+    SA1 --&gt; PP
+
+    PP --&gt; CD
+    CD --&gt; SP
+    SP --&gt; SA2</div></figure>
+<h3 id="benefits-for-causa">Benefits for Causa<a class="anchor" href="#benefits-for-causa" aria-label="Link to this section">#</a></h3>
+<ol>
+<li><strong>LLM Provider Switching:</strong> Change from Claude → Ollama by swapping adapter implementation</li>
+<li><strong>MCP Extensibility:</strong> Add new MCP servers without touching core logic</li>
+<li><strong>Testing:</strong> Mock all external dependencies cleanly</li>
+<li><strong>Deployment Flexibility:</strong> Run with different infrastructure (local, K8s, cloud)</li>
+</ol>
+<hr>
+<h2 id="module-overview">Module Overview<a class="anchor" href="#module-overview" aria-label="Link to this section">#</a></h2>
+<blockquote>
+<p><strong>💡 Note:</strong> Core modules (<code>api/</code>, <code>core/</code>, <code>infrastructure/</code>, <code>llm/</code>, <code>config/</code>, <code>common/</code>) are implemented. Other modules (<code>rag/</code>, <code>notification/</code>, <code>security/</code>) are planned.</p>
+</blockquote>
+<p>The application is organized into <strong>10 core modules</strong> following Hexagonal Architecture:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Purpose</th>
+<th>Layer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>📁 <strong><code>api/</code></strong></td>
+<td>REST API endpoints, DTOs, validators</td>
+<td>Primary Adapter</td>
+</tr>
+<tr>
+<td>📁 <strong><code>core/</code></strong></td>
+<td>Business logic, domain models, ports</td>
+<td>Core Domain</td>
+</tr>
+<tr>
+<td>📁 <strong><code>infrastructure/</code></strong></td>
+<td>Database, caching, persistence</td>
+<td>Secondary Adapter</td>
+</tr>
+<tr>
+<td>📁 <strong><code>llm/</code></strong></td>
+<td>LangChain4J orchestration, providers</td>
+<td>Secondary Adapter</td>
+</tr>
+<tr>
+<td>📁 <strong><code>mcp/</code></strong></td>
+<td>MCP server integration (dynamic config, health, context collection)</td>
+<td>Secondary Adapter</td>
+</tr>
+<tr>
+<td>📁 <strong><code>validation/</code></strong></td>
+<td>Hybrid validation engine</td>
+<td>Business Logic</td>
+</tr>
+<tr>
+<td>📁 <strong><code>rag/</code></strong></td>
+<td>RAG pipeline, chunking, retrieval</td>
+<td>Business Logic</td>
+</tr>
+<tr>
+<td>📁 <strong><code>notification/</code></strong></td>
+<td>Multi-channel notifications</td>
+<td>Secondary Adapter</td>
+</tr>
+<tr>
+<td>📁 <strong><code>config/</code></strong></td>
+<td>Configuration management</td>
+<td>Infrastructure</td>
+</tr>
+<tr>
+<td>📁 <strong><code>security/</code></strong></td>
+<td>Authentication, authorization, secrets</td>
+<td>Infrastructure</td>
+</tr>
+<tr>
+<td>📁 <strong><code>common/</code></strong></td>
+<td>Constants, utilities, exceptions</td>
+<td>Shared</td>
+</tr>
+</tbody></table></div>
+<hr>
+<h2 id="project-structure-high-level">Project Structure (High-Level)<a class="anchor" href="#project-structure-high-level" aria-label="Link to this section">#</a></h2>
+<details>
+<summary><b>📂 Click to expand full project tree</b></summary><div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">causa-backend/
+├── docs/                        # 📚 Documentation
+├── src/main/java/com/causa/     # ☕ Source code
+│   ├── api/                     # 🌐 REST API Layer
+│   ├── core/                    # 🎯 Core Domain
+│   ├── infrastructure/          # 🔧 Infrastructure
+│   ├── llm/                     # 🤖 LLM Integration
+│   ├── mcp/                     # 🔌 MCP Integration
+│   ├── validation/              # ✅ Validation Engine
+│   ├── rag/                     # 📊 RAG Pipeline
+│   ├── notification/            # 📢 Notifications
+│   ├── config/                  # ⚙️ Configuration
+│   ├── security/                # 🔒 Security
+│   └── common/                  # 🛠️ Utilities
+├── src/main/resources/
+│   ├── db/migration/            # 🗄️ Flyway migrations
+│   └── prompts/                 # Prompt templates
+├── deployment/                  # 🚢 K8s/Helm
+├── scripts/                     # 🔨 Utility scripts
+└── pom.xml</code></pre></div>
+</details><hr>
+<h2 id="detailed-module-breakdown">Detailed Module Breakdown<a class="anchor" href="#detailed-module-breakdown" aria-label="Link to this section">#</a></h2>
+<details>
+<summary><b>📁 Module 1: <code>api/</code> - REST API Layer</b></summary><br/><p><strong>Purpose:</strong> Entry point for HTTP requests. Translates REST to domain operations.</p>
+<p><strong>Architecture Layer:</strong> Primary Adapter (Inbound)</p>
+<p><strong>Why Separate?</strong></p>
+<ul>
+<li>Framework independence (core doesn&#39;t know about JAX-RS)</li>
+<li>Can add gRPC/GraphQL adapters later</li>
+<li>API versioning without core changes</li>
+</ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">api/
+├── controllers/                 # JAX-RS REST endpoints
+│   ├── AlertWebhookController.java      # POST /api/v1/webhooks/alerts
+│   ├── DiagnosticController.java        # GET /api/v1/diagnostics/{id}
+│   ├── RecommendationController.java    # GET /api/v1/recommendations
+│   ├── SettingsController.java          # GET/PUT /api/v1/settings
+│   ├── StatsController.java             # GET /api/v1/stats
+│   ├── HealthController.java            # GET /api/v1/healthz
+│   ├── NotificationController.java      # POST /api/v1/notifications
+│   └── ChatController.java              # POST /api/v1/chat
+│
+├── dto/
+│   ├── request/                 # Inbound DTOs
+│   │   ├── AlertWebhookRequest.java     # Prometheus alert payload
+│   │   ├── RetriggerAnalysisRequest.java
+│   │   ├── FeedbackRequest.java
+│   │   └── SettingsUpdateRequest.java
+│   └── response/                # Outbound DTOs
+│       ├── AlertResponse.java
+│       ├── DiagnosticResponse.java
+│       ├── RecommendationResponse.java
+│       ├── HealthResponse.java
+│       ├── StatsResponse.java
+│       └── ErrorResponse.java
+│
+├── mappers/                     # DTO ↔ Domain conversion
+│   ├── AlertMapper.java
+│   ├── DiagnosticMapper.java
+│   └── RecommendationMapper.java
+│
+├── validators/                  # Request validation
+│   ├── AlertWebhookValidator.java
+│   └── SettingsValidator.java
+│
+└── filters/                     # JAX-RS filters
+    ├── AuthenticationFilter.java        # JWT/API key validation
+    ├── CorsFilter.java
+    └── RequestLoggingFilter.java</code></pre></div>
+</details><hr>
+<details>
+<summary><b>📁 Module 2: <code>core/</code> - Core Domain</b></summary><br/><p><strong>Purpose:</strong> Business logic, domain models, use cases. Framework-agnostic.</p>
+<p><strong>Architecture Layer:</strong> Core Domain (Hexagonal Center)</p>
+<p><strong>Why This Matters?</strong></p>
+<ul>
+<li>Pure business rules, no framework dependencies</li>
+<li>Testable without infrastructure</li>
+<li>Long-lived (survives framework changes)</li>
+</ul>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">core/
+├── domain/                      # Rich domain models (NOT anemic DTOs)
+│   ├── Alert.java               # Alert aggregate root
+│   ├── Diagnostic.java          # Diagnostic aggregate root
+│   ├── Recommendation.java      # Value object
+│   ├── EvidenceAssertion.java   # Value object
+│   ├── SystemHealth.java
+│   ├── LLMAnalysis.java
+│   ├── ValidationResult.java
+│   └── enums/
+│       ├── AlertSeverity.java   # critical, warning, info
+│       ├── AlertStatus.java     # firing, resolved
+│       ├── FaultDomain.java     # APP_CODE, K8S_CONFIG, JVM_CONFIG
+│       ├── DiagnosticStatus.java
+│       ├── ComponentStatus.java
+│       ├── LLMProviderType.java # CLAUDE, OLLAMA, BOB
+│       └── EvidenceSource.java
+│
+├── services/                    # PRIMARY PORTS (Use Case interfaces)
+│   ├── AlertService.java        # Alert ingestion and management
+│   ├── DiagnosticService.java   # Diagnostic orchestration
+│   ├── RecommendationService.java
+│   ├── NotificationService.java
+│   ├── HealthCheckService.java
+│   └── SettingsService.java
+│
+└── ports/                       # SECONDARY PORTS (Dependency contracts)
+    ├── repositories/            # Data persistence ports
+    │   ├── AlertRepository.java
+    │   ├── DiagnosticRepository.java
+    │   ├── RecommendationRepository.java
+    │   └── SettingsRepository.java
+    │
+    ├── llm/                     # LLM provider ports
+    │   ├── LLMProvider.java     # Interface for all LLM providers
+    │   └── ChatMemoryStore.java
+    │
+    ├── mcp/                     # MCP client ports
+    │   ├── McpClient.java
+    │   └── McpHealthChecker.java
+    │
+    └── notification/            # Notification channel ports
+        └── NotificationChannel.java</code></pre></div>
+</details><hr>
+<details>
+<summary><b>📁 Module 3: <code>infrastructure/</code> - Infrastructure Layer</b></summary><br/><p><strong>Purpose:</strong> Database, caching, persistence implementations.</p>
+<p><strong>Architecture Layer:</strong> Secondary Adapter (Outbound)</p>
+<p><strong>Singleton Pattern:</strong> DB repositories, CacheManager</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">infrastructure/
+├── persistence/
+│   ├── entities/                # JPA entities (anemic data models)
+│   │   ├── AlertEntity.java
+│   │   ├── DiagnosticEntity.java
+│   │   ├── RecommendationEntity.java
+│   │   ├── SystemHealthEntity.java
+│   │   ├── SettingsEntity.java
+│   │   └── BaseEntity.java      # Common: id, createdAt, updatedAt
+│   │
+│   ├── repositories/            # Implements core.ports.repositories
+│   │   ├── AlertRepositoryImpl.java         # @ApplicationScoped
+│   │   ├── DiagnosticRepositoryImpl.java    # @ApplicationScoped
+│   │   ├── RecommendationRepositoryImpl.java
+│   │   └── SettingsRepositoryImpl.java
+│   │
+│   ├── converters/              # JPA attribute converters
+│   │   ├── JsonbConverter.java              # JSONB ↔ Java Object
+│   │   └── AlertSeverityConverter.java      # Enum ↔ String
+│   │
+│   └── mappers/                 # Entity ↔ Domain mappers
+│       ├── AlertEntityMapper.java
+│       └── DiagnosticEntityMapper.java
+│
+├── vector/                      # pgvector integration
+│   ├── entities/
+│   │   └── EmbeddingEntity.java
+│   ├── repositories/
+│   │   └── VectorRepository.java
+│   ├── VectorStoreAdapter.java
+│   └── EmbeddingService.java
+│
+└── cache/                       # Caching layer
+    ├── CacheManager.java        # @ApplicationScoped (SINGLETON)
+    ├── CaffeineCache.java       # L1 local cache
+    └── RedisCache.java          # L2 distributed cache (optional)</code></pre></div>
+<p><strong>Why Singleton for Repositories?</strong></p>
+<ul>
+<li>Share database connection pool</li>
+<li>Resource optimization</li>
+<li>Lifecycle management by CDI</li>
+</ul>
+</details><hr>
+<details>
+<summary><b>📁 Module 4: <code>llm/</code> - LLM Integration</b></summary><br/><p><strong>Purpose:</strong> LangChain4J orchestration, multiple LLM provider support.</p>
+<p><strong>Architecture Layer:</strong> Secondary Adapter (Outbound)</p>
+<p><strong>Singleton Pattern:</strong> LLM providers (expensive initialization, HTTP client reuse)</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">llm/
+├── orchestration/               # LangChain4J pipelines
+│   ├── DiagnosticPipeline.java
+│   ├── ValidationPipeline.java
+│   ├── RagPipeline.java
+│   └── ChatPipeline.java
+│
+├── providers/                   # Implements core.ports.llm.LLMProvider
+│   ├── ClaudeProvider.java      # @ApplicationScoped (SINGLETON)
+│   ├── OllamaProvider.java      # @ApplicationScoped (SINGLETON)
+│   ├── BobProvider.java         # @ApplicationScoped (SINGLETON)
+│   ├── AbstractLLMProvider.java # Base class
+│   └── factory/
+│       └── LLMProviderFactory.java  # Factory pattern
+│
+├── prompts/                     # Prompt engineering
+│   ├── PromptTemplateLoader.java
+│   ├── DiagnosticPrompts.java
+│   ├── ValidationPrompts.java
+│   ├── CriticPrompts.java
+│   └── ContextEngineeringPrompts.java
+│
+├── tools/                       # LangChain4J @Tool annotations for MCP
+│   ├── KubernetesMcpTool.java
+│   ├── CryostatMcpTool.java
+│   └── KruizeMcpTool.java
+│
+├── parsers/                     # LLM output parsers
+│   ├── StructuredOutputParser.java
+│   ├── DiagnosticOutputParser.java
+│   └── ValidationOutputParser.java
+│
+└── memory/                      # Chat memory management
+    ├── ChatMemoryStoreAdapter.java
+    └── ConversationContext.java</code></pre></div>
+<p><strong>Extensibility Example:</strong></p>
+<div class="code-block"><div class="code-head"><span class="code-lang">java</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs language-java"><span class="hljs-comment">// Adding new LLM provider (e.g., OpenAI)</span>
+<span class="hljs-meta">@ApplicationScoped</span>
+<span class="hljs-keyword">public</span> <span class="hljs-keyword">class</span> <span class="hljs-title class_">OpenAiProvider</span> <span class="hljs-keyword">implements</span> <span class="hljs-title class_">LLMProvider</span> {
+    <span class="hljs-meta">@Override</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-type">boolean</span> <span class="hljs-title function_">supports</span><span class="hljs-params">(String providerName)</span> {
+        <span class="hljs-keyword">return</span> <span class="hljs-string">&quot;openai&quot;</span>.equalsIgnoreCase(providerName);
+    }
+    
+    <span class="hljs-meta">@Override</span>
+    <span class="hljs-keyword">public</span> <span class="hljs-type">String</span> <span class="hljs-title function_">generate</span><span class="hljs-params">(String prompt)</span> {
+        <span class="hljs-comment">// OpenAI implementation</span>
+    }
+}
+<span class="hljs-comment">// Factory automatically picks it up via CDI</span></code></pre></div>
+</details><hr>
+<details>
+<summary><b>📁 Module 5: <code>mcp/</code> - MCP Server Integration</b></summary><br/><p><strong>Purpose:</strong> Dynamic MCP server integration — health checks, context collection, and response formatting for all configured MCP servers (Kubernetes, Kruize, Cryostat, Quarkus, Async Profiler, JMX, Filesystem).</p>
+<p><strong>Architecture Layer:</strong> Secondary Adapter (Outbound)</p>
+<p><strong>Key Design:</strong> Servers are configured via <code>mcp.json</code> (not hardcoded). At startup, <code>McpStartup</code> loads the JSON, and <code>McpRegistry</code> creates one <code>McpClient</code> per server entry. Health checks, server discovery, and tool metadata are all driven by the JSON config.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">mcp/
+├── McpRegistry.java             # @ApplicationScoped — ConcurrentHashMap&lt;String, McpClient&gt;
+│                                 # Populated at startup from mcp.json via init(McpSettings)
+│
+├── McpClient.java               # Plain (non-CDI) per-server client, built by McpRegistry
+│                                 # checkHealth() → HTTP GET to healthCheck.url → ComponentHealthDto
+│
+├── McpStartup.java              # @ApplicationScoped — observes StartupEvent (priority 25)
+│                                 # Loads mcp.json → validates → populates McpRegistry
+│                                 # Failure is non-fatal (logs warning, marks registry failed)
+│
+├── McpContextCollector.java     # @ApplicationScoped — collects diagnostic context from MCP servers
+│                                 # Platform-aware: cluster path vs VM path
+│                                 # Uses JSON-RPC 2.0 over HTTP with SSE response parsing
+│
+├── config/
+│   ├── McpSettings.java         # Jackson-deserialized record model of mcp.json
+│   │                             # Nested records: ServerConfig, ToolConfig, HealthCheckConfig
+│   │                             # Bean Validation annotations for startup validation
+│   │
+│   └── McpSettingsLoader.java   # @ApplicationScoped — reads mcp.json file path from
+│                                 # causa.mcp.config-file property, deserializes + validates
+│
+├── package-info.java            # Package javadoc
+│
+└── util/
+    ├── McpResponseFormatter.java # Static formatter registry keyed by serverName:toolName
+    │                             # Post-processes known tool responses (e.g. pod status summary)
+    │                             # Unknown tools pass through unchanged
+    │
+    └── LibertyLogsContextCollector.java
+                                  # VM platform helper — discovers and reads Liberty log files
+                                  # (messages.log, verbosegc, FFDC) via Filesystem MCP
+                                  # Applies time-window and severity filtering</code></pre></div>
+<p><strong>MCP Config JSON files</strong> (<code>deployment/kubernetes/base/mcp-config/</code>):</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>File</th>
+<th>Servers</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cluster</td>
+<td><code>mcp-cluster-default.json</code></td>
+<td>Kubernetes, Kruize, Cryostat</td>
+</tr>
+<tr>
+<td>Developer</td>
+<td><code>mcp-developer-default.json</code></td>
+<td>Kubernetes, Kruize, Quarkus, Async Profiler</td>
+</tr>
+<tr>
+<td>VM</td>
+<td><code>mcp-vm-default.json</code></td>
+<td>JMX, Filesystem</td>
+</tr>
+</tbody></table></div>
+</details><hr>
+<details>
+<summary><b>📁 Module 6: <code>validation/</code> - Validation Engine</b></summary><br/><p><strong>Purpose:</strong> Hybrid validation (LLM evidence + deterministic rules).</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">validation/
+├── HybridValidationEngine.java  # Orchestrates both passes
+│
+├── rules/                       # Deterministic rule-based validation
+│   ├── ValidationRule.java      # Interface
+│   ├── OomMismatchRule.java
+│   ├── GcThresholdRule.java
+│   ├── MemoryUtilizationRule.java
+│   └── RuleEngine.java
+│
+├── evidence/                    # LLM evidence validation
+│   ├── EvidenceValidator.java
+│   ├── AssertionExtractor.java
+│   └── CitationVerifier.java
+│
+└── critic/                      # LLM-as-judge validation
+    ├── CriticEngine.java
+    └── CriticScoringModel.java</code></pre></div>
+</details><hr>
+<details>
+<summary><b>📁 Module 7: <code>rag/</code> - RAG Pipeline</b></summary><br/><p><strong>Purpose:</strong> Retrieval-Augmented Generation for context.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">rag/
+├── chunking/                    # Document chunking strategies
+│   ├── ChunkingStrategy.java
+│   ├── ContextAwareChunker.java
+│   └── TokenLimitChunker.java
+│
+├── retrieval/                   # Context retrieval
+│   ├── ContextRetriever.java
+│   ├── SimilaritySearcher.java   # Uses pgvector
+│   └── HybridSearcher.java       # Keyword + vector
+│
+├── ingestion/                   # Data ingestion
+│   ├── DataIngester.java
+│   ├── MetricsIngester.java
+│   ├── LogsIngester.java
+│   └── EventsIngester.java
+│
+└── compression/                 # Context compression for token limits
+    ├── ContextCompressor.java
+    └── SummarizationCompressor.java</code></pre></div>
+</details><hr>
+<details>
+<summary><b>📁 Module 8: <code>notification/</code> - Notification Integration</b></summary><br/><p><strong>Purpose:</strong> Multi-channel notifications (Slack, Jira, Datadog, Concert).</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">notification/
+├── channels/                    # Implements core.ports.notification.NotificationChannel
+│   ├── SlackNotifier.java       # @ApplicationScoped
+│   ├── JiraNotifier.java        # @ApplicationScoped
+│   ├── DatadogNotifier.java     # @ApplicationScoped
+│   ├── ConcertNotifier.java     # @ApplicationScoped
+│   └── AbstractNotifier.java    # Base with retry logic
+│
+├── formatters/
+│   ├── SlackMessageFormatter.java
+│   ├── JiraTicketFormatter.java
+│   └── MarkdownFormatter.java
+│
+└── factory/
+    └── NotificationChannelFactory.java</code></pre></div>
+</details><hr>
+<details>
+<summary><b>📁 Module 9: <code>config/</code> - Configuration Management ⭐</b></summary><br/><p><strong>Purpose:</strong> In-memory caches backed by three DB tables; startup seeding from ENV/application.yml.</p>
+<p><strong>Implementation:</strong> <code>@ApplicationScoped</code> beans — one cache per config domain.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">config/
+├── AppConfig.java           # Generic key-value cache (generic_configs table)
+├── LlmConfigCache.java      # LLM provider cache (llm_configs table)
+│                             # AtomicReference&lt;List&lt;LlmConfig&gt;&gt; + AtomicReference&lt;LlmConfig&gt; (active)
+├── ExternalConfigCache.java # Observability + Integration cache (external_configs table)
+│                             # AtomicReference&lt;Map&lt;PlatformCategory, List&lt;ExternalConfig&gt;&gt;&gt;
+└── ConfigStartup.java       # Startup bean — seeds all three caches at boot</code></pre></div>
+<p><strong>Cache invalidation:</strong> <code>ConfigCacheListener</code> subscribes to the PostgreSQL <code>config_cache_channel</code> via <code>LISTEN/NOTIFY</code>. Any write to <code>generic_configs</code>, <code>llm_configs</code>, or <code>external_configs</code> triggers a <code>pg_notify</code> (via DDL triggers), which causes all pods to call <code>cache.refresh()</code> without a restart.</p>
+<p><strong>API surface:</strong> All writes go through <code>ConfigService</code>, <code>LlmConfigService</code>, and <code>ExternalConfigService</code>. Reads are served from cache — no DB queries on the read path.</p>
+</details><hr>
+<details>
+<summary><b>📁 Module 10: <code>security/</code> - Security Module ⭐</b></summary><br/><p><strong>Purpose:</strong> Authentication, authorization, secrets management.</p>
+<p><strong>Singleton Pattern:</strong> <code>SecretManager</code> (caches decrypted secrets)</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">security/
+├── authentication/
+│   ├── AuthenticationService.java
+│   ├── JwtAuthenticator.java
+│   ├── ApiKeyAuthenticator.java
+│   └── MtlsAuthenticator.java
+│
+├── authorization/
+│   ├── AuthorizationService.java
+│   └── RbacPolicy.java
+│
+├── secrets/
+│   ├── SecretManager.java       # ⭐ SINGLETON (@ApplicationScoped)
+│   │                            # Loads from K8s secrets, Vault
+│   │                            # Caches decrypted values
+│   │                            # NEVER logs secret values
+│   ├── K8sSecretProvider.java
+│   ├── VaultSecretProvider.java # Optional
+│   └── EncryptionService.java
+│
+└── audit/
+    ├── AuditLogger.java
+    └── AuditEvent.java</code></pre></div>
+</details><hr>
+<details>
+<summary><b>📁 Module 11: <code>common/</code> - Utilities & Constants</b></summary><br/><p><strong>Purpose:</strong> Shared constants, utilities, exceptions.</p>
+<p><strong>NO MAGIC STRINGS POLICY:</strong> All literals must be named constants.</p>
+<div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">common/
+├── constants/                   # All application constants
+│   ├── ApiConstants.java        # API paths, headers, media types
+│   ├── ErrorConstants.java      # Error codes, messages
+│   ├── ConfigConstants.java     # Configuration keys
+│   ├── DatabaseConstants.java   # Table/column names
+│   ├── LLMConstants.java        # LLM defaults
+│   ├── McpConstants.java        # MCP identifiers
+│   └── ValidationConstants.java # Thresholds, rules
+│
+├── utils/                       # Utility classes (final + private constructor)
+│   ├── JsonUtils.java           # JSON serialization/deserialization
+│   ├── DateTimeUtils.java       # ISO formatting, parsing
+│   ├── MetricsUtils.java
+│   ├── StringUtils.java
+│   ├── ValidationUtils.java
+│   └── RetryUtils.java
+│
+└── exceptions/                  # Custom exception hierarchy
+    ├── CausaException.java      # Base checked exception
+    ├── CausaRuntimeException.java
+    ├── LLMProviderException.java
+    ├── McpConnectionException.java
+    ├── ValidationException.java
+    ├── ConfigurationException.java
+    ├── AuthenticationException.java
+    └── DataAccessException.java</code></pre></div>
+</details><hr>
+<h2 id="supporting-directories">Supporting Directories<a class="anchor" href="#supporting-directories" aria-label="Link to this section">#</a></h2>
+<details>
+<summary><b>🗄️ Database Migrations</b></summary><br/><div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">src/main/resources/db/migration/
+├── V1.0.0__create_alerts_table.sql
+├── V1.0.1__create_diagnostics_table.sql
+├── V1.0.2__create_recommendations_table.sql
+├── V1.0.3__create_system_health_table.sql
+├── V1.0.4__create_causa_configs_table.sql
+├── V1.0.5__enable_pgvector_extension.sql
+├── V1.0.6__create_vector_embeddings_table.sql
+├── V1.0.7__create_indexes.sql
+└── V1.0.8__seed_default_configs.sql</code></pre></div>
+</details><hr>
+<details>
+<summary><b>🚢 Deployment</b></summary><br/><div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">deployment/
+├── kubernetes/
+│   ├── base/                    # Kustomize base
+│   │   └── mcp-config/          # MCP server configuration (JSON profiles)
+│   │       ├── mcp-cluster-default.json
+│   │       ├── mcp-developer-default.json
+│   │       └── mcp-vm-default.json
+│   └── overlays/                # Environment overlays (dev/staging/prod)
+├── helm/                        # Helm charts
+└── prometheus/                  # Alert configurations</code></pre></div>
+</details><hr>
+<details>
+<summary><b>🔨 Scripts</b></summary><br/><div class="code-block"><div class="code-head"><span class="code-lang">text</span><button class="copy-btn" type="button" aria-label="Copy code to clipboard">Copy</button></div><pre><code class="hljs">scripts/
+├── db/
+│   ├── init-db.sh
+│   └── seed-data.sh
+├── local-dev/
+│   ├── start-postgres.sh
+│   ├── start-ollama.sh
+│   ├── setup-mcp-servers.sh
+│   └── generate-secrets.sh
+└── migration/
+    ├── generate-migration.sh
+    └── validate-migrations.sh</code></pre></div>
+</details><hr>
+<h2 id="conclusion">Conclusion<a class="anchor" href="#conclusion" aria-label="Link to this section">#</a></h2>
+<p>This architecture provides:</p>
+<p>✅ <strong>Scalability:</strong> Horizontal scaling via Kubernetes<br>✅ <strong>Testability:</strong> Hexagonal architecture enables comprehensive testing<br>✅ <strong>Extensibility:</strong> Add LLM providers, MCP servers, notification channels easily<br>✅ <strong>Maintainability:</strong> Clear separation of concerns, constants, utilities<br>✅ <strong>Security:</strong> Centralized secrets management, RBAC<br>✅ <strong>Performance:</strong> Multi-layer caching, connection pooling, singleton patterns<br>✅ <strong>Observability:</strong> Health checks, metrics, audit logging  </p>
+<hr>
+<p><strong>End of Document</strong></p>
+
+    </div>
+    <div class="pager"><a class="prev" href="alert-module.html"><span>Previous</span>Alert Module Architecture</a><a class="next" href="llm-module.html"><span>Next</span>LLM Module Architecture</a></div>
+  </article>
+  <aside class="docs-toc" aria-label="On this page"><p class="toc-title">On this page</p><ul><li class="d2"><a href="#table-of-contents">Table of Contents</a></li><li class="d2"><a href="#executive-summary">Executive Summary</a></li><li class="d3"><a href="#key-architectural-decisions">Key Architectural Decisions</a></li><li class="d2"><a href="#architecture-decision">Architecture Decision</a></li><li class="d3"><a href="#context">Context</a></li><li class="d3"><a href="#decision">Decision</a></li><li class="d2"><a href="#architectural-style-hexagonal-architecture">Architectural Style: Hexagonal Architecture</a></li><li class="d3"><a href="#core-principles">Core Principles</a></li><li class="d3"><a href="#benefits-for-causa">Benefits for Causa</a></li><li class="d2"><a href="#module-overview">Module Overview</a></li><li class="d2"><a href="#project-structure-high-level">Project Structure (High-Level)</a></li><li class="d2"><a href="#detailed-module-breakdown">Detailed Module Breakdown</a></li><li class="d2"><a href="#supporting-directories">Supporting Directories</a></li><li class="d2"><a href="#conclusion">Conclusion</a></li></ul></aside>
+</div>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="../../index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="../../index.html#how">How it works</a></li>
+        <li><a href="../../index.html#demo">RCA simulator</a></li>
+        <li><a href="../../index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="../../index.html#integrations">Integrations</a></li>
+        <li><a href="../../index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="../../docs/getting-started.html">Getting started</a></li>
+        <li><a href="../../docs/index.html">All documentation</a></li>
+        <li><a href="../../docs/api/index.html">API reference</a></li>
+        <li><a href="../../docs/tunables/index.html">Configuration</a></li>
+        <li><a href="../../docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="../../about.html">About</a></li>
+        <li><a href="../../contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · 351368d</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="../../assets/js/main.js"></script>
+<script defer src="../../assets/js/vendor/mermaid.min.js"></script>
+<script defer src="../../assets/js/docs.js"></script>
+</body>
+</html>

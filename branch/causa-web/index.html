@@ -20,7 +20,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>351368d</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>ef224bb</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="./index.html" aria-label="Causa home">
@@ -31,7 +31,7 @@
       <a href="./index.html#how" aria-current="page">Product</a>
       <a href="./index.html#demo">Simulator</a>
       <a href="./index.html#compare">Compare</a>
-      <a href="./docs/getting-started.html">Getting started</a>
+      <a href="./getting-started.html">Getting started</a>
       <a href="./docs/index.html">Docs</a>
       <a href="./about.html">About</a>
       <a href="./contact.html">Contact</a>
@@ -48,7 +48,7 @@
         <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
         <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
       </button>
-      <a class="btn btn-primary btn-sm hide-sm" href="./docs/getting-started.html">Get started</a>
+      <a class="btn btn-primary btn-sm hide-sm" href="./getting-started.html">Get started</a>
       <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
       </button>
@@ -60,11 +60,11 @@
 <section class="hero" id="top">
   <div class="container hero-inner">
     <div>
-      <a class="pill" href="./docs/getting-started.html"><span class="dot" aria-hidden="true"></span>Open source · Apache 2.0 · Quarkus + MCP</a>
+      <a class="pill" href="./getting-started.html"><span class="dot" aria-hidden="true"></span>Open source · Apache 2.0 · Quarkus + MCP</a>
       <h1>From alert to <em>root cause</em> before you open a dashboard.</h1>
       <p class="lead">Causa is an AI agent that picks up Prometheus alerts, gathers logs, events, JVM and JFR data from your cluster through MCP servers, and returns an evidence-backed diagnosis with prioritized fixes.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="./docs/getting-started.html">Get started
+        <a class="btn btn-primary" href="./getting-started.html">Get started
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn btn-secondary" href="#demo">Watch a simulated RCA</a>
       </div>
@@ -236,7 +236,7 @@
       </div>
       <div class="sim-foot"><span id="sim-status">Idle</span><span>Simulation · illustrative data, no cluster involved</span></div>
     </div>
-    <p class="sim-note">Want the real thing? <a href="./docs/getting-started.html">Install Causa on Kind in one command</a> and trigger a chaos workload.</p>
+    <p class="sim-note">Want the real thing? <a href="./getting-started.html">Install Causa on Kind in one command</a> and trigger a chaos workload.</p>
   </div>
 </section>
 
@@ -429,7 +429,7 @@
       <details><summary>Which LLM providers are supported?</summary><div class="ans"><p>Claude on Vertex AI (<code>vertex-ai-anthropic</code>), the Anthropic API (<code>anthropic</code>) and IBM Bob (<code>bob</code>, IBM internal). Ollama is planned. See the <a href="./docs/llm/llm-config-options.html">LLM configuration guide</a>.</p></div></details>
       <details><summary>How do I stop it analysing the same pod repeatedly?</summary><div class="ans"><p>A 15-minute per-pod cooldown is on by default. Change it, the minimum severity and the ignored namespaces through the <a href="./docs/tunables/alerts.html">alert tunables</a>, live, with no restart.</p></div></details>
       <details><summary>Is it only for memory problems?</summary><div class="ans"><p>The shipped alert rules cover high memory, OOMKilled, CrashLoopBackOff, CPU throttling and frequent restarts. Anomaly classification today focuses on OOM and GC behaviour. More rulesets are added over time.</p></div></details>
-      <details><summary>What do I need to run it?</summary><div class="ans"><p>A Kubernetes or OpenShift cluster, PostgreSQL with pgvector, the MCP servers you want and one LLM credential. The installer provisions a local Kind cluster with everything in one command. See <a href="./docs/getting-started.html">Getting started</a>.</p></div></details>
+      <details><summary>What do I need to run it?</summary><div class="ans"><p>A Kubernetes or OpenShift cluster, PostgreSQL with pgvector, the MCP servers you want and one LLM credential. The installer provisions a local Kind cluster with everything in one command. See <a href="./getting-started.html">Getting started</a>.</p></div></details>
       <details><summary>Is it production ready?</summary><div class="ans"><p>Causa is under active development. The project is open about gaps: for example, its own validation strategy documents confidence-score and MCP-failure testing work in progress. Evaluate it on non-critical workloads first.</p></div></details>
       <details><summary>What is the license?</summary><div class="ans"><p>Apache License 2.0. Contributions are welcome through GitHub pull requests.</p></div></details>
     </div>
@@ -443,7 +443,7 @@
       <h2>Run your first RCA in about ten minutes</h2>
       <p>Install on a local Kind cluster, label a Java workload, and let a chaos workload trigger a real diagnosis.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="./docs/getting-started.html">Read the getting started guide</a>
+        <a class="btn btn-primary" href="./getting-started.html">Read the getting started guide</a>
         <a class="btn btn-secondary" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
       </div>
       <div class="install">
@@ -480,7 +480,7 @@ cd installer
     <nav aria-label="Documentation">
       <h2>Documentation</h2>
       <ul>
-        <li><a href="./docs/getting-started.html">Getting started</a></li>
+        <li><a href="./getting-started.html">Getting started</a></li>
         <li><a href="./docs/index.html">All documentation</a></li>
         <li><a href="./docs/api/index.html">API reference</a></li>
         <li><a href="./docs/tunables/index.html">Configuration</a></li>
@@ -500,7 +500,7 @@ cd installer
   </div>
   <div class="container footer-bottom">
     <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
-    <span class="muted">Branch causa-web · 351368d</span>
+    <span class="muted">Branch causa-web · ef224bb</span>
     <a href="#main" class="to-top">Back to top</a>
   </div>
 </footer>

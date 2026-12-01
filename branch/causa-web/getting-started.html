@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Getting started · Causa</title>
+<meta name="description" content="How Causa works in six steps: install, set up the Prometheus rule, label your workloads, and get an RCA report via Causa-MCP or the Causa API when an application crashes.">
+<meta name="site-root" content="./">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Causa">
+<meta property="og:title" content="Getting started · Causa">
+<meta property="og:description" content="How Causa works in six steps: install, set up the Prometheus rule, label your workloads, and get an RCA report via Causa-MCP or the Causa API when an application crashes.">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://shekhar316.github.io/causa-backend/branch/causa-web/getting-started.html"><meta property="og:url" content="https://shekhar316.github.io/causa-backend/branch/causa-web/getting-started.html">
+<link rel="icon" type="image/svg+xml" href="./assets/img/favicon.svg">
+<script>(function(){var d=document.documentElement;try{var s=localStorage.getItem('causa-theme');d.dataset.theme=s||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');}catch(e){}d.classList.add('js');})();</script>
+<link rel="stylesheet" href="./assets/css/site.css">
+<meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>ef224bb</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="./index.html" aria-label="Causa home">
+      <svg class="brand-mark" viewBox="0 0 32 32" width="30" height="30" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+      <span class="brand-name">Causa</span>
+    </a>
+    <nav class="nav" id="site-nav" aria-label="Primary">
+      <a href="./index.html#how">Product</a>
+      <a href="./index.html#demo">Simulator</a>
+      <a href="./index.html#compare">Compare</a>
+      <a href="./getting-started.html" aria-current="page">Getting started</a>
+      <a href="./docs/index.html">Docs</a>
+      <a href="./about.html">About</a>
+      <a href="./contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="search-btn" type="button" data-search-open aria-label="Search the site and docs">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+        <span class="search-label">Search</span><kbd>/</kbd>
+      </button>
+      <a class="icon-btn gh" href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer" aria-label="Causa on GitHub">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.52 2.34 1.08 2.9.83.09-.64.35-1.08.63-1.33-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 015 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0012 2z"/></svg>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="i-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 019.5 3.5a8.5 8.5 0 1011 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm hide-sm" href="./getting-started.html">Get started</a>
+      <button class="icon-btn nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="site-nav">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="page-hero">
+  <div class="container">
+    <span class="eyebrow">Getting started</span>
+    <h1>From install to your first RCA in six steps.</h1>
+    <p>Here is the whole journey at a glance. The installer takes care of the setup, and the demo can play out the whole story on dummy workloads.</p>
+    <div class="hero-cta" style="margin:28px 0 0">
+      <a class="btn btn-primary" href="#try-demo">Try it with the demo
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="btn btn-secondary" href="./docs/getting-started.html">Read the full guide</a>
+    </div>
+  </div>
+</section>
+
+<!-- Flow diagram -->
+<section class="section" style="padding-bottom:24px">
+  <div class="container">
+    <div class="section-head reveal" style="margin-bottom:40px">
+      <span class="eyebrow">The big picture</span>
+      <h2>How Causa gets from alert to answer</h2>
+    </div>
+
+    <ol class="gs-flow reveal" aria-label="Causa workflow in six steps">
+      <li class="gs-node"><a href="#step-1">
+        <span class="gs-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7l10-5z"/><path d="m2 17 10 5 10-5M2 12l10 5 10-5"/></svg></span>
+        <b>1</b><span>Install Causa</span></a></li>
+      <li class="gs-node"><a href="#step-2">
+        <span class="gs-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+        <b>2</b><span>Set up Prometheus rule</span></a></li>
+      <li class="gs-node"><a href="#step-3">
+        <span class="gs-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></span>
+        <b>3</b><span>Label your workloads</span></a></li>
+      <li class="gs-node"><a href="#step-4">
+        <span class="gs-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg></span>
+        <b>4</b><span>Causa monitors your workloads</span></a></li>
+      <li class="gs-node gs-node-bad"><a href="#step-5">
+        <span class="gs-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3.3.4 1.1 1.4 2.3 2.5 2.8z"/></svg></span>
+        <b>5</b><span>Application crashes</span></a></li>
+      <li class="gs-node gs-node-ok"><a href="#step-6">
+        <span class="gs-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg></span>
+        <b>6</b><span>Check the RCA report</span></a></li>
+
+      <li class="gs-band gs-band-installer"><span>Done by the installer</span></li>
+      <li class="gs-band gs-band-you3"><span>You, once per workload</span></li>
+      <li class="gs-band gs-band-auto"><span>Automatic</span></li>
+      <li class="gs-band gs-band-you6"><span>You</span></li>
+      <li class="gs-band gs-band-demo"><span><strong>causa-demos</strong> sets up dummy workloads and simulates steps 1 to 5</span></li>
+    </ol>
+  </div>
+</section>
+
+<!-- Step details -->
+<section class="section" style="padding-top:32px">
+  <div class="container">
+    <div class="gs-steps">
+
+      <article class="gs-step reveal" id="step-1">
+        <div class="gs-num">1</div>
+        <div class="card gs-body">
+          <div class="gs-head"><h3>Install Causa</h3><span class="badge ok">Done by installer</span></div>
+          <p>One command provisions a local Kind cluster (or targets an existing OpenShift cluster) and deploys Causa, its MCP servers, PostgreSQL and the Prometheus stack. Then point Causa at your LLM provider through the config API.</p>
+          <pre><code>git clone https://github.com/causaai/installer.git
+cd installer &amp;&amp; ./install.sh</code></pre>
+          <p class="gs-links">
+            <a href="./docs/getting-started.html#2-prerequisites">Prerequisites</a>
+            <a href="./docs/getting-started.html#3-install-causa">Install on Kind or OpenShift</a>
+            <a href="./docs/getting-started.html#4-configure-the-llm-provider">Configure your LLM</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="gs-step reveal" id="step-2">
+        <div class="gs-num">2</div>
+        <div class="card gs-body">
+          <div class="gs-head"><h3>Set up the Prometheus rule</h3><span class="badge ok">Done by installer</span></div>
+          <p>The installer applies a <code>PrometheusRule</code> with five alerts (high memory, OOMKilled, CrashLoopBackOff, CPU throttling, frequent restarts) and wires Alertmanager to Causa's webhook. You only touch this if you onboard a workload in a different namespace.</p>
+          <pre><code>kubectl get prometheusrule -n causa-rca</code></pre>
+          <p class="gs-links">
+            <a href="./docs/getting-started.html#enable-prometheus-alerting">Alert rules in detail</a>
+            <a href="./docs/architecture/alert-module.html">Alert module</a>
+            <a href="./docs/tunables/alerts.html">Alert tunables</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="gs-step reveal" id="step-3">
+        <div class="gs-num">3</div>
+        <div class="card gs-body">
+          <div class="gs-head"><h3>Label your workloads</h3><span class="badge warn">Your one manual step</span></div>
+          <p>Every Causa alert rule filters on one label, so pods without it are ignored. Add it to your Deployment's pod template and Causa starts watching it.</p>
+          <pre><code># spec.template.metadata.labels
+causa.ai/monitoring: "true"</code></pre>
+          <p class="gs-links">
+            <a href="./docs/getting-started.html#5-onboard-a-java-workload">Onboard a Java workload</a>
+            <a href="./docs/getting-started.html#enable-jafra-continuous-profiling">Optional: continuous profiling with Jafra</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="gs-step reveal" id="step-4">
+        <div class="gs-num">4</div>
+        <div class="card gs-body">
+          <div class="gs-head"><h3>Causa starts monitoring your workloads</h3><span class="badge info">Automatic</span></div>
+          <p>Prometheus scrapes your labelled pods and evaluates the alert rules continuously. Nothing to run, nothing to watch. Causa stays quiet until a rule fires.</p>
+          <p class="gs-links">
+            <a href="./docs/getting-started.html#7-verify-everything-is-working">Verify everything is working</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="gs-step reveal" id="step-5">
+        <div class="gs-num gs-num-bad">5</div>
+        <div class="card gs-body">
+          <div class="gs-head"><h3>Your application crashes</h3><span class="badge info">Automatic</span></div>
+          <p>An OOMKill, crash loop or runaway memory usage fires an alert. Alertmanager posts it to Causa, which gathers pod state, logs, events, JVM metrics and memory trends through its MCP servers, then runs the analysis with your chosen LLM and validates each claim against the evidence. A 15-minute cooldown prevents duplicate analyses.</p>
+          <p class="gs-links">
+            <a href="./docs/architecture/rca-generation-flow.html">How an RCA is generated</a>
+            <a href="./docs/api/alerts-api.html">Alerts API</a>
+          </p>
+        </div>
+      </article>
+
+      <article class="gs-step reveal" id="step-6">
+        <div class="gs-num gs-num-ok">6</div>
+        <div class="card gs-body">
+          <div class="gs-head"><h3>Check the RCA report</h3><span class="badge info">Your choice of two ways</span></div>
+          <p>Ask your AI assistant through <strong>Causa-MCP</strong>, or call the <strong>Causa API</strong> directly.</p>
+          <div class="grid grid-2" style="gap:14px;margin-top:6px">
+            <div class="gs-option">
+              <h4>Causa-MCP</h4>
+              <p>Works in Bob, Claude Code, Cursor and any MCP client. Just ask:</p>
+              <pre><code>Why is the quarkus-perf app crashing?</code></pre>
+              <p class="gs-meta">Tools: <code>initiate_rca</code>, <code>get_rca_status</code>, <code>get_rca_result</code></p>
+              <p class="gs-links"><a href="./docs/getting-started.html#6-connect-your-ai-assistant">Connect your AI assistant</a></p>
+            </div>
+            <div class="gs-option">
+              <h4>Causa API</h4>
+              <p>Fetch diagnostics from the REST API:</p>
+              <pre><code>curl $CAUSA_URL/api/v1/diagnostics</code></pre>
+              <p class="gs-meta">Returns root cause, evidence and fix recommendations.</p>
+              <p class="gs-links"><a href="./docs/api/diagnostics-api.html">Diagnostics API</a><a href="./docs/api/index.html">API reference</a></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- Demo -->
+<section class="section alt" id="try-demo">
+  <div class="container">
+    <div class="gs-demo reveal">
+      <div>
+        <span class="eyebrow">Fastest way to see it</span>
+        <h2 style="font-size:clamp(1.6rem,2.8vw,2.1rem)">Don't have a workload yet? Run the demo.</h2>
+        <p>The <strong>causa-demos</strong> repository installs the stack, deploys a dummy Quarkus workload (<code>quarkus-perf</code>) that fills its heap until it is OOMKilled, and registers Causa-MCP with your IDE. It covers steps 1 to 5 for you, so all that is left is step 6: ask what went wrong.</p>
+        <div class="hero-cta" style="margin:20px 0 0">
+          <a class="btn btn-primary" href="./docs/getting-started.html#8-run-a-demo-end-to-end">Demo walkthrough</a>
+          <a class="btn btn-secondary" href="https://github.com/causaai/causa-demos" target="_blank" rel="noopener noreferrer">causa-demos on GitHub ↗</a>
+        </div>
+      </div>
+      <pre><code>git clone https://github.com/causaai/causa-demos.git
+cd causa-demos/quarkus-rca
+cp llm.env.example llm.env   # add your LLM creds
+./demo.sh</code></pre>
+    </div>
+  </div>
+</section>
+
+<!-- Go deeper -->
+<section class="section">
+  <div class="container">
+    <div class="section-head reveal" style="margin-bottom:40px">
+      <span class="eyebrow">Go deeper</span>
+      <h2>Detailed guides and reference</h2>
+      <p>When you need the full steps, this is where to look.</p>
+    </div>
+    <div class="grid grid-3 reveal">
+      <a class="card gs-link-card" href="./docs/getting-started.html"><h3>Full getting-started guide</h3><p>Prerequisites, Kind and OpenShift install, LLM setup, onboarding, verification and tear-down.</p></a>
+      <a class="card gs-link-card" href="./docs/architecture/rca-generation-flow.html"><h3>Architecture</h3><p>How alerts, MCP servers and the LLM pipeline fit together to produce an RCA.</p></a>
+      <a class="card gs-link-card" href="./docs/llm/llm-config-options.html"><h3>LLM providers</h3><p>Vertex AI, Anthropic and IBM Bob configuration, plus runtime options.</p></a>
+      <a class="card gs-link-card" href="./docs/api/index.html"><h3>API reference</h3><p>Diagnostics, alerts, configs and health endpoints, with OpenAPI and Postman.</p></a>
+      <a class="card gs-link-card" href="./docs/tunables/index.html"><h3>Configuration</h3><p>Alert, app, LLM and MCP settings you can adjust.</p></a>
+      <a class="card gs-link-card" href="./docs/skills/causa-mcp-skill.html"><h3>Causa-MCP and skills</h3><p>Teach your AI assistant to trigger and read RCAs.</p></a>
+    </div>
+    <p style="text-align:center;margin-top:28px"><a href="./docs/index.html">Browse all documentation →</a></p>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="./index.html" aria-label="Causa home">
+        <svg class="brand-mark" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><g fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 9.5v5m0 0l-6 5m6-5l6 5"/><circle cx="16" cy="7.5" r="2" fill="#fff"/><circle cx="10" cy="22" r="2" fill="#fff"/><circle cx="22" cy="22" r="2"/><circle cx="10" cy="22" r="4.6" opacity=".55"/></g></svg>
+        <span class="brand-name">Causa</span>
+      </a>
+      <p>AI root cause analysis for Java workloads on Kubernetes. From Prometheus alert to evidence-backed diagnosis and prioritized fixes.</p>
+      <p class="muted small">Open source under the Apache 2.0 license.</p>
+    </div>
+    <nav aria-label="Product">
+      <h2>Product</h2>
+      <ul>
+        <li><a href="./index.html#how">How it works</a></li>
+        <li><a href="./index.html#demo">RCA simulator</a></li>
+        <li><a href="./index.html#compare">Manual vs Claude + MCP vs Causa</a></li>
+        <li><a href="./index.html#integrations">Integrations</a></li>
+        <li><a href="./index.html#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Documentation">
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="./getting-started.html">Getting started</a></li>
+        <li><a href="./docs/index.html">All documentation</a></li>
+        <li><a href="./docs/api/index.html">API reference</a></li>
+        <li><a href="./docs/tunables/index.html">Configuration</a></li>
+        <li><a href="./docs/architecture/rca-generation-flow.html">Architecture</a></li>
+      </ul>
+    </nav>
+    <nav aria-label="Community">
+      <h2>Project</h2>
+      <ul>
+        <li><a href="./about.html">About</a></li>
+        <li><a href="./contact.html">Contact</a></li>
+        <li><a href="https://github.com/causaai/causa" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=bug" target="_blank" rel="noopener noreferrer">Report a bug</a></li>
+        <li><a href="https://github.com/causaai/causa/issues/new?labels=enhancement" target="_blank" rel="noopener noreferrer">Request a feature</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="container footer-bottom">
+    <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
+    <span class="muted">Branch causa-web · ef224bb</span>
+    <a href="#main" class="to-top">Back to top</a>
+  </div>
+</footer>
+
+<div class="search-overlay" id="search" hidden>
+  <div class="search-dialog" role="dialog" aria-modal="true" aria-label="Search">
+    <div class="search-input-row">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M11 4a7 7 0 105 11.9l4.6 4.6 1.4-1.4-4.6-4.6A7 7 0 0011 4z" fill="currentColor"/></svg>
+      <input id="search-input" type="search" placeholder="Search 31 docs and the site…" autocomplete="off" spellcheck="false" aria-label="Search query" aria-controls="search-results">
+      <button type="button" class="search-close" data-search-close aria-label="Close search"><kbd>Esc</kbd></button>
+    </div>
+    <ul id="search-results" class="search-results" role="listbox" aria-label="Search results"></ul>
+    <p class="search-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> to navigate</span><span><kbd>↵</kbd> to open</span></p>
+  </div>
+</div>
+
+<script defer src="./assets/js/main.js"></script>
+
+</body>
+</html>

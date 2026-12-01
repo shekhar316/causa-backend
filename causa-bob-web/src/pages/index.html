@@ -2,11 +2,11 @@
 <section class="hero" id="top">
   <div class="container hero-inner">
     <div>
-      <a class="pill" href="{{root}}docs/getting-started.html"><span class="dot" aria-hidden="true"></span>Open source · Apache 2.0 · Quarkus + MCP</a>
+      <a class="pill" href="{{root}}getting-started.html"><span class="dot" aria-hidden="true"></span>Open source · Apache 2.0 · Quarkus + MCP</a>
       <h1>From alert to <em>root cause</em> before you open a dashboard.</h1>
       <p class="lead">Causa is an AI agent that picks up Prometheus alerts, gathers logs, events, JVM and JFR data from your cluster through MCP servers, and returns an evidence-backed diagnosis with prioritized fixes.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="{{root}}docs/getting-started.html">Get started
+        <a class="btn btn-primary" href="{{root}}getting-started.html">Get started
           <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         <a class="btn btn-secondary" href="#demo">Watch a simulated RCA</a>
       </div>
@@ -178,7 +178,7 @@
       </div>
       <div class="sim-foot"><span id="sim-status">Idle</span><span>Simulation · illustrative data, no cluster involved</span></div>
     </div>
-    <p class="sim-note">Want the real thing? <a href="{{root}}docs/getting-started.html">Install Causa on Kind in one command</a> and trigger a chaos workload.</p>
+    <p class="sim-note">Want the real thing? <a href="{{root}}getting-started.html">Install Causa on Kind in one command</a> and trigger a chaos workload.</p>
   </div>
 </section>
 
@@ -371,7 +371,7 @@
       <details><summary>Which LLM providers are supported?</summary><div class="ans"><p>Claude on Vertex AI (<code>vertex-ai-anthropic</code>), the Anthropic API (<code>anthropic</code>) and IBM Bob (<code>bob</code>, IBM internal). Ollama is planned. See the <a href="{{root}}docs/llm/llm-config-options.html">LLM configuration guide</a>.</p></div></details>
       <details><summary>How do I stop it analysing the same pod repeatedly?</summary><div class="ans"><p>A 15-minute per-pod cooldown is on by default. Change it, the minimum severity and the ignored namespaces through the <a href="{{root}}docs/tunables/alerts.html">alert tunables</a>, live, with no restart.</p></div></details>
       <details><summary>Is it only for memory problems?</summary><div class="ans"><p>The shipped alert rules cover high memory, OOMKilled, CrashLoopBackOff, CPU throttling and frequent restarts. Anomaly classification today focuses on OOM and GC behaviour. More rulesets are added over time.</p></div></details>
-      <details><summary>What do I need to run it?</summary><div class="ans"><p>A Kubernetes or OpenShift cluster, PostgreSQL with pgvector, the MCP servers you want and one LLM credential. The installer provisions a local Kind cluster with everything in one command. See <a href="{{root}}docs/getting-started.html">Getting started</a>.</p></div></details>
+      <details><summary>What do I need to run it?</summary><div class="ans"><p>A Kubernetes or OpenShift cluster, PostgreSQL with pgvector, the MCP servers you want and one LLM credential. The installer provisions a local Kind cluster with everything in one command. See <a href="{{root}}getting-started.html">Getting started</a>.</p></div></details>
       <details><summary>Is it production ready?</summary><div class="ans"><p>Causa is under active development. The project is open about gaps: for example, its own validation strategy documents confidence-score and MCP-failure testing work in progress. Evaluate it on non-critical workloads first.</p></div></details>
       <details><summary>What is the license?</summary><div class="ans"><p>Apache License 2.0. Contributions are welcome through GitHub pull requests.</p></div></details>
     </div>
@@ -385,7 +385,7 @@
       <h2>Run your first RCA in about ten minutes</h2>
       <p>Install on a local Kind cluster, label a Java workload, and let a chaos workload trigger a real diagnosis.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="{{root}}docs/getting-started.html">Read the getting started guide</a>
+        <a class="btn btn-primary" href="{{root}}getting-started.html">Read the getting started guide</a>
         <a class="btn btn-secondary" href="{{repo}}" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
       </div>
       <div class="install">

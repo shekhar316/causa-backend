@@ -12,6 +12,7 @@
     { "title": "What makes Causa different", "url": "index.html#usp", "group": "Site", "text": "Unique selling points. Alert-native, auditable evidence, honest confidence, JVM-deep, live config, provider-agnostic." },
     { "title": "Integrations", "url": "index.html#integrations", "group": "Site", "text": "Kubernetes MCP, Kruize, Cryostat, Prometheus, Quarkus, Async Profiler, Instana, Jafra." },
     { "title": "FAQ", "url": "index.html#faq", "group": "Site", "text": "Frequently asked questions. Data sent to LLM, supported providers, cost, cooldown, production readiness, license." },
+    { "title": "Getting started overview", "url": "getting-started.html", "group": "Site", "text": "Six steps: install Causa, set up the Prometheus rule, label your workloads with causa.ai/monitoring, Causa monitors, application crashes, check the RCA report via Causa-MCP or the Causa API. causa-demos simulates the flow." },
     { "title": "About Causa", "url": "about.html", "group": "Site", "text": "Mission, principles, technology and the team behind Causa." },
     { "title": "Contact", "url": "contact.html", "group": "Site", "text": "Report a bug, request a feature, ask a question, report a security issue, contribute." }
   ]

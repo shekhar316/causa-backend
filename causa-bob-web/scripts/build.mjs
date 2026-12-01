@@ -428,7 +428,7 @@ docs.forEach((d, i) => {
   const meta = {
     title: d.title,
     description: d.desc,
-    nav: d.src === 'GETTING_STARTED.md' ? 'start' : 'docs',
+    nav: 'docs',
     scripts: [...(d.hasMermaid ? ['vendor/mermaid.min.js'] : []), 'docs.js']
   };
   const content = render(docTpl, {

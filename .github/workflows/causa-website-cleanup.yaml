@@ -1,0 +1,26 @@
+name: Causa website cleanup
+
+# Removes the Pages preview of a branch when that branch is deleted.
+# NOTE: GitHub runs `delete` workflows from the default branch, so this file must exist on main.
+
+on:
+  delete:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: causa-website-cleanup-${{ github.event.ref }}
+
+jobs:
+  cleanup:
+    if: github.event.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: Remove preview for deleted branch
+        env:
+          DELETED_BRANCH: ${{ github.event.ref }}
+        run: bash causa-bob-web/scripts/cleanup-pages.sh "$DELETED_BRANCH"

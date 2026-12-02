@@ -1,0 +1,89 @@
+name: Website - Build and Deploy to GitHub Pages
+
+# Builds the static website in causa-web/ (plus docs/ and GETTING_STARTED.md)
+# and publishes it to GitHub Pages. Independent of the Java build.
+#
+# - Runs on pushes to ANY branch that touch the website or the docs.
+# - Pull requests only build (validation); they never deploy.
+# - Can be triggered manually from the Actions tab for any branch.
+#
+# One-time setup: Settings → Pages → Build and deployment → Source: "GitHub Actions".
+# To deploy from branches other than the default branch, also open
+# Settings → Environments → github-pages and allow those branches.
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      - "causa-web/**"
+      - "docs/**"
+      - "GETTING_STARTED.md"
+      - ".github/workflows/causa-web-pages.yml"
+  pull_request:
+    paths:
+      - "causa-web/**"
+      - "docs/**"
+      - "GETTING_STARTED.md"
+      - ".github/workflows/causa-web-pages.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; a newer push supersedes a queued one.
+concurrency:
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deploy' }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build website
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Build static site
+        run: node causa-web/scripts/build.mjs
+
+      - name: Check for broken internal page links
+        run: |
+          cd causa-web/_site
+          missing=0
+          for f in *.html; do
+            for href in $(grep -oE 'href="[a-z0-9-]+\.html' "$f" | sed 's/href="//' | sort -u); do
+              if [ ! -f "$href" ]; then echo "::error file=causa-web/$f::links to missing page $href"; missing=1; fi
+            done
+          done
+          test -f content/manifest.json || { echo "::error::content/manifest.json not generated"; exit 1; }
+          exit $missing
+
+      - name: Configure Pages
+        if: github.event_name != 'pull_request'
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: causa-web/_site
+
+  deploy:
+    name: Deploy to GitHub Pages
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4

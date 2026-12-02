@@ -41,6 +41,64 @@
     </div>
   </div>
 </section>
+<!-- Install strip -->
+<section class="install-strip" aria-label="Install Causa">
+  <div class="container">
+    <p class="install-label"><span>Install Causa with the installer</span></p>
+    <div class="install-pill code-block">
+      <span class="install-prompt" aria-hidden="true">$</span>
+      <pre><code>git clone https://github.com/causaai/installer.git &amp;&amp; cd installer &amp;&amp; ./install.sh</code></pre>
+      <button class="copy-btn install-copy" type="button" aria-label="Copy install command to clipboard">Copy</button>
+      <a class="install-go" href="{{root}}getting-started.html">Install
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M5 12h14m-6-6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </div>
+</section>
+
+
+
+<!-- In motion: alert → answer -->
+<section class="section alt flow" id="flow" aria-labelledby="flow-title">
+  <div class="container">
+    <div class="section-head reveal">
+      <span class="eyebrow">Causa In Motion</span>
+      <h2 id="flow-title">Watch an alert turn into an answer</h2>
+      <p>While you're still opening tabs, Causa has already collected the evidence, reasoned over it, and checked its own work.</p>
+    </div>
+
+    <div class="flow-stage reveal" role="img" aria-label="Animated pipeline: an alert fires, Causa collects context through MCP, reasons with an LLM, verifies each claim against evidence, and delivers a diagnosis with prioritized fixes.">
+      <div class="flow-track" aria-hidden="true"><span class="flow-packet"></span></div>
+      <ol class="flow-nodes">
+        <li class="flow-node" style="--i:0">
+          <span class="flow-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg></span>
+          <b>Alert fires</b><span>Prometheus pings Causa</span>
+        </li>
+        <li class="flow-node" style="--i:1">
+          <span class="flow-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>
+          <b>Collect</b><span>Logs, events, JVM, JFR via MCP</span>
+        </li>
+        <li class="flow-node" style="--i:2">
+          <span class="flow-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3"/></svg></span>
+          <b>Reason</b><span>Your LLM weighs the signals</span>
+        </li>
+        <li class="flow-node" style="--i:3">
+          <span class="flow-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <b>Verify</b><span>Every claim checked against evidence</span>
+        </li>
+        <li class="flow-node" style="--i:4">
+          <span class="flow-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg></span>
+          <b>Root cause</b><span>Prioritized fixes, with receipts</span>
+        </li>
+      </ol>
+
+      <div class="flow-race" aria-hidden="true">
+        <div class="race-row"><span class="race-label">Manual triage</span><span class="race-bar"><b class="race-fill slow"></b></span><span class="race-note">still digging…</span></div>
+        <div class="race-row"><span class="race-label">With Causa</span><span class="race-bar"><b class="race-fill fast"></b></span><span class="race-note ok">root cause ready</span></div>
+      </div>
+    </div>
+    <p class="flow-foot reveal">Illustrative animation of the flow, not a benchmark.</p>
+  </div>
+</section>
 
 <!-- Integrations -->
 <section class="section" id="integrations" style="padding-bottom:40px">
@@ -50,38 +108,78 @@
       <h2>Connects to the tools your cluster already runs</h2>
       <p>Causa talks to MCP servers over JSON-RPC, so context collection is pluggable and read-only by design. Bring your own LLM, and use Causa from the assistant you already work in.</p>
     </div>
-    <div class="chip-groups reveal">
-      <div class="chip-group">
-        <h3>Context sources <small>via MCP</small></h3>
-        <div class="chips">
-          <span class="chip">Kubernetes MCP <small>pods · logs · events</small></span>
-          <span class="chip">Kruize <small>right-sizing</small></span>
-          <span class="chip">Cryostat <small>JFR analysis</small></span>
-          <span class="chip">Prometheus <small>PromQL trends</small></span>
-          <span class="chip">Quarkus <small>JVM metrics</small></span>
-          <span class="chip">Async Profiler</span>
-          <span class="chip">Instana</span>
-          <span class="chip">Jafra <span class="tag">experimental</span></span>
-        </div>
+    <div class="int-board reveal">
+      <svg class="int-svg" viewBox="0 0 1040 490" role="img" aria-label="Integration map: alert triggers (Alertmanager, a manual webhook, MCP clients) feed Causa. Eight MCP context sources in a ring feed data into Causa. Causa sends its analysis to your chosen LLM provider: Claude on Vertex AI, the Anthropic API, or IBM Bob.">
+        <g class="int-heads">
+          <text x="97" y="170" text-anchor="middle">TRIGGERS</text>
+          <text x="520" y="26" text-anchor="middle">CONTEXT SOURCES · MCP</text>
+          <text x="943" y="170" text-anchor="middle">LLM PROVIDERS</text>
+        </g>
+        <circle class="int-orbit" cx="520" cy="255" r="190"/>
+        <circle class="int-orbit-inner" cx="520" cy="255" r="104"/>
+        <g class="int-lines">
+<path class="int-line" d="M592.7 79.5 L520 255"/>
+<path class="int-line" d="M695.5 182.3 L520 255"/>
+<path class="int-line" d="M695.5 327.7 L520 255"/>
+<path class="int-line" d="M592.7 430.5 L520 255"/>
+<path class="int-line" d="M447.3 430.5 L520 255"/>
+<path class="int-line" d="M344.5 327.7 L520 255"/>
+<path class="int-line" d="M344.5 182.3 L520 255"/>
+<path class="int-line" d="M447.3 79.5 L520 255"/>
+<path class="int-line" d="M182 215 L520 255"/>
+<path class="int-line" d="M182 270 L520 255"/>
+<path class="int-line" d="M182 325 L520 255"/>
+<path class="int-line" d="M520 255 L858 215"/>
+<path class="int-line" d="M520 255 L858 270"/>
+<path class="int-line" d="M520 255 L858 325"/>
+        </g>
+        <g class="int-dots">
+<circle class="int-dot d-mcp" r="4.5"><animateMotion dur="3.2s" begin="0s" repeatCount="indefinite" path="M592.7 79.5 L520 255"/></circle>
+<circle class="int-dot d-mcp" r="4.5"><animateMotion dur="3.2s" begin="0.4s" repeatCount="indefinite" path="M695.5 182.3 L520 255"/></circle>
+<circle class="int-dot d-mcp" r="4.5"><animateMotion dur="3.2s" begin="0.8s" repeatCount="indefinite" path="M695.5 327.7 L520 255"/></circle>
+<circle class="int-dot d-mcp" r="4.5"><animateMotion dur="3.2s" begin="1.2s" repeatCount="indefinite" path="M592.7 430.5 L520 255"/></circle>
+<circle class="int-dot d-mcp" r="4.5"><animateMotion dur="3.2s" begin="1.6s" repeatCount="indefinite" path="M447.3 430.5 L520 255"/></circle>
+<circle class="int-dot d-mcp" r="4.5"><animateMotion dur="3.2s" begin="2s" repeatCount="indefinite" path="M344.5 327.7 L520 255"/></circle>
+<circle class="int-dot d-mcp" r="4.5"><animateMotion dur="3.2s" begin="2.4s" repeatCount="indefinite" path="M344.5 182.3 L520 255"/></circle>
+<circle class="int-dot d-mcp" r="4.5"><animateMotion dur="3.2s" begin="2.8s" repeatCount="indefinite" path="M447.3 79.5 L520 255"/></circle>
+<circle class="int-dot d-trig" r="4.5"><animateMotion dur="3s" begin="0s" repeatCount="indefinite" path="M182 215 L520 255"/></circle>
+<circle class="int-dot d-trig" r="4.5"><animateMotion dur="3s" begin="1s" repeatCount="indefinite" path="M182 270 L520 255"/></circle>
+<circle class="int-dot d-trig" r="4.5"><animateMotion dur="3s" begin="2s" repeatCount="indefinite" path="M182 325 L520 255"/></circle>
+<circle class="int-dot d-llm" r="4.5"><animateMotion dur="3s" begin="0.5s" repeatCount="indefinite" path="M520 255 L858 215"/></circle>
+<circle class="int-dot d-llm" r="4.5"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M520 255 L858 270"/></circle>
+<circle class="int-dot d-llm" r="4.5"><animateMotion dur="3s" begin="2.5s" repeatCount="indefinite" path="M520 255 L858 325"/></circle>
+          <circle class="int-dot d-orbit" r="5"><animateMotion dur="16s" repeatCount="indefinite" path="M330 255 a190 190 0 1 1 380 0 a190 190 0 1 1 -380 0"/></circle>
+          <circle class="int-dot d-orbit" r="5"><animateMotion dur="16s" begin="-8s" repeatCount="indefinite" path="M330 255 a190 190 0 1 1 380 0 a190 190 0 1 1 -380 0"/></circle>
+          <circle class="int-dot d-orbit2" r="4"><animateMotion dur="22s" repeatCount="indefinite" path="M710 255 a190 190 0 1 0 -380 0 a190 190 0 1 0 380 0"/></circle>
+        </g>
+<g class="int-node"><rect x="542.2" y="64.5" width="101" height="30" rx="15"/><text x="592.7" y="84" text-anchor="middle">Kubernetes</text></g>
+<g class="int-node"><rect x="659.5" y="167.3" width="72" height="30" rx="15"/><text x="695.5" y="186.8" text-anchor="middle">Kruize</text></g>
+<g class="int-node"><rect x="652.5" y="312.7" width="86" height="30" rx="15"/><text x="695.5" y="332.2" text-anchor="middle">Cryostat</text></g>
+<g class="int-node"><rect x="542.2" y="415.5" width="101" height="30" rx="15"/><text x="592.7" y="435" text-anchor="middle">Prometheus</text></g>
+<g class="int-node"><rect x="407.8" y="415.5" width="79" height="30" rx="15"/><text x="447.3" y="435" text-anchor="middle">Quarkus</text></g>
+<g class="int-node"><rect x="279.5" y="312.7" width="130" height="30" rx="15"/><text x="344.5" y="332.2" text-anchor="middle">Async Profiler</text></g>
+<g class="int-node"><rect x="305" y="167.3" width="79" height="30" rx="15"/><text x="344.5" y="186.8" text-anchor="middle">Instana</text></g>
+<g class="int-node"><rect x="389.3" y="64.5" width="116" height="30" rx="15"/><text x="447.3" y="84" text-anchor="middle">Jafra · exp.</text></g>
+<g class="int-node int-side"><rect x="12" y="195" width="170" height="40" rx="12"/><text x="97" y="213" text-anchor="middle" class="t1">Alertmanager</text><text x="97" y="227" text-anchor="middle" class="t2">webhook</text></g>
+<g class="int-node int-side"><rect x="12" y="250" width="170" height="40" rx="12"/><text x="97" y="268" text-anchor="middle" class="t1">Manual webhook</text><text x="97" y="282" text-anchor="middle" class="t2">curl · POST</text></g>
+<g class="int-node int-side"><rect x="12" y="305" width="170" height="40" rx="12"/><text x="97" y="323" text-anchor="middle" class="t1">MCP clients</text><text x="97" y="337" text-anchor="middle" class="t2">Claude Code · Cursor · Bob</text></g>
+<g class="int-node int-side"><rect x="858" y="195" width="170" height="40" rx="12"/><text x="943" y="213" text-anchor="middle" class="t1">Claude on Vertex AI</text><text x="943" y="227" text-anchor="middle" class="t2">vertex-ai-anthropic</text></g>
+<g class="int-node int-side"><rect x="858" y="250" width="170" height="40" rx="12"/><text x="943" y="268" text-anchor="middle" class="t1">Claude</text><text x="943" y="282" text-anchor="middle" class="t2">Anthropic API</text></g>
+<g class="int-node int-side"><rect x="858" y="305" width="170" height="40" rx="12"/><text x="943" y="323" text-anchor="middle" class="t1">IBM Bob</text><text x="943" y="337" text-anchor="middle" class="t2">bob</text></g>
+        <g class="int-hub">
+          <circle class="int-pulse" cx="520" cy="255" r="54"/>
+          <circle class="int-pulse p2" cx="520" cy="255" r="54"/>
+          <circle class="int-core" cx="520" cy="255" r="54"/>
+          <text x="520" y="256" text-anchor="middle" class="h1">Causa</text>
+          <text x="520" y="272" text-anchor="middle" class="h2">RCA agent</text>
+        </g>
+      </svg>
+      <div class="int-fallback">
+        <div class="chip-group"><h3>Triggers</h3><div class="chips"><span class="chip">Alertmanager <small>webhook</small></span><span class="chip">Manual webhook</span><span class="chip">Claude Code · Cursor · Bob <small>via causa-mcp</small></span></div></div>
+        <div class="chip-group"><h3>Context sources <small>via MCP</small></h3><div class="chips"><span class="chip">Kubernetes MCP</span><span class="chip">Kruize</span><span class="chip">Cryostat</span><span class="chip">Prometheus</span><span class="chip">Quarkus</span><span class="chip">Async Profiler</span><span class="chip">Instana</span><span class="chip">Jafra <span class="tag">experimental</span></span></div></div>
+        <div class="chip-group"><h3>LLM providers</h3><div class="chips"><span class="chip">Claude on Vertex AI</span><span class="chip">Claude <small>Anthropic API</small></span><span class="chip">IBM Bob</span></div></div>
       </div>
-      <div class="chip-group">
-        <h3>LLM providers <small>choose one, switch any time</small></h3>
-        <div class="chips">
-          <span class="chip">Claude on Vertex AI <small>vertex-ai-anthropic</small></span>
-          <span class="chip">Claude <small>Anthropic API</small></span>
-          <span class="chip">IBM Bob <small>bob</small></span>
-        </div>
-      </div>
-      <div class="chip-group">
-        <h3>Triggers and clients</h3>
-        <div class="chips">
-          <span class="chip">Alertmanager <small>webhook</small></span>
-          <span class="chip">Claude Code <small>via causa-mcp</small></span>
-          <span class="chip">Cursor <small>via causa-mcp</small></span>
-          <span class="chip">Bob <small>via causa-mcp</small></span>
-          <span class="chip">PostgreSQL + pgvector <small>storage</small></span>
-        </div>
-      </div>
+      <p class="int-caption">Diagnoses are stored in PostgreSQL + pgvector, so similar incidents are easier to recognise next time.</p>
     </div>
   </div>
 </section>

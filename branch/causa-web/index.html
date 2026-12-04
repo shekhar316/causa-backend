@@ -20,7 +20,7 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>5f5deb3</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
+<div class="preview-banner" role="note">Preview build of branch <code>causa-web</code> @ <code>e0478c7</code>. <a href="https://github.com/causaai/causa">Project home</a></div>
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="./index.html" aria-label="Causa home">
@@ -124,7 +124,7 @@
       <p>While you're still opening tabs, Causa has already collected the evidence, reasoned over it, and checked its own work.</p>
     </div>
 
-    <div class="flow-stage reveal" role="img" aria-label="Animated pipeline: an alert fires, Causa collects context through MCP, reasons with an LLM, verifies each claim against evidence, and delivers a diagnosis with prioritized fixes.">
+    <div class="flow-stage reveal" role="img" aria-label="Animated pipeline: an alert fires, Causa collects context through MCP, reasons with an LLM, verifies each claim against evidence, identifies the root cause, and then recommends prioritized fixes.">
       <div class="flow-track" aria-hidden="true"><span class="flow-packet"></span></div>
       <ol class="flow-nodes">
         <li class="flow-node" style="--i:0">
@@ -145,13 +145,17 @@
         </li>
         <li class="flow-node" style="--i:4">
           <span class="flow-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="m9 15 2 2 4-4"/></svg></span>
-          <b>Root cause</b><span>Prioritized fixes, with receipts</span>
+          <b>Root cause</b><span>Pinpointed, with receipts</span>
+        </li>
+        <li class="flow-node" style="--i:5">
+          <span class="flow-icon"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94z"/></svg></span>
+          <b>Resolution</b><span>Prioritized Fixes & Validation</span>
         </li>
       </ol>
 
       <div class="flow-race" aria-hidden="true">
         <div class="race-row"><span class="race-label">Manual triage</span><span class="race-bar"><b class="race-fill slow"></b></span><span class="race-note">still digging…</span></div>
-        <div class="race-row"><span class="race-label">With Causa</span><span class="race-bar"><b class="race-fill fast"></b></span><span class="race-note ok">root cause ready</span></div>
+        <div class="race-row"><span class="race-label">With Causa</span><span class="race-bar"><b class="race-fill fast"></b></span><span class="race-note ok">root cause + fix ready</span></div>
       </div>
     </div>
     <p class="flow-foot reveal">Illustrative animation of the flow, not a benchmark.</p>
@@ -598,7 +602,7 @@ cd installer
   </div>
   <div class="container footer-bottom">
     <span>&copy; 2026 The Causa contributors. Licensed under Apache 2.0.</span>
-    <span class="muted">Branch causa-web · 5f5deb3</span>
+    <span class="muted">Branch causa-web · e0478c7</span>
     <a href="#main" class="to-top">Back to top</a>
   </div>
 </footer>

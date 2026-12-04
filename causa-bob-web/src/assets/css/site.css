@@ -198,9 +198,9 @@ kbd { font-size: .72rem; padding: 2px 6px; border: 1px solid var(--border-strong
 
 /* ---------- in motion: alert → answer ---------- */
 .flow-stage { position: relative; max-width: 1000px; margin: 0 auto; }
-.flow-track { position: absolute; top: 32px; left: 10%; right: 10%; height: 2px; background: var(--border-strong); border-radius: 2px; }
+.flow-track { position: absolute; top: 32px; left: 8.333%; right: 8.333%; height: 2px; background: var(--border-strong); border-radius: 2px; }
 .flow-packet { position: absolute; top: 50%; left: 0; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 22%, transparent), 0 0 18px var(--accent); opacity: 0; }
-.flow-nodes { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.flow-nodes { position: relative; display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
 .flow-node { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 6px; }
 .flow-icon { display: grid; place-items: center; width: 64px; height: 64px; margin-bottom: 14px; border-radius: 18px; border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted); position: relative; z-index: 1; }
 .flow-node b { font-size: 1rem; margin-bottom: 4px; }
@@ -218,10 +218,10 @@ kbd { font-size: .72rem; padding: 2px 6px; border: 1px solid var(--border-strong
 .flow-foot { text-align: center; color: var(--muted); font-size: .82rem; margin: 22px 0 0; }
 
 /* One shared 7s timeline, started together by .flow-stage.in (set by main.js on scroll-in).
-   0%→71%: packet travels, node i lights at i*1.24s, "With Causa" bar fills in lockstep,
-   so the bar completes exactly when the Root cause node lights. */
+   0%→71%: packet travels, node i lights at i*1s, "With Causa" bar fills in lockstep,
+   so the bar completes exactly when the Fix node lights. */
 .js .flow-stage.in .flow-packet { animation: flow-packet 7s linear infinite; }
-.js .flow-stage.in .flow-icon { animation: flow-lit 7s ease-in-out infinite; animation-delay: calc(var(--i) * 1.24s); }
+.js .flow-stage.in .flow-icon { animation: flow-lit 7s ease-in-out infinite; animation-delay: calc(var(--i) * 1s); }
 .js .flow-stage.in .race-fill.slow { animation: race-slow 7s linear infinite; }
 .js .flow-stage.in .race-fill.fast { animation: race-fast 7s linear infinite; }
 .js .flow-stage.in .race-note.ok { animation: race-ready 7s linear infinite; }
